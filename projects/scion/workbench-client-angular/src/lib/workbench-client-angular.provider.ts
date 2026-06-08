@@ -9,7 +9,7 @@
  */
 
 import {EnvironmentProviders, inject, InjectionToken, Injector, makeEnvironmentProviders, NgZone, provideAppInitializer} from '@angular/core';
-import {WorkbenchClient, WorkbenchDialog, WorkbenchDialogService, WorkbenchMessageBox, WorkbenchMessageBoxService, WorkbenchNotification, WorkbenchNotificationService, WorkbenchPart, WorkbenchPopup, WorkbenchPopupService, WorkbenchRouter, WorkbenchTextProviderFn, WorkbenchTextService, WorkbenchThemeMonitor, WorkbenchView} from '@scion/workbench-client';
+import {WorkbenchClient, WorkbenchDialog, WorkbenchDialogService, WorkbenchMenuService, WorkbenchMessageBox, WorkbenchMessageBoxService, WorkbenchNotification, WorkbenchNotificationService, WorkbenchPart, WorkbenchPopup, WorkbenchPopupService, WorkbenchRouter, WorkbenchTextProviderFn, WorkbenchTextService, WorkbenchThemeMonitor, WorkbenchView, ɵWorkbenchMenuService} from '@scion/workbench-client';
 import {MaybeObservable} from '@scion/toolkit/types';
 import {text} from '@scion/components/text';
 import {Beans} from '@scion/toolkit/bean-manager';
@@ -18,6 +18,7 @@ import {NgZoneObservableDecorator} from './ng-zone-observable-decorator';
 import {map, Observable} from 'rxjs';
 import {toObservable} from '@angular/core/rxjs-interop';
 import {ɵcreateDestroyableInjector} from '@scion/components/common';
+import {provideWorkbenchMenuAdapter} from './menu/workbench-client-angular-menu-adapter';
 
 /**
  * Enables an Angular micro application to interact with the SCION Workbench and other micro applications.
@@ -112,6 +113,9 @@ export function provideWorkbenchClient(symbolicName: string, options?: ConnectOp
     // Connect to the SCION Workbench.
     provideAppInitializer(() => connectToWorkbenchFn(symbolicName, options)),
 
+    // Render menu popovers in the workbench host application and enable federation of menu items contributed by different micro apps.
+    provideWorkbenchMenuAdapter(),
+
     // Provide beans for dependency injection.
     {provide: APP_SYMBOLIC_NAME, useFactory: () => Beans.get(APP_IDENTITY)},
     {provide: MessageClient, useFactory: () => Beans.get(MessageClient)},
@@ -135,6 +139,8 @@ export function provideWorkbenchClient(symbolicName: string, options?: ConnectOp
     {provide: WorkbenchPopup, useFactory: () => Beans.opt(WorkbenchPopup)},
     {provide: WorkbenchNotification, useFactory: () => Beans.opt(WorkbenchNotification)},
     {provide: WorkbenchThemeMonitor, useFactory: () => Beans.get(WorkbenchThemeMonitor)},
+    {provide: WorkbenchMenuService, useFactory: () => Beans.get(WorkbenchMenuService)},
+    {provide: ɵWorkbenchMenuService, useFactory: () => Beans.get(ɵWorkbenchMenuService)},
   ]);
 }
 

@@ -35,6 +35,8 @@ import {ɵWorkbenchNotificationService} from './notification/ɵworkbench-notific
 import {WORKBENCH_ELEMENT, WorkbenchElement} from './workbench.model';
 import {WorkbenchNotificationInitializer} from './notification/workbench-notification-initializer';
 import {WorkbenchThemeSwitcher} from './theme/workbench-theme-switcher';
+import {WorkbenchMenuService} from './menu/workbench-menu.service';
+import {ɵWorkbenchMenuService} from './menu/ɵworkbench-menu.service';
 
 /**
  * Enables a micro application to interact with the SCION Workbench and other micro applications.
@@ -115,6 +117,8 @@ export class WorkbenchClient {
     Beans.registerIfAbsent(WorkbenchNotificationService, {useClass: ɵWorkbenchNotificationService});
     Beans.registerIfAbsent(WorkbenchThemeMonitor, {useClass: ɵWorkbenchThemeMonitor});
     Beans.registerIfAbsent(WorkbenchTextService, {useClass: ɵWorkbenchTextService});
+    Beans.registerIfAbsent(WorkbenchMenuService, {useExisting: ɵWorkbenchMenuService});
+    Beans.registerIfAbsent(ɵWorkbenchMenuService);
     Beans.register(StyleSheetInstaller, {eager: true});
     Beans.register(WorkbenchThemeSwitcher, {eager: true});
     Beans.registerInitializer({useClass: WorkbenchPartInitializer});
