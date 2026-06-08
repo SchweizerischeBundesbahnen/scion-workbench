@@ -9,7 +9,8 @@
  */
 
 import {DestroyRef, EnvironmentProviders, inject, InjectionToken, Injector, makeEnvironmentProviders, NgZone, provideAppInitializer} from '@angular/core';
-import {WorkbenchClient, WorkbenchClientConfiguration, WorkbenchDialog, WorkbenchDialogService, WorkbenchMessageBox, WorkbenchMessageBoxService, WorkbenchNotification, WorkbenchNotificationService, WorkbenchPart, WorkbenchPopup, WorkbenchPopupService, WorkbenchRouter, WorkbenchTextProviderFn, WorkbenchTextService, WorkbenchThemeMonitor, WorkbenchView} from '@scion/workbench-client';
+import {provideWorkbenchMenuAdapter} from './menu/workbench-client-angular-menu-adapter';
+import {WorkbenchClient, WorkbenchClientConfiguration, WorkbenchDialog, WorkbenchDialogService, WorkbenchMenuService, WorkbenchMessageBox, WorkbenchMessageBoxService, WorkbenchNotification, WorkbenchNotificationService, WorkbenchPart, WorkbenchPopup, WorkbenchPopupService, WorkbenchRouter, WorkbenchTextProviderFn, WorkbenchTextService, WorkbenchThemeMonitor, WorkbenchView, ɵWorkbenchMenuService} from '@scion/workbench-client';
 import {MaybeObservable} from '@scion/toolkit/types';
 import {text} from '@scion/components/text';
 import {Beans} from '@scion/toolkit/bean-manager';
@@ -39,6 +40,8 @@ export function provideWorkbenchClientAngular(symbolicName: string, options?: Co
   return makeEnvironmentProviders([
     // Connect to the SCION Workbench, unless 'connect' is set to `false`.
     provideAppInitializer(() => connectToWorkbenchFn(symbolicName, options)),
+    // Provide workbench adapter to render menu popover in the workbench host application and enable federation of menu items contributed by different micro apps.
+    provideWorkbenchMenuAdapter(),
     // Provide beans for injection in Angular.
     {provide: APP_SYMBOLIC_NAME, useFactory: () => Beans.get(APP_IDENTITY)},
     {provide: MessageClient, useFactory: () => Beans.get(MessageClient)},
@@ -62,6 +65,8 @@ export function provideWorkbenchClientAngular(symbolicName: string, options?: Co
     {provide: WorkbenchNotification, useFactory: () => Beans.opt(WorkbenchNotification)},
     {provide: WorkbenchThemeMonitor, useFactory: () => Beans.get(WorkbenchThemeMonitor)},
     {provide: WorkbenchTextService, useFactory: () => Beans.get(WorkbenchTextService)},
+    {provide: WorkbenchMenuService, useFactory: () => Beans.get(WorkbenchMenuService)},
+    {provide: ɵWorkbenchMenuService, useFactory: () => Beans.get(ɵWorkbenchMenuService)},
   ]);
 }
 

@@ -36,6 +36,8 @@ import {ɵWorkbenchRouter} from './routing/ɵworkbench-router.service';
 import {ɵWorkbenchNotificationService} from './notification/ɵworkbench-notification.service';
 import {WORKBENCH_ELEMENT, WorkbenchElement} from './workbench.model';
 import {WorkbenchNotificationInitializer} from './notification/workbench-notification-initializer';
+import {WorkbenchMenuService} from './menu/workbench-menu.service';
+import {ɵWorkbenchMenuService} from './menu/ɵworkbench-menu.service';
 import {WorkbenchThemeSwitcher} from './theme/workbench-theme-switcher';
 
 /**
@@ -141,6 +143,8 @@ export class WorkbenchClient {
     Beans.register(WorkbenchNotificationService, {useClass: ɵWorkbenchNotificationService});
     Beans.register(WorkbenchThemeMonitor, {useClass: ɵWorkbenchThemeMonitor});
     Beans.register(WorkbenchTextService, {useClass: ɵWorkbenchTextService});
+    Beans.register(WorkbenchMenuService, {useExisting: ɵWorkbenchMenuService});
+    Beans.register(ɵWorkbenchMenuService);
     Beans.register(StyleSheetInstaller, {eager: true});
     Beans.register(WorkbenchThemeSwitcher, {eager: true});
     Beans.register(ɵWORKBNCH_CLIENT_TEXT_PROVIDER, {useFactory: () => options?.textProvider});
