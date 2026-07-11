@@ -105,11 +105,14 @@ wb-workbench {
     <summary><strong>Add Workbench Styles</strong></summary>
     <br>
 
-The workbench requires some styles to be imported into `styles.scss`, as follows:
+The workbench requires styles and icons to be imported into `src/styles.scss`, as follows:
 
 ```scss
 @use '@scion/workbench';
+@import url('https://cdn.jsdelivr.net/npm/@scion/icons/scion-icon-font.css');
 ``` 
+
+TODO [menu] Anpassen!
 
 Next, download the workbench icon font from <a href="https://github.com/SchweizerischeBundesbahnen/scion-workbench/raw/master/resources/scion-workbench-icons/fonts/fonts.zip">GitHub</a>. After downloading, unzip the font files and place the extracted files in the `/public/fonts` folder.
 

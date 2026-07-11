@@ -25,7 +25,7 @@ import {MonoTypeOperatorFunction} from 'rxjs';
  * Used in `text-provider.e2e-spec.ts` to control texts of the host app.
  */
 export function provideTextFromStorage(key: string, params: {[name: string]: string}): Signal<string> | string | undefined {
-  if (key.startsWith('workbench.')) {
+  if (key.startsWith('scion:')) {
     return undefined;
   }
 

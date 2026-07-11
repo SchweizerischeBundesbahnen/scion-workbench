@@ -12,7 +12,7 @@ import {EnvironmentProviders, inject, Injector, makeEnvironmentProviders} from '
 import {map, Observable} from 'rxjs';
 import {provideMicrofrontendPlatformInitializer} from '../microfrontend-platform-initializer';
 import {ɵinstallWorkbenchTextProviderCapability} from '@scion/workbench-client';
-import {text} from '../../text/text';
+import {text} from '@scion/components/text';
 import {ɵcreateDestroyableInjector} from '@scion/components/common';
 import {toObservable} from '@angular/core/rxjs-interop';
 
@@ -25,15 +25,13 @@ export function provideHostTextProvider(): EnvironmentProviders {
       const rootInjector = inject(Injector);
 
       return ɵinstallWorkbenchTextProviderCapability((key, params) => {
-        const translatable = Object.entries(params).reduce((translatable, [name, value]) => `${translatable};${name}=${encodeSemicolons(value)}`, `%${key}`);
-
         // Delegate to text provider registered in @scion/components.
         // Use a wrapper observable to bind `text()` to the lifecycle of the subscription.
         return new Observable(observer => {
           const injector = ɵcreateDestroyableInjector({parent: rootInjector});
 
-          toObservable(text(translatable, {injector}), {injector})
-            .pipe(map(text => text !== '' && text !== key ? text : undefined)) // emit `undefined` if not found the text
+          toObservable(text(`%${key}`, {params, injector}), {injector})
+            .pipe(map(text => text !== '' && text !== `%${key}` ? text : undefined)) // emit `undefined` if not found the text
             .subscribe(observer);
 
           return () => injector.destroy();
@@ -41,13 +39,4 @@ export function provideHostTextProvider(): EnvironmentProviders {
       });
     }),
   ]);
-}
-
-/**
- * Encodes semicolons (`;`) as `\\;` to prevent interpretation as interpolation parameter separators.
- *
- * @see Translatable
- */
-function encodeSemicolons(value: string): string {
-  return value.replaceAll(';', '\\;');
 }
