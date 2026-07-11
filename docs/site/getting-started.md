@@ -114,10 +114,13 @@ For a quick start, position the workbench absolutely and align it with the page 
     <summary><strong>Add SCION Workbench Styles</strong></summary>
     <br>
 
-The workbench requires some styles to be imported into `styles.scss`, as follows:
+The workbench requires styles and icons to be imported into `src/styles.scss`, as follows:
+
+TODO [menu] Anpassen!
 
 ```scss
 @use '@scion/workbench';
+@import url('https://cdn.jsdelivr.net/npm/@scion/icons/scion-icon-font.css');
 ```
 
 Next, download the workbench icon font from <a href="https://github.com/SchweizerischeBundesbahnen/scion-workbench/raw/master/resources/scion-workbench-icons/fonts/fonts.zip">GitHub</a>. After downloading, unzip the font files and place the extracted files in the `/public/fonts` folder.
@@ -128,14 +131,14 @@ Next, download the workbench icon font from <a href="https://github.com/Schweize
     <summary><strong>Install Material Icons and Roboto Font</strong></summary>
     <br>
 
-In this getting started guide, we will use Material icons. To import Material icons, add the following line to `styles.scss`.
+In this getting started guide, we will use Material icons. To import Material icons, add the following line to `src/styles.scss`.
 
 
 ```scss
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..24,400,0&display=block');
 ```
 
-For a nice typography, you can also install the Roboto font by adding the following lines to `styles.scss`:
+For a nice typography, you can also install the Roboto font by adding the following lines to `src/styles.scss`:
 
 ```scss
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap');

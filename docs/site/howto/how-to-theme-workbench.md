@@ -9,10 +9,11 @@ SCION Workbench provides a set of design tokens to enable consistent design of t
 
 The application can define a custom theme to change the default look of the SCION Workbench. Multiple themes are supported. A theme is a collection of design tokens, defining specific design aspects such as colors, spacings, etc. A design token can have a different value per theme.
 
-An application typically loads the SCSS module `@scion/workbench` in the `styles.scss` file.
+An application typically loads the SCSS module `@scion/workbench` in the `src/styles.scss` file.
 
 ```scss
 @use '@scion/workbench';
+@import url('https://cdn.jsdelivr.net/npm/@scion/icons/scion-icon-font.css');
 ```
 
 ### Themes
@@ -77,6 +78,26 @@ inject(WorkbenchService).settings.theme.set('scion-light');
 SCION Workbench supports the following design tokens:
 
 <details>
+  <summary><strong>Workbench Design Tokens</strong></summary>
+  <br>
+
+Tokens specific to the SCION Workbench.
+
+[Workbench Design Tokens (light theme)](https://raw.githubusercontent.com/SchweizerischeBundesbahnen/scion-workbench/master/projects/scion/workbench/design/_workbench-light-theme-design-tokens.scss), [Workbench Design Tokens (dark theme)](https://raw.githubusercontent.com/SchweizerischeBundesbahnen/scion-workbench/master/projects/scion/workbench/design/_workbench-dark-theme-design-tokens.scss)
+
+</details>
+
+<details>
+  <summary><strong>Component Design Tokens</strong></summary>
+  <br>
+
+Tokens specific to SCION Components.
+
+[Component Design Tokens (light theme)](https://raw.githubusercontent.com/SchweizerischeBundesbahnen/scion-toolkit/master/projects/scion/components/design/components/_scion-component-light-tokens.scss), [Component Design Tokens (dark theme)](https://raw.githubusercontent.com/SchweizerischeBundesbahnen/scion-toolkit/master/projects/scion/components/design/components/_scion-component-dark-tokens.scss)
+
+</details>
+
+<details>
   <summary><strong>Static Color Tokens</strong></summary>
   <br>
 
@@ -90,7 +111,7 @@ Colors that have a fixed color value across all themes.
   <summary><strong>Named Color Tokens</strong></summary>
   <br>
 
-Predefined set of named colors as palette of tints and shades.
+Predefined set of named colors as a palette of tints and shades.
 
 [Named Color Tokens (light theme)](https://raw.githubusercontent.com/SchweizerischeBundesbahnen/scion-toolkit/master/projects/scion/components/design/colors/_scion-light-colors.scss), [Named Color Tokens (dark theme)](https://raw.githubusercontent.com/SchweizerischeBundesbahnen/scion-toolkit/master/projects/scion/components/design/colors/_scion-dark-colors.scss)
 
@@ -103,16 +124,6 @@ Predefined set of named colors as palette of tints and shades.
 Tokens for a particular usage.
 
 [Semantic Tokens (light theme)](https://raw.githubusercontent.com/SchweizerischeBundesbahnen/scion-toolkit/master/projects/scion/components/design/themes/_scion-light-theme.scss), [Semantic Tokens (dark theme)](https://raw.githubusercontent.com/SchweizerischeBundesbahnen/scion-toolkit/master/projects/scion/components/design/themes/_scion-dark-theme.scss)
-
-</details>
-
-<details>
-  <summary><strong>Workbench-specific Tokens</strong></summary>
-  <br>
-
-Tokens specific to the SCION Workbench.
-
-[Workbench-specific Tokens (light theme)](https://raw.githubusercontent.com/SchweizerischeBundesbahnen/scion-workbench/master/projects/scion/workbench/design/_workbench-light-theme-design-tokens.scss), [Workbench-specific Tokens (dark theme)](https://raw.githubusercontent.com/SchweizerischeBundesbahnen/scion-workbench/master/projects/scion/workbench/design/_workbench-dark-theme-design-tokens.scss)
 
 </details>
 

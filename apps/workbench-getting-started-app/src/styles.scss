@@ -1,8 +1,9 @@
 @use '@scion/workbench';
 
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded');
-
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..24,400,0&display=block');
+@import url('https://cdn.jsdelivr.net/npm/@scion/icons/scion-icon-font.css');
+
 html {
   font-family: Roboto, sans-serif;
   font-size: 14px;
