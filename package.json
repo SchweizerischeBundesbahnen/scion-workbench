@@ -134,7 +134,7 @@
     "markdown-include": "0.4.3",
     "ng-packagr": "22.0.0",
     "npm-run-all2": "9.0.2",
-    "serve": "14.2.6",
+    "serve": "14.2.8",
     "typedoc": "0.28.19",
     "typescript": "6.0.3",
     "typescript-eslint": "8.61.1",
