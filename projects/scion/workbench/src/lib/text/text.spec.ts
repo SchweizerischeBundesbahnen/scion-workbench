@@ -160,6 +160,24 @@ describe('Text Provider', () => {
     expect(capture.params).toEqual({'p(a.r[am': 'va(lu.e['});
   });
 
+  it('should support newline character in parameter value', () => {
+    const capture: {key?: string; params?: Record<string, string>} = {};
+
+    TestBed.configureTestingModule({
+      providers: [
+        provideTextProvider((key, params) => {
+          capture.key = key;
+          capture.params = params;
+          return key;
+        }),
+      ],
+    });
+
+    text('%key;para\nm=val\nue', {injector: TestBed.inject(Injector)})();
+    expect(capture.key).toEqual('key');
+    expect(capture.params).toEqual({'para\nm': 'val\nue'});
+  });
+
   it('should support empty param value', () => {
     const capture: {key?: string; params?: Record<string, string>} = {};
 
