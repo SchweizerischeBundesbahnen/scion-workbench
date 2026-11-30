@@ -1,11 +1,6 @@
-# [22.0.0-beta.2](https://github.com/SchweizerischeBundesbahnen/scion-workbench/compare/22.0.0-beta.1...22.0.0-beta.2) (2026-08-28)
+# [22.0.0-beta.3](https://github.com/SchweizerischeBundesbahnen/scion-workbench/compare/22.0.0-beta.2...22.0.0-beta.3) (2026-11-30)
 
 
-### Features
+### Bug Fixes
 
-* **workbench:** add support for `@scion/microfrontend-platform` version `3.0.0` ([f5f9e52](https://github.com/SchweizerischeBundesbahnen/scion-workbench/commit/f5f9e529819788a5b5d9befa5bdc6d8bb5d7061f))
-
-
-### BREAKING CHANGES
-
-* **workbench:** SCION Workbench now requires `@scion/microfrontend-platform` version `3.0.0` or higher. For more information, refer to the changelog of `@scion/microfrontend-platform`.
+* **workbench/text:** support newline characters in translation params ([042b93a](https://github.com/SchweizerischeBundesbahnen/scion-workbench/commit/042b93ae0a781cb7891a2c25f73e8edffc7f3531))
