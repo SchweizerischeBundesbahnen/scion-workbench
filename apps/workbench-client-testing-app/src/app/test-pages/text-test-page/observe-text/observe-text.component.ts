@@ -50,7 +50,8 @@ export default class ObserveTextComponent {
   });
 
   protected onObserve(): void {
-    const translatable = this.form.controls.translatable.value;
+    // The single-line input cannot have line breaks, so decode literal `\n` sequences to let tests pass multiline text.
+    const translatable = this.form.controls.translatable.value.replaceAll('\\n', '\n');
     const params = this.form.controls.params.value;
     const provider = this.form.controls.provider.value;
     const ttl = this.form.controls.ttl.value || undefined;

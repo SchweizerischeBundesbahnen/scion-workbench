@@ -947,6 +947,31 @@ test.describe('Text Provider', () => {
       await testPage.text1.observe('%key', {params: {param1: 'val;ue1', param2: 'val=ue2'}, provider: 'workbench-client-testing-app1'});
       await expect(testPage.text1.text).toHaveText('TEXT - val;ue1 - val=ue2');
     });
+
+    test('should support newline character in parameter value', async ({appPO, microfrontendNavigator}) => {
+      await appPO.navigateTo({microfrontendSupport: true});
+
+      // Register test view.
+      await microfrontendNavigator.registerCapability<WorkbenchViewCapability>('app1', {
+        type: 'view',
+        qualifier: {component: 'testee'},
+        properties: {
+          path: 'test-pages/text-test-page',
+        },
+      });
+
+      // Open test view.
+      const routerPage = await microfrontendNavigator.openInNewTab(RouterPagePO, 'app1');
+      await routerPage.navigate({component: 'testee'}, {cssClass: 'testee'});
+      const testPage = new TextTestPagePO(appPO.view({cssClass: 'testee'}));
+
+      // Provide text.
+      await testPage.provideText('key', 'TEXT - {{param1}} - {{param2}}');
+
+      // Observe text.
+      await testPage.text1.observe('%key;param1=v\\nalue1;param2=va\\nlue2', {provider: 'workbench-client-testing-app1'});
+      await expect(testPage.text1.text).toHaveText('TEXT - v\nalue1 - va\nlue2');
+    });
   });
 
   test.describe('Workbench Part', () => {

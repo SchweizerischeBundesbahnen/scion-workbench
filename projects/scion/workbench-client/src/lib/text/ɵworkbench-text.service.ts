@@ -118,7 +118,8 @@ function waitUntilRegisteredTextProvider<T>(provider: string, options?: {timeout
  * - `%key;param1=value1;param2=value2`: translation key with multiple interpolation parameters
  */
 function parseTranslatable(translationKey: `%${string}`): {key: string; params: Map<string, string>} {
-  const {key, params} = /^%(?<key>[^;]+)(;(?<params>.*))?$/.exec(translationKey)!.groups!;
+  // s-flag allows newline characters to be included.
+  const {key, params} = /^%(?<key>[^;]+)(;(?<params>.*))?$/s.exec(translationKey)!.groups!;
   return {key: key!, params: parseMatrixParams(params)};
 }
 
