@@ -3,6 +3,7 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "rootDir": "../..",
     "outDir": "../../out-tsc/workbench-client-testing-app-common",
     "declaration": true,
     "declarationMap": true,
