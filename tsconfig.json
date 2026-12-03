@@ -23,6 +23,9 @@
       "@scion/workbench-client": [
         "./dist/scion/workbench-client"
       ],
+      "@scion/workbench-client-angular": [
+        "./dist/scion/workbench-client-angular"
+      ],
       "workbench-testing-app-common": [
         "./dist/workbench-testing-app-common"
       ],
@@ -52,6 +55,9 @@
     //      ],
     //      "@scion/workbench-client": [
     //        "./projects/scion/workbench-client/src/public-api"
+    //      ],
+    //      "@scion/workbench-client-angular": [
+    //        "./projects/scion/workbench-client-angular/src/public-api"
     //      ],
     //      //      "@scion/toolkit/*": [
     //      //        "./src-lib/@scion/toolkit/*",
@@ -94,6 +100,12 @@
     },
     {
       "path": "./projects/scion/workbench-client/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/scion/workbench-client-angular/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/scion/workbench-client-angular/tsconfig.spec.json"
     },
     {
       "path": "./apps/workbench-testing-app/tsconfig.app.json"

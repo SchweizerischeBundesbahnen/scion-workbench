@@ -28,6 +28,7 @@ jobs:
     outputs:
       workbench-version: ${{ steps.workbench-package-json.outputs.version }}
       workbench-client-version: ${{ steps.workbench-client-package-json.outputs.version }}
+      workbench-client-angular-version: ${{ steps.workbench-client-angular-package-json.outputs.version }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -43,6 +44,11 @@ jobs:
         id: workbench-client-package-json
         with:
           path: projects/scion/workbench-client/package.json
+      - name: 'Reading package.json version of scion/workbench-client-angular'
+        uses: SchweizerischeBundesbahnen/scion-toolkit/.github/actions/package-json@master
+        id: workbench-client-angular-package-json
+        with:
+          path: projects/scion/workbench-client-angular/package.json
       - name: 'Restoring NPM modules from cache'
         uses: actions/cache@v5
         with:
@@ -340,6 +346,29 @@ jobs:
           release-commit-message-pattern: 'release\(workbench-client\): v(.*)'
           expected-version: ${{ needs.build-libs.outputs.workbench-client-version }}
           git-tag: workbench-client-%v
+  workbench-client-angular-release-guard:
+    name: 'Should release @scion/workbench-client-angular?'
+    if: github.ref == 'refs/heads/master'
+    permissions:
+      contents: write # Required for release tag.
+    needs:
+      - build-libs
+      - build-apps
+      - lint
+      - test
+      - e2e
+    runs-on: ubuntu-latest
+    outputs:
+      should-release: ${{ steps.tag-release-commit.outputs.is-release-commit }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: 'If release commit present, add release tag'
+        uses: SchweizerischeBundesbahnen/scion-toolkit/.github/actions/tag-release-commit@master
+        id: tag-release-commit
+        with:
+          release-commit-message-pattern: 'release\(workbench-client-angular\): v(.*)'
+          expected-version: ${{ needs.build-libs.outputs.workbench-client-angular-version }}
+          git-tag: workbench-client-angular-%v
   deploy-apps:
     name: 'Deploying Applications'
     if: github.ref == 'refs/heads/master'
@@ -496,3 +525,30 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ needs.build-libs.outputs.workbench-client-version }}
+  release-workbench-client-angular:
+    name: 'Releasing @scion/workbench-client-angular'
+    if: ${{ needs.workbench-client-angular-release-guard.outputs.should-release == 'true' }}
+    permissions:
+      id-token: write # Required for OIDC. See also https://docs.npmjs.com/trusted-publishers
+      contents: write # Required for GitHub release.
+    needs:
+      - build-libs
+      - workbench-client-angular-release-guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: 'Downloading dist/scion/workbench-client-angular'
+        uses: actions/download-artifact@v7
+        with:
+          name: workbench-client-angular-dist
+          path: dist/scion/workbench-client-angular
+      - name: 'Publishing @scion/workbench-client-angular to NPM'
+        run: npm publish dist/scion/workbench-client-angular --tag latest
+      - name: 'Creating GitHub Release'
+        run: gh release create workbench-client-angular-$VERSION --title "$VERSION (@scion/workbench-client-angular)" --notes-file CHANGELOG_WORKBENCH_CLIENT_ANGULAR_LATEST.md --verify-tag
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.build-libs.outputs.workbench-client-angular-version }}

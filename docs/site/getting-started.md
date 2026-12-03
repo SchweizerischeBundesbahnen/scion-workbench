@@ -40,7 +40,7 @@ ng new workbench-getting-started --routing=false --style=scss --ssr=false --skip
 Run the following command to install the SCION Workbench and required dependencies.
 
 ```console
-npm install @scion/workbench @scion/workbench-client @scion/toolkit @scion/components @scion/microfrontend-platform @angular/cdk
+npm install @scion/workbench @scion/workbench-client @scion/workbench-client-angular @scion/toolkit @scion/components @scion/microfrontend-platform @angular/cdk
 ```
 
 </details>

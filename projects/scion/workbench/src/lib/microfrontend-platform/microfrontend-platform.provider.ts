@@ -39,8 +39,10 @@ export function provideMicrofrontendPlatform(config: WorkbenchConfig): Environme
     Beans.register(WorkbenchNotificationService, {useClass: ɵWorkbenchNotificationService});
     Beans.register(WorkbenchTextService, {useClass: ɵWorkbenchTextService});
 
-    // Synchronize emissions of Observables exposed by the SCION Microfrontend Platform with the Angular zone.
-    Beans.register(ObservableDecorator, {useValue: inject(NgZoneObservableDecorator)});
+    // Register zone decorator only for zone-based applications.
+    if ('Zone' in window) {
+      Beans.register(ObservableDecorator, {useValue: inject(NgZoneObservableDecorator)});
+    }
   }
 }
 

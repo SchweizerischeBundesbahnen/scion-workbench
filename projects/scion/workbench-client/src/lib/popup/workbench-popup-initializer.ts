@@ -9,7 +9,7 @@
  */
 
 import {Beans, Initializer} from '@scion/toolkit/bean-manager';
-import {ContextService} from '@scion/microfrontend-platform';
+import {ContextService, MicrofrontendPlatformClient} from '@scion/microfrontend-platform';
 import {WorkbenchPopup} from './workbench-popup.model';
 import {ɵPOPUP_CONTEXT, ɵPopupContext} from './workbench-popup-context';
 import {ɵWorkbenchPopup} from './ɵworkbench-popup.model';
@@ -23,8 +23,8 @@ import {WORKBENCH_ELEMENT} from '../workbench.model';
 export class WorkbenchPopupInitializer implements Initializer {
 
   public async init(): Promise<void> {
-    const popupContext = await Beans.get(ContextService).lookup<ɵPopupContext>(ɵPOPUP_CONTEXT);
-    if (popupContext !== null) {
+    const popupContext = await MicrofrontendPlatformClient.isConnected() && await Beans.get(ContextService).lookup<ɵPopupContext>(ɵPOPUP_CONTEXT);
+    if (popupContext) {
       // Handles must be registered with `useFactory` to support the bean manager's PreDestroy lifecycle hook.
       Beans.register(WorkbenchPopup, {useFactory: () => new ɵWorkbenchPopup(popupContext)});
       Beans.register(WORKBENCH_ELEMENT, {useExisting: WorkbenchPopup});

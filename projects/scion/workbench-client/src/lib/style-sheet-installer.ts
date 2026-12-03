@@ -7,35 +7,46 @@
  *
  * SPDX-License-Identifier: EPL-2.0
  */
-import {PreDestroy} from '@scion/toolkit/bean-manager';
+import {Beans, Initializer} from '@scion/toolkit/bean-manager';
 import {Arrays} from '@scion/toolkit/util';
+import {ACTIVATION_CONTEXT, ContextService, MicrofrontendPlatform, MicrofrontendPlatformClient, PlatformState} from '@scion/microfrontend-platform';
 
 /**
  * Installs a CSS stylesheet with styles required by the workbench.
  */
-export class StyleSheetInstaller implements PreDestroy {
+export class StyleSheetInstaller implements Initializer {
 
-  private readonly _styleSheet = new CSSStyleSheet({});
+  public async init(): Promise<void> {
+    if (!await MicrofrontendPlatformClient.isConnected()) {
+      return;
+    }
 
-  constructor() {
+    if (await Beans.get(ContextService).isPresent(ACTIVATION_CONTEXT)) {
+      return;
+    }
+
     // Declare styles for the document root element (`<html>`) in a CSS layer.
     // CSS layers have lower priority than "regular" CSS declarations, and the layer name indicates the styles are from @scion/workbench.
 
     // Applies the following styles:
     // - Ensures the document root element is positioned to support `@scion/toolkit/observable/fromBoundingClientRect$` for observing element bounding boxes.
     // - Aligns the document root with the page viewport so the top-level positioning context fills the page viewport (as expected by applications).
-    this._styleSheet.insertRule(`
+    const styleSheet = new CSSStyleSheet({});
+    styleSheet.insertRule(`
       @layer sci-workbench {
         :root {
           position: absolute;
           inset: 0;
+          
+          /* Do not set background color to inherit it from the embedding context, e.g., part or view. */
+          background-color: unset;
         }
       }`,
     );
-    document.adoptedStyleSheets.push(this._styleSheet);
-  }
+    document.adoptedStyleSheets.push(styleSheet);
 
-  public preDestroy(): void {
-    Arrays.remove(document.adoptedStyleSheets, this._styleSheet);
+    MicrofrontendPlatform.onState(PlatformState.Stopped, () => {
+      Arrays.remove(document.adoptedStyleSheets, styleSheet);
+    });
   }
 }

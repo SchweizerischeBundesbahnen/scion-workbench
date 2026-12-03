@@ -201,6 +201,7 @@ The following scopes are allowed:
   
 - `workbench`: If the change affects the `@scion/workbench` NPM package.
 - `workbench-client`: If the change affects the `@scion/workbench-client` NPM package.
+- `workbench-client-angular`: If the change affects the `@scion/workbench-client-angular` NPM package.
 - `workbench-testing-app`: If the change affects the internal testing app for the workbench.
 - `workbench-client-testing-app`: If the change affects the internal testing app for the workbench client.
 - `workbench-getting-started-app`: If the change affects the getting started app for the workbench.
@@ -359,6 +360,23 @@ This chapter describes the tasks to publish a new release for `@scion/workbench-
     - Creates a release on GitHub (https://github.com/SchweizerischeBundesbahnen/scion-workbench/releases)
     - Deploys Getting Started App and Testing App to Vercel
     - Publishes TypeDoc of `@scion/workbench-client` to Vercel
+</details>
+
+<details>
+  <summary><strong>Release Checklist for @scion/workbench-client-angular and related artifacts</strong></summary>
+  <br>
+
+This chapter describes the tasks to publish a new release for `@scion/workbench-client-angular` to NPM.
+
+1. Update `/projects/scion/workbench-client-angular/package.json` with the new version.
+1. Run `npm run workbench-client-angular:changelog` to generate the changelog. Then, review the generated changelog carefully and correct typos and formatting errors, if any.
+1. Commit the changed files using the following commit message: `release(workbench-client-angular): vX.X.X`. Replace `X.X.X` with the current version. Later, when merging the branch into the master branch, a commit message of this format triggers the release action in our [GitHub Actions workflow][link-github-actions-workflow].
+1. Push the commit to the branch `release/workbench-client-angular-X.X.X` and submit a pull request to the master branch. Replace `X.X.X` with the current version.
+1. When merged into the master branch, the release action in our [GitHub Actions workflow][link-github-actions-workflow] does the following:
+    - Creates a Git release tag (prefixed with workbench-client-angular-)
+    - Publishes `@scion/workbench-client-angular` package to NPM (https://www.npmjs.com/package/@scion/workbench-client-angular)
+    - Creates a release on GitHub (https://github.com/SchweizerischeBundesbahnen/scion-workbench/releases)
+    - Deploys Getting Started App and Testing App to Vercel
 
 </details>
 

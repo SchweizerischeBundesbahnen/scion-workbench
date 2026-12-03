@@ -55,10 +55,12 @@ Older versions are no longer supported.
 
 [![@scion/workbench version](https://img.shields.io/npm/v/@scion/workbench/latest?label=%40scion%2Fworkbench)][link-workbench-download]
 [![@scion/workbench-client version](https://img.shields.io/npm/v/@scion/workbench-client/latest?label=%40scion%2Fworkbench-client)][link-workbench-client-download]
+[![@scion/workbench-client-angular version](https://img.shields.io/npm/v/@scion/workbench-client-angular/latest?label=%40scion%2Fworkbench-client-angular)][link-workbench-client-angular-download]
 [![Continuous Integration and Delivery][link-github-actions-workflow:status]][link-github-actions-workflow]
 
 [link-workbench-download]: https://www.npmjs.com/package/@scion/workbench
 [link-workbench-client-download]: https://www.npmjs.com/package/@scion/workbench-client
+[link-workbench-client-angular-download]: https://www.npmjs.com/package/@scion/workbench-client-angular
 [link-github-actions-workflow]: https://github.com/SchweizerischeBundesbahnen/scion-workbench/actions
 [link-github-actions-workflow:status]: https://github.com/SchweizerischeBundesbahnen/scion-workbench/actions/workflows/workflow.yml/badge.svg
 

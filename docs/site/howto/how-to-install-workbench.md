@@ -16,7 +16,7 @@ Follow these steps to install the SCION Workbench in an Angular application.
 Run the following command to install the SCION Workbench and required dependencies.
 
 ```console
-npm install @scion/workbench @scion/workbench-client @scion/toolkit @scion/components @scion/microfrontend-platform @angular/cdk --save
+npm install @scion/workbench @scion/workbench-client @scion/workbench-client-angular @scion/toolkit @scion/components @scion/microfrontend-platform @angular/cdk
 ```
 
 </details>

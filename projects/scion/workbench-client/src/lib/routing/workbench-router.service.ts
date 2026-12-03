@@ -10,7 +10,7 @@
 
 import {Qualifier} from '@scion/microfrontend-platform';
 import {Empty} from '../common/utility-types';
-import {PartId} from '../workbench.identifiers';
+import {PartId, ViewId} from '../workbench.identifiers';
 
 /**
  * Enables navigation of workbench views.
@@ -75,9 +75,9 @@ export interface WorkbenchNavigationExtras {
    * - `blank`:  Opens a new view and navigates it.
    * - `<viewId>`: Navigates the specified view. If already opened, replaces it, or opens a new view otherwise.
    */
-  target?: string | 'blank' | 'auto';
+  target?: ViewId | string | 'blank' | 'auto';
   /**
-   * Controls which part to navigate views in.
+   * Controls in which part to navigate views.
    *
    * If {@link target} is `blank`, opens the view in the specified part.
    * If {@link target} is `auto`, navigates matching views in the specified part, or opens a new view in that part otherwise.

@@ -1,0 +1,4 @@
+{
+  "build": "docs/site/changelog-workbench-client-angular/changelog.md",
+  "files": ["docs/site/changelog-workbench-client-angular/changelog.template.md"]
+}

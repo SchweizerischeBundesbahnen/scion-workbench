@@ -11,20 +11,20 @@
 import {EnvironmentProviders, inject, Injector, makeEnvironmentProviders} from '@angular/core';
 import {map, Observable} from 'rxjs';
 import {provideMicrofrontendPlatformInitializer} from '../microfrontend-platform-initializer';
-import {WorkbenchClient} from '@scion/workbench-client';
+import {ɵcreateDestroyableInjector} from '@scion/components/common';
+import {ɵinstallWorkbenchTextProviderCapability} from '@scion/workbench-client';
 import {toObservable} from '@angular/core/rxjs-interop';
 import {text} from '@scion/components/text';
-import {ɵcreateDestroyableInjector} from '@scion/components/common';
 
 /**
- * Registers a text provider for micro apps to request texts from the host app.
+ * Registers a text provider for micro applications to request texts from the host app.
  */
 export function provideHostTextProvider(): EnvironmentProviders {
   return makeEnvironmentProviders([
     provideMicrofrontendPlatformInitializer(() => {
       const rootInjector = inject(Injector);
 
-      WorkbenchClient.registerTextProvider((key, params) => {
+      return ɵinstallWorkbenchTextProviderCapability((key, params) => {
         // Delegate to text provider registered in @scion/components.
         // Use a wrapper observable to bind `text()` to the lifecycle of the subscription.
         return new Observable(observer => {

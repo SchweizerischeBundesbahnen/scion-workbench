@@ -9,7 +9,7 @@
  */
 
 import {Beans, Initializer} from '@scion/toolkit/bean-manager';
-import {ContextService} from '@scion/microfrontend-platform';
+import {ContextService, MicrofrontendPlatformClient} from '@scion/microfrontend-platform';
 import {WorkbenchView} from './workbench-view.model';
 import {ɵVIEW_ID_CONTEXT_KEY, ɵWorkbenchView} from './ɵworkbench-view.model';
 import {WORKBENCH_ELEMENT} from '../workbench.model';
@@ -23,8 +23,8 @@ import {ViewId} from '../workbench.identifiers';
 export class WorkbenchViewInitializer implements Initializer {
 
   public async init(): Promise<void> {
-    const viewId = await Beans.get(ContextService).lookup<ViewId>(ɵVIEW_ID_CONTEXT_KEY);
-    if (viewId !== null) {
+    const viewId = await MicrofrontendPlatformClient.isConnected() && await Beans.get(ContextService).lookup<ViewId>(ɵVIEW_ID_CONTEXT_KEY);
+    if (viewId) {
       // Handles must be registered with `useFactory` to support the bean manager's PreDestroy lifecycle hook.
       Beans.register(WorkbenchView, {useFactory: () => new ɵWorkbenchView(viewId)});
       Beans.register(WORKBENCH_ELEMENT, {useExisting: WorkbenchView});

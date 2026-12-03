@@ -23,6 +23,7 @@ import {provideMainAreaInitialPartId} from './workbench/main-area-initial-part-i
 import {provideDesignTokens} from './workbench/provide-design-tokens';
 import {ActiveWorkbenchElementCollector} from './active-workbench-element-log-page/active-workbench-element-collector.service';
 import {provideTextFromStorage, provideValueFromStorage} from './text/storage-text-provider';
+import {provideTextIntentInterceptor} from './text/text-intent-interceptor';
 import {provideWorkbenchLauncher} from './workbench-launcher.provider';
 import {provideRoutesFromStorage} from './route-registration.service';
 import {provideRoutesForHostCapabilities} from './host-app.manifest';
@@ -49,6 +50,7 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsIfEnabled(),
     provideValueFromStorage(),
     provideTextFromStorage(),
+    provideTextIntentInterceptor(),
   ],
 };
 
