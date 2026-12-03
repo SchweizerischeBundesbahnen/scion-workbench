@@ -51,7 +51,7 @@ export class ɵWorkbenchTextService implements WorkbenchTextService, PreDestroy 
         .set('params', Object.fromEntries(params)),
     };
 
-    const text$ = Beans.get(IntentClient).request$<string | undefined>(translateIntent, undefined, {retain: true})
+    const text$ = Beans.get(IntentClient).request$<string | undefined>(translateIntent)
       .pipe(
         // Ensure the observable to never complete independent of text provider request completion, providing consistent
         // behavior to consumers and simplifying cache cleanup as finalize is only called when the last subscriber unsubscribes,

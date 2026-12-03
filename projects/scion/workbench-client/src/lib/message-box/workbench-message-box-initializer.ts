@@ -9,7 +9,7 @@
  */
 
 import {Beans, Initializer} from '@scion/toolkit/bean-manager';
-import {ContextService} from '@scion/microfrontend-platform';
+import {ContextService, MicrofrontendPlatformClient} from '@scion/microfrontend-platform';
 import {ɵWorkbenchMessageBox} from './ɵworkbench-message-box.model';
 import {WorkbenchMessageBox} from './workbench-message-box.model';
 import {ɵMESSAGE_BOX_CONTEXT, ɵMessageBoxContext} from './ɵworkbench-message-box-context';
@@ -23,8 +23,8 @@ import {WORKBENCH_ELEMENT} from '../workbench.model';
 export class WorkbenchMessageBoxInitializer implements Initializer {
 
   public async init(): Promise<void> {
-    const messageBoxContext = await Beans.get(ContextService).lookup<ɵMessageBoxContext>(ɵMESSAGE_BOX_CONTEXT);
-    if (messageBoxContext !== null) {
+    const messageBoxContext = await MicrofrontendPlatformClient.isConnected() && await Beans.get(ContextService).lookup<ɵMessageBoxContext>(ɵMESSAGE_BOX_CONTEXT);
+    if (messageBoxContext) {
       // Handles must be registered with `useFactory` to support the bean manager's PreDestroy lifecycle hook.
       Beans.register(WorkbenchMessageBox, {useFactory: () => new ɵWorkbenchMessageBox(messageBoxContext)});
       Beans.register(WORKBENCH_ELEMENT, {useExisting: WorkbenchMessageBox});

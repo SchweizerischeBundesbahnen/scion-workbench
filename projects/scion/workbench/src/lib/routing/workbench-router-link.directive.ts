@@ -8,7 +8,7 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-import {Directive, ElementRef, HostListener, inject, input, signal, Signal} from '@angular/core';
+import {Directive, ElementRef, inject, input, signal, Signal} from '@angular/core';
 import {WorkbenchRouter} from './workbench-router.service';
 import {LocationStrategy} from '@angular/common';
 import {ActivatedRoute, NavigationEnd, Router} from '@angular/router';
@@ -45,6 +45,7 @@ import {createNavigationFromCommands, ɵWorkbenchRouter} from './ɵworkbench-rou
 @Directive({
   selector: '[wbRouterLink]',
   host: {
+    '(click)': 'onClick($event)',
     '[attr.href]': 'href()',
   },
 })
@@ -60,19 +61,18 @@ export class WorkbenchRouterLinkDirective {
 
   protected readonly href = this.computeHrefIfLink();
 
-  @HostListener('click', ['$event.button', '$event.ctrlKey', '$event.metaKey'])
-  protected onClick(button: number, ctrlKey: boolean, metaKey: boolean): boolean {
-    if (button !== 0) { // not primary mouse button pressed
+  protected onClick(event: PointerEvent): boolean {
+    if (event.button !== 0) { // not primary mouse button pressed
       return true;
     }
 
-    const extras = this.computeNavigationExtras(ctrlKey, metaKey);
+    const extras = this.computeNavigationExtras(event.ctrlKey, event.metaKey);
     void this._workbenchRouter.navigate(this.commands(), extras);
     return false;
   }
 
   /**
-   * Computes navigation extras based on the given extras and contextual route.
+   * Computes navigation extras based on the given extras and this directive's injection context.
    */
   private computeNavigationExtras(ctrlKey: boolean = false, metaKey: boolean = false): WorkbenchNavigationExtras {
     const controlPressed = ctrlKey || metaKey;

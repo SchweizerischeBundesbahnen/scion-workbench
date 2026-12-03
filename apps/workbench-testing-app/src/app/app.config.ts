@@ -27,6 +27,7 @@ import {provideWorkbenchLauncher} from './workbench-launcher.provider';
 import {provideRoutesFromStorage} from './route-registration.service';
 import {provideRoutesForHostCapabilities} from './host-app.manifest';
 import {provideRoutesForPerspectives} from './app.perspectives';
+import {provideTextIntentInterceptor} from './text/text-intent-interceptor';
 
 /**
  * Central place to configure the workbench-testing-app.
@@ -48,6 +49,7 @@ export const appConfig: ApplicationConfig = {
     provideWorkbenchInitializer(() => void inject(ActiveWorkbenchElementCollector)),
     provideAnimationsIfEnabled(),
     provideValueFromStorage(),
+    provideTextIntentInterceptor(),
   ],
 };
 

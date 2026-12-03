@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2022 Swiss Federal Railways
+ * Copyright (c) 2018-2026 Swiss Federal Railways
  *
  * This program and the accompanying materials are made
  * available under the terms of the Eclipse Public License 2.0
@@ -14,7 +14,10 @@ import {observeIn, subscribeIn} from '@scion/toolkit/operators';
 import {ObservableDecorator} from '@scion/microfrontend-platform';
 
 /**
- * Mirrors the source, but ensures subscription and emission {@link NgZone} to be identical.
+ * Synchronizes observable emissions with the Angular zone.
+ *
+ * Mirrors the source, emitting in the {@link NgZone} in which the observable was subscribed,
+ * i.e., inside the Angular zone if subscribed inside, or outside otherwise.
  */
 export class NgZoneObservableDecorator implements ObservableDecorator {
 

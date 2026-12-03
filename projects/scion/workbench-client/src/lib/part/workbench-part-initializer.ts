@@ -9,7 +9,7 @@
  */
 
 import {Beans, Initializer} from '@scion/toolkit/bean-manager';
-import {ContextService} from '@scion/microfrontend-platform';
+import {ContextService, MicrofrontendPlatformClient} from '@scion/microfrontend-platform';
 import {ɵWorkbenchPart} from './ɵworkbench-part.model';
 import {WorkbenchPart} from './workbench-part.model';
 import {ɵWORKBENCH_PART_CONTEXT, ɵWorkbenchPartContext} from './ɵworkbench-part-context';
@@ -23,8 +23,8 @@ import {WORKBENCH_ELEMENT} from '../workbench.model';
 export class WorkbenchPartInitializer implements Initializer {
 
   public async init(): Promise<void> {
-    const partContext = await Beans.get(ContextService).lookup<ɵWorkbenchPartContext>(ɵWORKBENCH_PART_CONTEXT);
-    if (partContext !== null) {
+    const partContext = await MicrofrontendPlatformClient.isConnected() && await Beans.get(ContextService).lookup<ɵWorkbenchPartContext>(ɵWORKBENCH_PART_CONTEXT);
+    if (partContext) {
       // Handles must be registered with `useFactory` to support the bean manager's PreDestroy lifecycle hook.
       Beans.register(WorkbenchPart, {useFactory: () => new ɵWorkbenchPart(partContext)});
       Beans.register(WORKBENCH_ELEMENT, {useExisting: WorkbenchPart});

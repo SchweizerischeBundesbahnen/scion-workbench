@@ -8,7 +8,7 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-import {EnvironmentProviders, inject, makeEnvironmentProviders, Signal} from '@angular/core';
+import {computed, EnvironmentProviders, inject, makeEnvironmentProviders, Signal} from '@angular/core';
 import {SESSION_STORAGE} from '../session.storage';
 import {map, take} from 'rxjs/operators';
 import {toSignal} from '@angular/core/rxjs-interop';
@@ -29,15 +29,8 @@ export function provideTextFromStorage(key: string, params: {[name: string]: str
     return undefined;
   }
 
-  const translatable = Object.entries(params).reduce((translatable, [name, value]) => `${translatable};${name}=${value}`, `%${key}`);
-  console.debug(`[TextProvider][${Beans.get(APP_IDENTITY)}] Requesting text: ${translatable}`);
-
-  const text$ = inject(SESSION_STORAGE).observe$<string | undefined>(`textprovider.texts.${key}`)
-    .pipe(
-      substituteParams(params),
-      map(text => text ?? `%${key}`),
-    );
-  return toSignal(text$, {initialValue: ''});
+  const text = toSignal(inject(SESSION_STORAGE).observe$<string | undefined>(`textprovider.texts.${key}`).pipe(substituteParams(params)));
+  return computed(() => text() ?? '');
 }
 
 /**

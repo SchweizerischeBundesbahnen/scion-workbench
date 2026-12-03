@@ -1,7 +1,7 @@
 {
   "name": "@scion/workbench-client",
   "version": "1.0.0-beta.44",
-  "description": "SCION Workbench Client provides core API for a web app to interact with SCION Workbench and other microfrontends. It is a pure TypeScript library based on the framework-agnostic `@scion/microfrontend-platform` library and can be used with any web stack.",
+  "description": "Enables a micro application to interact with the SCION Workbench and other micro applications.",
   "license": "EPL-2.0",
   "private": false,
   "publishConfig": {
@@ -19,14 +19,14 @@
   },
   "peerDependencies": {
     "rxjs": "^7.8.0",
-    "@scion/toolkit": "^2.1.0",
-    "@scion/microfrontend-platform": "^3.0.0"
+    "@scion/toolkit": "^2.5.0",
+    "@scion/microfrontend-platform": "^3.0.1"
   },
   "keywords": [
     "scion",
+    "scion workbench",
     "scion workbench client",
-    "microfrontend",
-    "micro-frontend"
+    "microfrontend"
   ],
   "repository": {
     "type": "git",

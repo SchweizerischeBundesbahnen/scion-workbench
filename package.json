@@ -28,7 +28,7 @@
     "copy-src:scion-components.internal": "cpx --clean --watch --verbose \"../scion-toolkit/projects/scion/components.internal/**\" \"./src-lib/@scion/components.internal\"",
     "copy-src:scion-microfrontend-platform": "cpx --clean --watch --verbose \"../scion-microfrontend-platform/projects/scion/microfrontend-platform/**\" \"./src-lib/@scion/microfrontend-platform\"",
 
-    "workbench-client:build": "ng build --configuration production @scion/workbench-client",
+    "workbench-client:build": "ng build @scion/workbench-client --configuration production",
     "workbench-client:lint": "ng lint @scion/workbench-client",
     "workbench-client:test": "ng test @scion/workbench-client",
     "workbench-client:typedoc": "typedoc --tsconfig projects/scion/workbench-client/tsconfig.lib.prod.typedoc.json --favicon resources/branding/favicon.ico",
@@ -36,7 +36,11 @@
     "workbench-client:changelog:full": "conventional-changelog --commit-path projects/scion/workbench-client -k projects/scion/workbench-client/package.json -t workbench-client- -p angular -i CHANGELOG_WORKBENCH_CLIENT.md -s && markdown-include docs/site/changelog-workbench-client/changelog.template.json",
     "workbench-client:changelog:latest": "conventional-changelog --commit-path projects/scion/workbench-client -k projects/scion/workbench-client/package.json -t workbench-client- -p angular -o CHANGELOG_WORKBENCH_CLIENT_LATEST.md",
 
-    "workbench:build": "ng build --configuration production @scion/workbench",
+    "workbench-client-angular:build": "ng build @scion/workbench-client-angular --configuration production",
+    "workbench-client-angular:lint": "ng lint @scion/workbench-client-angular",
+    "workbench-client-angular:test": "ng test @scion/workbench-client-angular",
+
+    "workbench:build": "ng build @scion/workbench --configuration production",
     "workbench:lint": "ng lint @scion/workbench",
     "workbench:test": "ng test @scion/workbench",
     "workbench:test-zone": "ng run @scion/workbench:test-zone",
@@ -48,10 +52,10 @@
     "workbench-getting-started-app:lint": "ng lint workbench-getting-started-app",
     "workbench-getting-started-app:serve": "ng serve workbench-getting-started-app --port 4500",
 
-    "workbench-testing-app-common:build": "ng build --configuration production workbench-testing-app-common",
+    "workbench-testing-app-common:build": "ng build workbench-testing-app-common --configuration production",
     "workbench-testing-app-common:lint": "ng lint workbench-testing-app-common",
 
-    "workbench-client-testing-app-common:build": "ng build --configuration production workbench-client-testing-app-common",
+    "workbench-client-testing-app-common:build": "ng build workbench-client-testing-app-common --configuration production",
     "workbench-client-testing-app-common:lint": "ng lint workbench-client-testing-app-common",
 
     "workbench-testing-app:build": "ng build workbench-testing-app --configuration=development",
@@ -101,10 +105,10 @@
     "@angular/forms": "22.0.1",
     "@angular/platform-browser": "22.0.1",
     "@angular/router": "22.0.1",
-    "@scion/components": "22.2.0",
+    "@scion/components": "22.9.1",
     "@scion/components.internal": "22.0.0",
     "@scion/microfrontend-platform": "3.0.0",
-    "@scion/toolkit": "2.1.0",
+    "@scion/toolkit": "2.5.0",
     "rxjs": "7.8.2",
     "tslib": "2.8.1",
     "zone.js": "0.16.2"

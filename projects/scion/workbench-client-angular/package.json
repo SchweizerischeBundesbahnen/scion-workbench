@@ -1,0 +1,37 @@
+{
+  "name": "@scion/workbench-client-angular",
+  "version": "21.0.0",
+  "description": "Enables an Angular micro application to interact with the SCION Workbench and other micro applications.",
+  "license": "EPL-2.0",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/SchweizerischeBundesbahnen/scion-workbench",
+  "bugs": {
+    "url": "https://github.com/SchweizerischeBundesbahnen/scion-workbench/issues"
+  },
+  "author": {
+    "name": "SCION contributors"
+  },
+  "dependencies": {
+    "tslib": "^2.8.0"
+  },
+  "peerDependencies": {
+    "@angular/core": "^22.0.0",
+    "@scion/workbench-client": "^1.0.0-beta.45",
+    "@scion/microfrontend-platform": "^3.0.1",
+    "@scion/components": "^22.3.0",
+    "rxjs": "^7.8.0"
+  },
+  "keywords": [
+    "scion",
+    "scion workbench",
+    "scion workbench client angular",
+    "microfrontend"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SchweizerischeBundesbahnen/scion-workbench.git"
+  }
+}

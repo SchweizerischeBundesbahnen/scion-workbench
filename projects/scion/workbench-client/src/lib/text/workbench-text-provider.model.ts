@@ -8,16 +8,17 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-import {Observable} from 'rxjs';
 import {Capability, ParamDefinition} from '@scion/microfrontend-platform';
 import {WorkbenchCapabilities} from '../workbench-capabilities.enum';
+import {MaybeObservable} from '@scion/toolkit/types';
 
 /**
- * Signature of a function to provide texts to the SCION Workbench and micro apps.
+ * Signature of a function to provide texts to the SCION Workbench and other micro applications.
  *
  * Texts starting with the percent symbol (`%`) are passed to the text provider for translation, with the percent symbol omitted.
  *
- * A text provider can be registered via {@link WorkbenchClient.registerTextProvider} in the Activator.
+ * A text provider can be registered via options object when connecting to the workbench using {@link WorkbenchClient.connect}.
+ * Angular applications using `@scion/workbench-client-angular` should register a text provider via `provideTextProvider` function.
  *
  * @param key - Translation key of the text.
  * @param params - Parameters used for text interpolation.
@@ -26,12 +27,12 @@ import {WorkbenchCapabilities} from '../workbench-capabilities.enum';
  *
  * @category Localization
  */
-export type WorkbenchTextProviderFn = (key: string, params: {[name: string]: string}) => Observable<string | undefined> | string | undefined;
+export type WorkbenchTextProviderFn = (key: string, params: {[name: string]: string}) => MaybeObservable<string | undefined>;
 
 /**
- * Provides texts to the SCION Workbench and micro apps.
+ * Provides texts to the SCION Workbench and micro applications.
  *
- * @see WorkbenchClient.registerTextProvider
+ * @see WorkbenchClient.connect
  * @see WorkbenchTextService.text$
  *
  * @category Localization
@@ -55,8 +56,10 @@ export interface WorkbenchTextProviderCapability extends Capability {
  *
  * A translation key starts with the percent symbol (`%`) and may include parameters in matrix notation for text interpolation.
  *
- * Key and parameters are passed to the registered text provider for translation. Applications can register a text provider
- * using {@link WorkbenchClient.registerTextProvider}.
+ * Key and parameters are passed to registered text providers for translation.
+ *
+ * Applications can register a text provider when connecting to the workbench using {@link WorkbenchClient.connect}.
+ * Angular applications using `@scion/workbench-client-angular` should register a text provider via `provideTextProvider` function.
  *
  * Semicolons in interpolation parameters must be escaped with two backslashes (`\\;`).
  *
@@ -64,7 +67,7 @@ export interface WorkbenchTextProviderCapability extends Capability {
  * - `%key`: translation key
  * - `%key;param=value`: translation key with a single interpolation parameter
  * - `%key;param1=value1;param2=value2`: translation key with multiple interpolation parameters
- * - `text`: no translation key, text is returned as is
+ * - `text`: no translation key; text is returned as is
  *
  * @category Localization
  */
