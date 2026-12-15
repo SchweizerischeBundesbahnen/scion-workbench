@@ -287,9 +287,9 @@ export interface PartExtras {
 }
 
 /**
- * Controls the appearance of a docked part and its toggle button.
+ * Controls the appearance of a docked part and its toggle button in the docking area.
  *
- * A docked part is a part that is docked to the left, right, or bottom side of the workbench.
+ * A docked part is a part docked to the left, right, or bottom side of the workbench.
  *
  * Docked parts can be minimized to create more space for the main content. Users cannot drag
  * views into or out of docked parts.

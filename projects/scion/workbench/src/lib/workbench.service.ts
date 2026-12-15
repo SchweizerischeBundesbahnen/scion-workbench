@@ -217,13 +217,13 @@ export abstract class WorkbenchService {
     /**
      * Controls the alignment of the bottom docked panel.
      *
-     * Defaults to the `--sci-workbench-layout-panel-align` design token, or `justify` if not set.
+     * Defaults to the `--sci-workbench-activity-panel-bottom-align` design token, or `justify` if not set.
      */
     panelAlignment: WritableSignal<'left' | 'right' | 'center' | 'justify'>;
     /**
      * Controls animation of docked panels.
      *
-     * Defaults to the `--sci-workbench-layout-panel-animate` design token, or `true` if not set.
+     * Defaults to the `--sci-workbench-activity-panel-animate` design token, or `true` if not set.
      */
     panelAnimation: WritableSignal<boolean>;
   };
