@@ -296,18 +296,12 @@ export interface PartExtras {
  */
 export interface DockedPartExtras {
   /**
-   * Icon (key) displayed in the toggle button.
+   * Specifies the icon to be displayed in the docking area for the part.
    *
-   * The actual icon is resolved through an {@link WorkbenchIconProviderFn} registered in {@link WorkbenchConfig.iconProvider}.
+   * SCION uses icon providers to render icons. An icon provider can be registered using {@link provideIconProvider}.
    *
-   * If no icon provider is configured, the icon defaults to a Material Icon font ligature. The default icon provider requires
-   * the application to include the Material icon font, for example in `styles.scss`, as follows:
-   *
-   * ```scss
-   * @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded');
-   * ```
-   *
-   * The application can then reference icons from the Material Icons Font: https://fonts.google.com/icons
+   * Defaults to a Material icon provider if the application has not registered an icon provider, interpreting the icon as a Material Icon font ligature.
+   * Refer to https://fonts.google.com/icons for available Material icons and instructions on including the Material icon font.
    */
   icon: string;
   /**

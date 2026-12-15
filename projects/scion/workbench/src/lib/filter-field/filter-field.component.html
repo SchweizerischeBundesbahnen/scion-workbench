@@ -1,5 +1,5 @@
 <label [for]="id" class="filter-icon">
-  <wb-icon icon="workbench.search"/>
+  <sci-icon>scion:search</sci-icon>
 </label>
 <input #input
        [attr.id]="id"
@@ -8,5 +8,5 @@
        [tabindex]="tabindex() ?? 0"
        [placeholder]="placeholder() ?? ''">
 <button class="clear" tabindex="-1" (click)="onClear()" [title]="('%workbench.clear.tooltip' | wbText)()">
-  <wb-icon icon="workbench.clear"/>
+  <sci-icon>scion:clear</sci-icon>
 </button>

@@ -8,11 +8,11 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-import {Component, DOCUMENT, effect, ElementRef, inject, NgZone, Provider, signal, untracked, viewChild, ChangeDetectionStrategy} from '@angular/core';
+import {ChangeDetectionStrategy, Component, DOCUMENT, effect, ElementRef, inject, NgZone, Provider, signal, untracked, viewChild} from '@angular/core';
 import {fromEvent, NEVER, Observable, timer} from 'rxjs';
 import {NgComponentOutlet} from '@angular/common';
 import {TextPipe} from '../text/text.pipe';
-import {IconComponent} from '../icon/icon.component';
+import {SciIconComponent} from '@scion/components/icon';
 import {ɵWorkbenchNotification} from './ɵworkbench-notification.model';
 import {trackFocus} from '../focus/workbench-focus-tracker.service';
 import {SciViewportComponent} from '@scion/components/viewport';
@@ -29,7 +29,7 @@ import {GLASS_PANE_BLOCKABLE, GLASS_PANE_OPTIONS, GlassPaneDirective, GlassPaneO
   styleUrl: './workbench-notification.component.scss',
   imports: [
     TextPipe,
-    IconComponent,
+    SciIconComponent,
     NgComponentOutlet,
     SciViewportComponent,
   ],

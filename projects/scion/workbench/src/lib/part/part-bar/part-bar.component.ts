@@ -8,7 +8,7 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-import {Component, computed, effect, ElementRef, inject, InjectionToken, NgZone, Signal, untracked, viewChild, ChangeDetectionStrategy} from '@angular/core';
+import {ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, InjectionToken, NgZone, Signal, untracked, viewChild} from '@angular/core';
 import {ɵWorkbenchPart} from '../ɵworkbench-part.model';
 import {ɵWorkbenchRouter} from '../../routing/ɵworkbench-router.service';
 import {PartActionComponent} from '../part-action/part-action.component';
@@ -19,7 +19,7 @@ import {NgClass} from '@angular/common';
 import {EMPTY, fromEvent, mergeMap, of, pairwise, withLatestFrom} from 'rxjs';
 import {subscribeIn} from '@scion/toolkit/operators';
 import {TextPipe} from '../../text/text.pipe';
-import {IconComponent} from '../../icon/icon.component';
+import {SciIconComponent} from '@scion/components/icon';
 
 /**
  * DI token to inject the HTML element of the {@link PartBarComponent}.
@@ -36,7 +36,7 @@ export const PART_BAR_ELEMENT = new InjectionToken<HTMLElement>('PART_BAR_ELEMEN
     ViewListButtonComponent,
     NgClass,
     TextPipe,
-    IconComponent,
+    SciIconComponent,
   ],
   // Required for backward compatibility for zone-based applications to support child components with eager change detection.
   changeDetection: ChangeDetectionStrategy.Eager, // eslint-disable-line @angular-eslint/prefer-on-push-component-change-detection

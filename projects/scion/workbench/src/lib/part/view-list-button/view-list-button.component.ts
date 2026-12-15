@@ -13,7 +13,7 @@ import {ConnectedPosition, Overlay, OverlayConfig, OverlayRef} from '@angular/cd
 import {ComponentPortal} from '@angular/cdk/portal';
 import {ViewListComponent} from '../view-list/view-list.component';
 import {WorkbenchPart} from '../workbench-part.model';
-import {IconComponent} from '../../icon/icon.component';
+import {SciIconComponent} from '@scion/components/icon';
 
 @Component({
   selector: 'wb-view-list-button',
@@ -24,7 +24,7 @@ import {IconComponent} from '../../icon/icon.component';
     '[attr.tabindex]': '0',
   },
   imports: [
-    IconComponent,
+    SciIconComponent,
   ],
 })
 export class ViewListButtonComponent {

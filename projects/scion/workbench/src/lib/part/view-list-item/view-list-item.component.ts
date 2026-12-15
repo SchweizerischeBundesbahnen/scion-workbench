@@ -17,7 +17,7 @@ import {ViewId} from '../../workbench.identifiers';
 import {WorkbenchView} from '../../view/workbench-view.model';
 import {VIEW_TAB_RENDERING_CONTEXT, ViewTabRenderingContext} from '../../workbench.constants';
 import {TextPipe} from '../../text/text.pipe';
-import {IconComponent} from '../../icon/icon.component';
+import {SciIconComponent} from '@scion/components/icon';
 
 @Component({
   selector: 'wb-view-list-item',
@@ -26,7 +26,7 @@ import {IconComponent} from '../../icon/icon.component';
   imports: [
     CdkPortalOutlet,
     TextPipe,
-    IconComponent,
+    SciIconComponent,
   ],
   host: {
     '[class.active]': 'view().active()',

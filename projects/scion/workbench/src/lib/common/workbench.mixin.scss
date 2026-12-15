@@ -26,6 +26,7 @@
   user-select: none;
   overflow: hidden;
   cursor: var(--sci-button-cursor);
+  --sci-icon-size: var(--sci-button-icon-size);
 
   &:hover:where(:not(:disabled)) {
     background-color: var(--sci-button-background-color-hover);

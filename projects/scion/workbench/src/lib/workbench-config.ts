@@ -16,7 +16,7 @@ import {MicrofrontendPlatformConfigLoader} from './microfrontend-platform/microf
 import {WorkbenchPerspectives} from './perspective/workbench-perspective.model';
 import {WorkbenchStorage} from './storage/workbench-storage';
 import {WorkbenchTextProviderFn} from './text/workbench-text-provider.model';
-import {WorkbenchIconProviderFn} from './icon/workbench-icon-provider.model';
+import {SciIconProviderFn} from '@scion/components/icon';
 import {WorkbenchLayoutFn} from './layout/workbench-layout';
 
 /**
@@ -89,27 +89,22 @@ export abstract class WorkbenchConfig {
    *
    * Defaults to a Material icon provider, interpreting the icon as a Material icon ligature.
    *
-   * The default icon provider requires the application to include the Material icon font, for example in `styles.scss`, as follows:
+   * Refer to https://fonts.google.com/icons for available Material icons and https://developers.google.com/fonts/docs/material_symbols#use_in_web
+   * for instructions on including the Material icon font.
+   *
+   * @example - Importing the Material icon font in `src/styles.scss`
    * ```scss
-   * @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded');
+   * @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..24,400,0&display=block');
    * ```
    *
-   * The SCION Workbench uses the following icons:
-   * - `workbench.clear`: Clear button in input fields
-   * - `workbench.close`: Close button in views, dialogs and notifications
-   * - `workbench.dirty`: Visual indicator for view with unsaved content
-   * - `workbench.menu_down`: Menu button of drop down menus
-   * - `workbench.minimize`: Minimize button in docked parts
-   * - `workbench.pin`: Visual indicator for a pinned view
-   * - `workbench.search`: Visual indicator in search or filter fields
+   * Built-in SCION icons start with the `scion:` prefix. To not replace SCION icons, the icon provider can return `undefined` for icons starting with the `scion:` prefix.
+   * Refer to https://icons.scion.vercel.app for available SCION icons.
    *
-   * To not replace built-in workbench icons, the icon provider can return `undefined` for icons starting with the `workbench.` prefix.
-   *
-   * The function can call `inject` to get any required dependencies.
+   * The function can call `inject` to get required dependencies.
    *
    * @see WorkbenchIconProviderFn
    */
-  public abstract iconProvider?: WorkbenchIconProviderFn;
+  public abstract iconProvider?: SciIconProviderFn;
 
   /**
    * Specifies the component to display in `<wb-workbench>` while the workbench is starting.

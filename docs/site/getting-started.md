@@ -61,7 +61,7 @@ Add `provideWorkbench()` to the list of providers in your `app.config.ts`. Added
       providers: [
 [+]     provideWorkbench(),
 [+]     provideRouter([], withComponentInputBinding()),
-[+]     provideAnimations(), // temporary: required until SCION Workbench drops the deprecated Angular animations dependency.
+[+]     provideAnimations(), // Required until SCION Workbench drops the deprecated Angular animations dependency.
       ],
     };
 ```
@@ -99,7 +99,7 @@ Import the SCION Workbench component in `app.component.ts`.
     }
 ```
 
-The workbench itself does not position nor lay out the `<wb-workbench>` component. Depending on your requirements, you may want the workbench to fill the entire page viewport or only parts of it, for example, if you have an application header.
+The workbench itself does not position nor lay out the `<wb-workbench>` component. Depending on your requirements, you may want the workbench to fill the entire page viewport or only parts of it, for example, if you have a header or footer.
 
 For a quick start, position the workbench absolutely and align it with the page viewport. Open `app.component.scss` and change it as follows:
 ```scss
@@ -114,13 +114,16 @@ For a quick start, position the workbench absolutely and align it with the page 
     <summary><strong>Add SCION Workbench Styles</strong></summary>
     <br>
 
-The workbench requires some styles to be imported into `styles.scss`, as follows:
+Import required styles and icons in `src/styles.scss`:
+
 
 ```scss
+// Load workbench theme.
 @use '@scion/workbench';
-```
 
-Next, download the workbench icon font from <a href="https://github.com/SchweizerischeBundesbahnen/scion-workbench/raw/master/resources/scion-workbench-icons/fonts/fonts.zip">GitHub</a>. After downloading, unzip the font files and place the extracted files in the `/public/fonts` folder.
+// Load SCION icon font.
+@import url('https://cdn.jsdelivr.net/npm/@scion/icons/scion-icon-font.css');
+```
 
 </details>
 
@@ -128,14 +131,14 @@ Next, download the workbench icon font from <a href="https://github.com/Schweize
     <summary><strong>Install Material Icons and Roboto Font</strong></summary>
     <br>
 
-In this getting started guide, we will use Material icons. To import Material icons, add the following line to `styles.scss`.
+In this getting started guide, we will use Material icons. To import Material icons, add the following line to `src/styles.scss`.
 
 
 ```scss
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..24,400,0&display=block');
 ```
 
-For a nice typography, you can also install the Roboto font by adding the following lines to `styles.scss`:
+For a nice typography, you can also install the Roboto font by adding the following lines to `src/styles.scss`:
 
 ```scss
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap');

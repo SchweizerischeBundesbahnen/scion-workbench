@@ -37,6 +37,6 @@
 <!-- Minimize Button -->
 @if (part.canMinimize()) {
   <button (click)="onMinimize()" [title]="('%workbench.minimize.tooltip' | wbText)()" class="minimize e2e-minimize">
-    <wb-icon icon="workbench.minimize"/>
+    <sci-icon>scion:minimize</sci-icon>
   </button>
 }

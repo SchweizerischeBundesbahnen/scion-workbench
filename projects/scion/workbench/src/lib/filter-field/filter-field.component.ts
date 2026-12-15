@@ -15,7 +15,7 @@ import {FocusMonitor, FocusOrigin} from '@angular/cdk/a11y';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {UUID} from '@scion/toolkit/uuid';
 import {TextPipe} from '../text/text.pipe';
-import {IconComponent} from '../icon/icon.component';
+import {SciIconComponent} from '@scion/components/icon';
 
 /**
  * Provides a filter control.
@@ -27,7 +27,7 @@ import {IconComponent} from '../icon/icon.component';
   imports: [
     ReactiveFormsModule,
     TextPipe,
-    IconComponent,
+    SciIconComponent,
   ],
   providers: [
     {provide: NG_VALUE_ACCESSOR, multi: true, useExisting: forwardRef(() => FilterFieldComponent)},

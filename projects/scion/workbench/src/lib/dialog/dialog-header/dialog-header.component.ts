@@ -11,7 +11,7 @@
 import {Component, inject} from '@angular/core';
 import {ɵWorkbenchDialog} from '../ɵworkbench-dialog.model';
 import {TextPipe} from '../../text/text.pipe';
-import {IconComponent} from '../../icon/icon.component';
+import {SciIconComponent} from '@scion/components/icon';
 
 /**
  * Renders the dialog header with a close button and optional title.
@@ -22,7 +22,7 @@ import {IconComponent} from '../../icon/icon.component';
   styleUrls: ['./dialog-header.component.scss'],
   imports: [
     TextPipe,
-    IconComponent,
+    SciIconComponent,
   ],
 })
 export class DialogHeaderComponent {

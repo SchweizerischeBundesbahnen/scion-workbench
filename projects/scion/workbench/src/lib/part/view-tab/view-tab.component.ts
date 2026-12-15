@@ -22,7 +22,7 @@ import {WorkbenchView} from '../../view/workbench-view.model';
 import {boundingClientRect} from '@scion/components/dimension';
 import {UUID} from '@scion/toolkit/uuid';
 import {TextPipe} from '../../text/text.pipe';
-import {IconComponent} from '../../icon/icon.component';
+import {SciIconComponent} from '@scion/components/icon';
 import {WorkbenchLayoutService} from '../../layout/workbench-layout.service';
 
 /**
@@ -37,7 +37,7 @@ import {WorkbenchLayoutService} from '../../layout/workbench-layout.service';
   imports: [
     CdkPortalOutlet,
     TextPipe,
-    IconComponent,
+    SciIconComponent,
   ],
   // Required for backward compatibility for zone-based applications to support child components with eager change detection.
   changeDetection: ChangeDetectionStrategy.Eager, // eslint-disable-line @angular-eslint/prefer-on-push-component-change-detection

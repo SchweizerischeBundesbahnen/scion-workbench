@@ -36,8 +36,8 @@ import {provideWorkbench} from '@scion/workbench';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideWorkbench(),
-    provideRouter([]), // required by the SCION Workbench
-    provideAnimations(), // temporary: required until SCION Workbench drops the deprecated Angular animations dependency.
+    provideRouter([]), // Required by the SCION Workbench.
+    provideAnimations(), // Required until SCION Workbench drops the deprecated Angular animations dependency.
   ],
 };
 ```
@@ -53,8 +53,8 @@ import {provideWorkbench} from '@scion/workbench';
 bootstrapApplication(AppComponent, {
   providers: [
     provideWorkbench(),
-    provideRouter([]), // required by the SCION Workbench
-    provideAnimations(), // temporary: required until SCION Workbench drops the deprecated Angular animations dependency.
+    provideRouter([]), // Required by the SCION Workbench.
+    provideAnimations(), // Required until SCION Workbench drops the deprecated Angular animations dependency.
   ],
 });
 ```
@@ -90,9 +90,10 @@ Import the SCION Workbench component in `app.component.ts`. Added lines are mark
     }
 ```
 
-The workbench itself does not position nor lay out the `<wb-workbench>` component. Depending on your requirements, you may want the workbench to fill the entire page viewport or only parts of it, for example, if you have a header, footer, or navigation panel.
+The workbench itself does not position nor lay out the `<wb-workbench>` component. Depending on your requirements, you may want the workbench to fill the entire page viewport or only parts of it, for example, if you have a header or footer.
 
-For a quick start, position the workbench absolutely and align it with the page viewport. Open `app.component.scss` and replace it with the following content:
+For a quick start, position the workbench absolutely and align it with the page viewport. Open `app.component.scss` and change it as follows:
+
 ```scss
 wb-workbench {
   position: absolute;
@@ -102,18 +103,18 @@ wb-workbench {
 </details>
 
 <details>
-    <summary><strong>Add Workbench Styles</strong></summary>
+    <summary><strong>Add SCION Workbench Styles</strong></summary>
     <br>
 
-The workbench requires some styles to be imported into `styles.scss`, as follows:
+Import required styles and icons in `src/styles.scss`:
 
 ```scss
+// Load workbench theme.
 @use '@scion/workbench';
+
+// Load SCION icon font.
+@import url('https://cdn.jsdelivr.net/npm/@scion/icons/scion-icon-font.css');
 ``` 
-
-Next, download the workbench icon font from <a href="https://github.com/SchweizerischeBundesbahnen/scion-workbench/raw/master/resources/scion-workbench-icons/fonts/fonts.zip">GitHub</a>. After downloading, unzip the font files and place the extracted files in the `/public/fonts` folder.
-
-> **Note**: Deploying the application in a subdirectory requires the additional steps described [here][link-how-to-configure-icons-if-deploying-app-in-subdirectory].
 
 </details>
 
@@ -121,14 +122,14 @@ After completing the above steps, start your application by running `ng serve`. 
 
 ***
 **Further Reading:**
-- [How to Define the Workbench Layout](how-to-define-layout.md)
-- [How to Provide a Desktop](how-to-provide-desktop.md)
+- [How to Create a Workbench Layout](how-to-define-layout.md)
+- [How to Configure a Desktop](how-to-provide-desktop.md)
 - [How to Define Routes](how-to-define-routes.md)
 - [How to Open a View](how-to-open-view.md)
 - [How to Display Content in a Part](how-to-navigate-part.md)
+- [How to Provide Icons to the SCION Workbench](how-to-icons.md)
+- [How to Localize Texts in the SCION Workbench](how-to-localize.md)
 ***
-
-[link-how-to-configure-icons-if-deploying-app-in-subdirectory]: /docs/site/howto/how-to-icons.md#configuration-of-the-workbench-icon-font
 
 [menu-how-to]: /docs/site/howto/how-to.md
 

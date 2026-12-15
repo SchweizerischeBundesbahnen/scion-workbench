@@ -22,8 +22,8 @@ import {DefaultWorkbenchStorage, WorkbenchStorage} from './storage/workbench-sto
 import {provideLocationPatch} from './routing/ɵlocation';
 import {WorkbenchThemeSwitcher} from './theme/workbench-theme-switcher.service';
 import {ViewTabDragImageRenderer} from './view-dnd/view-tab-drag-image-renderer.service';
-import {provideTextProviders} from './text/text-providers';
-import {provideIconProviders} from './icon/icon-providers';
+import {provideWorkbenchTextProviders} from './text/text-providers';
+import {provideIconProvider} from '@scion/components/icon';
 import {provideWorkbenchViewContext} from './view/workbench-view-context.provider';
 import {provideWorkbenchPartContext} from './part/workbench-part-context.provider';
 import {provideWorkbenchDialogContext} from './dialog/workbench-dialog-context.provider';
@@ -34,7 +34,6 @@ import {provideWorkbenchTypeReferences} from './workbench-type-references.provid
 /**
  * Enables and configures the SCION Workbench, returning a set of dependency-injection providers to be registered in Angular.
  *
- * ### About
  * SCION Workbench enables the creation of Angular web applications that require a flexible layout to display content side-by-side
  * or stacked, all personalizable by the user via drag & drop. This type of layout is ideal for applications with non-linear workflows,
  * enabling users to work on content in parallel.
@@ -78,6 +77,59 @@ import {provideWorkbenchTypeReferences} from './workbench-type-references.provid
  *   ],
  * });
  * ```
+ *
+ * ### Icons
+ * Icon providers are used to provide icons to the SCION Workbench. An icon provider is a function that returns a component for an icon. The component renders the icon.
+ *
+ * An icon provider can be registered using the {@link provideIconProvider} function.
+ *
+ * ```ts
+ * import {bootstrapApplication} from '@angular/platform-browser';
+ * import {inputBinding} from '@angular/core';
+ * import {provideWorkbench} from '@scion/workbench';
+ * import {provideIconProvider} from '@scion/components/icon';
+ *
+ * bootstrapApplication(AppComponent, {
+ *   providers: [
+ *     provideWorkbench(),
+ *     provideIconProvider(icon => {
+ *       if (icon.startsWith('scion:')) {
+ *         return undefined;
+ *       }
+ *
+ *       return {
+ *         component: YourIconComponent, // `YourIconComponent` is illustrative
+ *         bindings: [inputBinding('icon', () => icon)], // pass inputs to the icon component
+ *       };
+ *     }),
+ *   ],
+ * });
+ * ```
+ *
+ * Multiple icon providers can be registered. Providers are called in registration order. Returning `undefined` delegates to the next provider.
+ *
+ * Further Reading: The SCION Workbench uses the icon mechanism of `@scion/components`. Refer to https://github.com/SchweizerischeBundesbahnen/scion-toolkit/blob/master/docs/site/scion-icons.md
+ * for more information about icon providers, self-hosting workbench icons, and related APIs.
+ *
+ * #### Material Icons
+ * If no icon provider provides an icon, SCION interprets the icon as a Material icon font ligature.
+ *
+ * Refer to https://fonts.google.com/icons for available Material icons and https://developers.google.com/fonts/docs/material_symbols#use_in_web for instructions on including the Material icon font.
+ *
+ * Example of including the Material icon font in `src/styles.scss`:
+ * ```scss
+ * @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..24,400,0&display=block');
+ * ```
+ *
+ * #### SCION Icons
+ * SCION requires the SCION icon font, which can be loaded from the CDN by importing `scion-icon-font.css` in `src/styles.scss`:
+ *
+ * ```scss
+ * @import url('https://cdn.jsdelivr.net/npm/@scion/icons/scion-icon-font.css');
+ * ```
+ *
+ * SCION icon ligatures start with the `scion:` prefix and can be replaced using an icon provider. Refer to https://icons.scion.vercel.app for available SCION icons.
+ *
  *
  * ### Startup
  * The SCION Workbench starts automatically when the `<wb-workbench>` component is added to the DOM. Alternatively, the workbench can be
@@ -136,10 +188,10 @@ export function provideWorkbench(config?: WorkbenchConfig): EnvironmentProviders
     provideWorkbenchInitializer(() => inject(WorkbenchPerspectiveService).init(), {phase: WorkbenchStartupPhase.PostStartup}),
     provideEnvironmentInitializer(() => inject(WorkbenchUrlObserver)),
     provideEnvironmentInitializer(() => rejectIfNotRootEnvironment()),
-    provideTextProviders(config),
-    provideIconProviders(config),
     provideLogging(config),
     provideLocationPatch(),
+    provideIconProvider(config.iconProvider),
+    provideWorkbenchTextProviders(config),
     provideWorkbenchTypeReferences(),
     provideWorkbenchPartContext(),
     provideWorkbenchViewContext(),
