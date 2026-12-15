@@ -53,7 +53,7 @@ export abstract class WorkbenchRouter {
    * The router will invoke this function with the current workbench layout. The layout has methods for modifying it.
    * The layout is immutable; each modification creates a new instance.
    *
-   * The function can call `inject` to get any required dependencies.
+   * The function can call `inject` to get required dependencies.
    *
    * ## Workbench Layout
    * The workbench layout is an arrangement of parts and views. Parts can be docked to the side or positioned relative to each other.

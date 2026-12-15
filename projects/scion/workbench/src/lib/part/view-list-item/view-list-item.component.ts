@@ -16,7 +16,7 @@ import {WorkbenchConfig} from '../../workbench-config';
 import {ViewId} from '../../workbench.identifiers';
 import {WorkbenchView} from '../../view/workbench-view.model';
 import {VIEW_TAB_RENDERING_CONTEXT, ViewTabRenderingContext} from '../../workbench.constants';
-import {TextPipe} from '../../text/text.pipe';
+import {SciTextPipe} from '@scion/components/text';
 import {SciIconComponent} from '@scion/components/icon';
 
 @Component({
@@ -25,7 +25,7 @@ import {SciIconComponent} from '@scion/components/icon';
   styleUrls: ['./view-list-item.component.scss'],
   imports: [
     CdkPortalOutlet,
-    TextPipe,
+    SciTextPipe,
     SciIconComponent,
   ],
   host: {

@@ -23,7 +23,7 @@ import {WorkbenchPart} from '../part/workbench-part.model';
 import {Disposable} from '@scion/toolkit/types';
 import {throwError} from '../common/throw-error.util';
 import {UUID} from '@scion/toolkit/uuid';
-import {Translatable} from '../text/workbench-text-provider.model';
+import {Translatable} from '@scion/components/text';
 
 export type ConstrainFn = (rect: DOMRect) => DOMRect;
 

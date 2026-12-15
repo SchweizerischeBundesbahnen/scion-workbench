@@ -10,7 +10,7 @@
 
 import {Component, inject} from '@angular/core';
 import {ɵWorkbenchDialog} from '../ɵworkbench-dialog.model';
-import {TextPipe} from '../../text/text.pipe';
+import {SciTextPipe} from '@scion/components/text';
 import {SciIconComponent} from '@scion/components/icon';
 
 /**
@@ -21,8 +21,8 @@ import {SciIconComponent} from '@scion/components/icon';
   templateUrl: './dialog-header.component.html',
   styleUrls: ['./dialog-header.component.scss'],
   imports: [
-    TextPipe,
     SciIconComponent,
+    SciTextPipe,
   ],
 })
 export class DialogHeaderComponent {

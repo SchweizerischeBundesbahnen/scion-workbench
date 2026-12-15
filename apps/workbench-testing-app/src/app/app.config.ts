@@ -22,7 +22,7 @@ import {provideWorkbench, provideWorkbenchInitializer} from '@scion/workbench';
 import {provideMainAreaInitialPartId} from './workbench/main-area-initial-part-id.provider';
 import {provideDesignTokens} from './workbench/provide-design-tokens';
 import {ActiveWorkbenchElementCollector} from './active-workbench-element-log-page/active-workbench-element-collector.service';
-import {provideValueFromStorage} from './text/storage-text-provider';
+import {provideTextFromStorage, provideValueFromStorage} from './text/storage-text-provider';
 import {provideWorkbenchLauncher} from './workbench-launcher.provider';
 import {provideRoutesFromStorage} from './route-registration.service';
 import {provideRoutesForHostCapabilities} from './host-app.manifest';
@@ -48,6 +48,7 @@ export const appConfig: ApplicationConfig = {
     provideWorkbenchInitializer(() => void inject(ActiveWorkbenchElementCollector)),
     provideAnimationsIfEnabled(),
     provideValueFromStorage(),
+    provideTextFromStorage(),
   ],
 };
 

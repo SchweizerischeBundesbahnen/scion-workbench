@@ -19,7 +19,7 @@ export class MenuItem {
   /**
    * Sets the listener invoked when the user performs the menu action.
    *
-   * The function can call `inject` to get any required dependencies.
+   * The function can call `inject` to get required dependencies.
    */
   public onAction: () => unknown | Promise<unknown>;
   /**
@@ -71,7 +71,7 @@ export interface MenuAction {
   /**
    * Sets the listener invoked when the user performs the action.
    *
-   * The function can call `inject` to get any required dependencies.
+   * The function can call `inject` to get required dependencies.
    */
   onAction: () => unknown | Promise<unknown>;
   /**

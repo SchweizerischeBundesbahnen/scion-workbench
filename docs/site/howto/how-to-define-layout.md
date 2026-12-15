@@ -81,7 +81,7 @@ The code snippet above creates the following layout.
 > The main area is where the workbench opens views by default and is optional. The layout function cannot add views to the main area but display a welcome page.
 
 > [!TIP]
-> - The layout function can call `inject` to get any required dependencies.
+> - The layout function can call `inject` to get required dependencies.
 > - Material icons are used by default. Learn how to use [custom icons][link-how-to-provide-icons].
 
 The layout uses the following routes:

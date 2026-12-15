@@ -15,6 +15,7 @@ import {provideWorkbenchForTest} from '../../../testing/workbench.provider';
 import {MAIN_AREA} from '../../../layout/workbench-layout';
 import {WorkbenchComponent} from '../../../workbench.component';
 import {waitUntilWorkbenchStarted} from '../../../testing/testing.util';
+import {provideTextProvider} from '@scion/components/text';
 import {provideIconProvider} from '@scion/components/icon';
 
 describe('Activity Item Component', () => {
@@ -79,8 +80,8 @@ describe('Activity Item Component', () => {
             .addPart(MAIN_AREA)
             .addPart('part.activity-1', {dockTo: 'left-top'}, {tooltip: '%tooltip-1', label: 'Activity', icon: 'testee-1', ɵactivityId: 'activity.1'})
             .addPart('part.activity-2', {dockTo: 'left-top'}, {tooltip: 'tooltip-2', label: 'Activity', icon: 'testee-2', ɵactivityId: 'activity.2'}),
-          textProvider: key => signal(texts[key as keyof typeof texts]),
         }),
+        provideTextProvider(key => signal(texts[key as keyof typeof texts])),
       ],
     });
     const fixture = TestBed.createComponent(WorkbenchComponent);
@@ -104,8 +105,8 @@ describe('Activity Item Component', () => {
             .addPart(MAIN_AREA)
             .addPart('part.activity-1', {dockTo: 'left-top'}, {label: '%label-1', icon: 'testee-1', ɵactivityId: 'activity.1'})
             .addPart('part.activity-2', {dockTo: 'left-top'}, {label: 'label-2', icon: 'testee-2', ɵactivityId: 'activity.2'}),
-          textProvider: key => signal(texts[key as keyof typeof texts]),
         }),
+        provideTextProvider(key => signal(texts[key as keyof typeof texts])),
       ],
     });
     const fixture = TestBed.createComponent(WorkbenchComponent);

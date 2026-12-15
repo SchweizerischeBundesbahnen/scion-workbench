@@ -25,7 +25,7 @@ import {EnvironmentProviders, InjectionToken, Injector, makeEnvironmentProviders
  *
  * Microfrontend platform initializers run during the {@link WorkbenchStartupPhase.Startup} phase.
  *
- * The function can call `inject` to get any required dependencies.
+ * The function can call `inject` to get required dependencies.
  *
  * Initializers are only called if microfrontend support is enabled.
  *
@@ -95,7 +95,7 @@ export enum MicrofrontendPlatformStartupPhase {
  * - {@link MicrofrontendPlatformStartupPhase.PreStartup}
  * - {@link MicrofrontendPlatformStartupPhase.PostStartup}
  *
- * The function can call `inject` to get any required dependencies.
+ * The function can call `inject` to get required dependencies.
  *
  * @example - Registration of an initializer function
  * ```ts

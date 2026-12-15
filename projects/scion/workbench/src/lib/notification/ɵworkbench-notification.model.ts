@@ -4,7 +4,7 @@ import {Arrays} from '@scion/toolkit/util';
 import {NotificationId} from '../workbench.identifiers';
 import {WorkbenchNotification, WorkbenchNotificationSize} from './workbench-notification.model';
 import {WorkbenchNotificationOptions} from './workbench-notification.options';
-import {Translatable} from '../text/workbench-text-provider.model';
+import {Translatable} from '@scion/components/text';
 import {WorkbenchNotificationRegistry} from './workbench-notification.registry';
 import {WORKBENCH_ELEMENT} from '../workbench-element-references';
 import {WorkbenchFocusMonitor} from '../focus/workbench-focus-tracker.service';

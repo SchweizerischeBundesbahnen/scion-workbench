@@ -13,7 +13,7 @@ import {EnvironmentProviders, InjectionToken, Injector, makeEnvironmentProviders
  * - {@link WorkbenchClientStartupPhase.PreConnect}
  * - {@link WorkbenchClientStartupPhase.PostConnect}
  *
- * The function can call `inject` to get any required dependencies.
+ * The function can call `inject` to get required dependencies.
  *
  * @param initializerFn - Specifies the function to execute.
  * @param options - Controls execution of the function.
@@ -46,7 +46,7 @@ export async function runWorkbenchClientInitializers(phase: WorkbenchClientStart
  * The signature of a function executed during the startup of the SCION Workbench Client.
  *
  * Initializers help to run initialization tasks (synchronous or asynchronous) during the startup of the SCION Workbench Client.
- * The client is fully started once all initializers have completed. The function can call `inject` to get any required dependencies.
+ * The client is fully started once all initializers have completed. The function can call `inject` to get required dependencies.
  *
  * Initializers are registered using the `provideWorkbenchClientInitializer()` function and can specify a phase for execution.
  *

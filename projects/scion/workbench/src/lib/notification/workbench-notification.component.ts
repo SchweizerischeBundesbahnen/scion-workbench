@@ -11,7 +11,7 @@
 import {ChangeDetectionStrategy, Component, DOCUMENT, effect, ElementRef, inject, NgZone, Provider, signal, untracked, viewChild} from '@angular/core';
 import {fromEvent, NEVER, Observable, timer} from 'rxjs';
 import {NgComponentOutlet} from '@angular/common';
-import {TextPipe} from '../text/text.pipe';
+import {SciTextPipe} from '@scion/components/text';
 import {SciIconComponent} from '@scion/components/icon';
 import {ɵWorkbenchNotification} from './ɵworkbench-notification.model';
 import {trackFocus} from '../focus/workbench-focus-tracker.service';
@@ -28,7 +28,7 @@ import {GLASS_PANE_BLOCKABLE, GLASS_PANE_OPTIONS, GlassPaneDirective, GlassPaneO
   templateUrl: './workbench-notification.component.html',
   styleUrl: './workbench-notification.component.scss',
   imports: [
-    TextPipe,
+    SciTextPipe,
     SciIconComponent,
     NgComponentOutlet,
     SciViewportComponent,

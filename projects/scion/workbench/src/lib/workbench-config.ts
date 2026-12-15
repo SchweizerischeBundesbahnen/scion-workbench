@@ -15,7 +15,7 @@ import {MicrofrontendPlatformConfig} from '@scion/microfrontend-platform';
 import {MicrofrontendPlatformConfigLoader} from './microfrontend-platform/microfrontend-platform-config-loader';
 import {WorkbenchPerspectives} from './perspective/workbench-perspective.model';
 import {WorkbenchStorage} from './storage/workbench-storage';
-import {WorkbenchTextProviderFn} from './text/workbench-text-provider.model';
+import {SciTextProviderFn} from '@scion/components/text';
 import {SciIconProviderFn} from '@scion/components/icon';
 import {WorkbenchLayoutFn} from './layout/workbench-layout';
 
@@ -40,47 +40,49 @@ export abstract class WorkbenchConfig {
   public abstract layout?: WorkbenchLayoutFn | WorkbenchPerspectives;
 
   /**
-   * Provides texts to the SCION Workbench.
+   * Provides texts to the SCION Workbench, enabling localization of texts.
    *
    * A text provider is a function that returns the text for a translation key.
    *
    * Texts starting with the percent symbol (`%`) are passed to the text provider for translation, with the percent symbol omitted.
    *
-   * The SCION Workbench uses the following translation keys for built-in texts:
-   * - workbench.clear.tooltip
-   * - workbench.close.action
-   * - workbench.close_all_tabs.action
-   * - workbench.close_other_tabs.action
-   * - workbench.close_tab.action
-   * - workbench.close_tab.tooltip
-   * - workbench.close_tabs_to_the_left.action
-   * - workbench.close_tabs_to_the_right.action
-   * - workbench.close.tooltip
-   * - workbench.dev_mode_only_hint.tooltip
-   * - workbench.minimize.tooltip
-   * - workbench.move_tab_down.action
-   * - workbench.move_tab_to_new_window.action
-   * - workbench.move_tab_to_the_left.action
-   * - workbench.move_tab_to_the_right.action
-   * - workbench.move_tab_up.action
-   * - workbench.null_content.message
-   * - workbench.null_view_developer_hint.message
-   * - workbench.ok.action
-   * - workbench.page_not_found.message
-   * - workbench.page_not_found.title
-   * - workbench.page_not_found_developer_hint.message
-   * - workbench.page_not_found_part.message
-   * - workbench.page_not_found_view.message
-   * - workbench.reset_perspective.action
-   * - workbench.show_open_tabs.tooltip
+   * The SCION Workbench uses the following built-in texts:
+   * - scion:workbench:clear.tooltip
+   * - scion:workbench:close.action
+   * - scion:workbench:close_all_tabs.action
+   * - scion:workbench:close_other_tabs.action
+   * - scion:workbench:close_tab.action
+   * - scion:workbench:close_tab.tooltip
+   * - scion:workbench:close_tabs_to_the_left.action
+   * - scion:workbench:close_tabs_to_the_right.action
+   * - scion:workbench:close.tooltip
+   * - scion:workbench:dev_mode_only_hint.tooltip
+   * - scion:workbench:minimize.tooltip
+   * - scion:workbench:move_tab_down.action
+   * - scion:workbench:move_tab_to_new_window.action
+   * - scion:workbench:move_tab_to_the_left.action
+   * - scion:workbench:move_tab_to_the_right.action
+   * - scion:workbench:move_tab_up.action
+   * - scion:workbench:null_content.message
+   * - scion:workbench:null_view_developer_hint.message
+   * - scion:workbench:ok.action
+   * - scion:workbench:page_not_found.message
+   * - scion:workbench:page_not_found.title
+   * - scion:workbench:page_not_found_developer_hint.message
+   * - scion:workbench:page_not_found_part.message
+   * - scion:workbench:page_not_found_view.message
+   * - scion:workbench:reset_perspective.action
+   * - scion:workbench:show_open_tabs.tooltip
    *
    * The function:
-   * - Can call `inject` to get any required dependencies.
+   * - Can call `inject` to get required dependencies.
    * - Can call `toSignal` to convert an Observable to a Signal.
    *
-   * @see WorkbenchTextProviderFn
+   * @see SciTextProviderFn
+   *
+   * @deprecated since version 22.0.0-beta.3; register a text provider using {@link provideTextProvider} from `@scion/components` instead; API will be removed in version 23.
    */
-  public abstract textProvider?: WorkbenchTextProviderFn;
+  public abstract textProvider?: SciTextProviderFn;
 
   /**
    * Provides icons to the SCION Workbench.
@@ -103,6 +105,8 @@ export abstract class WorkbenchConfig {
    * The function can call `inject` to get required dependencies.
    *
    * @see WorkbenchIconProviderFn
+   *
+   * @deprecated since version 22.0.0-beta.3; register an icon provider using {@link provideIconProvider} from `@scion/components` instead; API will be removed in version 23.
    */
   public abstract iconProvider?: SciIconProviderFn;
 
@@ -205,7 +209,7 @@ export abstract class WorkbenchConfig {
  *
  * Each property represents a menu item, allowing customization of visibility, accelerators, and more.
  *
- * Texts can be changed or localized using a {@link WorkbenchTextProviderFn text provider} passed to {@link provideWorkbench} via the workbench config object.
+ * Texts can be changed or localized using a {@link SciTextProviderFn text provider} passed to {@link provideWorkbench} via the workbench config object.
  */
 export interface ViewMenuItemsConfig {
   /**
@@ -213,8 +217,8 @@ export interface ViewMenuItemsConfig {
    *
    * Set to `false` to exclude it.
    *
-   * The menu item text can be changed or localized using a {@link WorkbenchTextProviderFn}.
-   * Translation key: `workbench.close_tab.action`
+   * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
+   * Translation key: `scion:workbench:close_tab.action`
    */
   close?: MenuItemConfig | false;
   /**
@@ -222,8 +226,8 @@ export interface ViewMenuItemsConfig {
    *
    * Set to `false` to exclude it.
    *
-   * The menu item text can be changed or localized using a {@link WorkbenchTextProviderFn}.
-   * Translation key: `workbench.close_other_tabs.action`
+   * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
+   * Translation key: `scion:workbench:close_other_tabs.action`
    */
   closeOthers?: MenuItemConfig | false;
   /**
@@ -231,8 +235,8 @@ export interface ViewMenuItemsConfig {
    *
    * Set to `false` to exclude it.
    *
-   * The menu item text can be changed or localized using a {@link WorkbenchTextProviderFn}.
-   * Translation key: `workbench.close_all_tabs.action`
+   * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
+   * Translation key: `scion:workbench:close_all_tabs.action`
    */
   closeAll?: MenuItemConfig | false;
   /**
@@ -240,8 +244,8 @@ export interface ViewMenuItemsConfig {
    *
    * Set to `false` to exclude it.
    *
-   * The menu item text can be changed or localized using a {@link WorkbenchTextProviderFn}.
-   * Translation key: `workbench.close_tabs_to_the_right.action`
+   * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
+   * Translation key: `scion:workbench:close_tabs_to_the_right.action`
    */
   closeToTheRight?: MenuItemConfig | false;
   /**
@@ -249,8 +253,8 @@ export interface ViewMenuItemsConfig {
    *
    * Set to `false` to exclude it.
    *
-   * The menu item text can be changed or localized using a {@link WorkbenchTextProviderFn}.
-   * Translation key: `workbench.close_tabs_to_the_left.action`
+   * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
+   * Translation key: `scion:workbench:close_tabs_to_the_left.action`
    */
   closeToTheLeft?: MenuItemConfig | false;
   /**
@@ -258,8 +262,8 @@ export interface ViewMenuItemsConfig {
    *
    * Set to `false` to exclude it.
    *
-   * The menu item text can be changed or localized using a {@link WorkbenchTextProviderFn}.
-   * Translation key: `workbench.move_tab_up.action`
+   * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
+   * Translation key: `scion:workbench:move_tab_up.action`
    */
   moveUp?: MenuItemConfig | false;
   /**
@@ -267,8 +271,8 @@ export interface ViewMenuItemsConfig {
    *
    * Set to `false` to exclude it.
    *
-   * The menu item text can be changed or localized using a {@link WorkbenchTextProviderFn}.
-   * Translation key: `workbench.move_tab_to_the_right.action`
+   * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
+   * Translation key: `scion:workbench:move_tab_to_the_right.action`
    */
   moveRight?: MenuItemConfig | false;
   /**
@@ -276,8 +280,8 @@ export interface ViewMenuItemsConfig {
    *
    * Set to `false` to exclude it.
    *
-   * The menu item text can be changed or localized using a {@link WorkbenchTextProviderFn}.
-   * Translation key: `workbenchworkbench.move_tab_down.action`
+   * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
+   * Translation key: `scion:workbench:move_tab_down.action`
    */
   moveDown?: MenuItemConfig | false;
   /**
@@ -285,8 +289,8 @@ export interface ViewMenuItemsConfig {
    *
    * Set to `false` to exclude it.
    *
-   * The menu item text can be changed or localized using a {@link WorkbenchTextProviderFn}.
-   * Translation key: `workbench.move_tab_to_the_left.action`
+   * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
+   * Translation key: `scion:workbench:move_tab_to_the_left.action`
    */
   moveLeft?: MenuItemConfig | false;
   /**
@@ -294,8 +298,8 @@ export interface ViewMenuItemsConfig {
    *
    * Set to `false` to exclude it.
    *
-   * The menu item text can be changed or localized using a {@link WorkbenchTextProviderFn}.
-   * Translation key: `workbench.move_tab_to_new_window.action`
+   * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
+   * Translation key: `scion:workbench:move_tab_to_new_window.action`
    */
   moveToNewWindow?: MenuItemConfig | false;
 }

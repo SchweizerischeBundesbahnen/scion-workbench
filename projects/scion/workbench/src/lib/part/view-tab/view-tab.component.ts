@@ -21,7 +21,7 @@ import {ViewId, WORKBENCH_ID} from '../../workbench.identifiers';
 import {WorkbenchView} from '../../view/workbench-view.model';
 import {boundingClientRect} from '@scion/components/dimension';
 import {UUID} from '@scion/toolkit/uuid';
-import {TextPipe} from '../../text/text.pipe';
+import {SciTextPipe} from '@scion/components/text';
 import {SciIconComponent} from '@scion/components/icon';
 import {WorkbenchLayoutService} from '../../layout/workbench-layout.service';
 
@@ -36,7 +36,7 @@ import {WorkbenchLayoutService} from '../../layout/workbench-layout.service';
   styleUrls: ['./view-tab.component.scss'],
   imports: [
     CdkPortalOutlet,
-    TextPipe,
+    SciTextPipe,
     SciIconComponent,
   ],
   // Required for backward compatibility for zone-based applications to support child components with eager change detection.

@@ -35,7 +35,7 @@ export const PerspectiveData = {
   /**
    * Controls whether to display the perspective in the perspective switcher menu. Defaults to `true`.
    *
-   * Can be a `boolean` or a predicate function. The function can call `inject` to get any required dependencies.
+   * Can be a `boolean` or a predicate function. The function can call `inject` to get required dependencies.
    */
   visible: 'visible',
 } as const;

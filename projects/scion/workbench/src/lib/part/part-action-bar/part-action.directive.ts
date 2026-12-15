@@ -65,7 +65,7 @@ export class WorkbenchPartActionDirective {
    * Predicate to match a specific context, such as a particular part or condition. Defaults to any context.
    *
    * The function:
-   * - Can call `inject` to get any required dependencies.
+   * - Can call `inject` to get required dependencies.
    * - Runs in a reactive context and is called again when tracked signals change.
    *   Use Angular's `untracked` function to execute code outside this reactive context.
    */

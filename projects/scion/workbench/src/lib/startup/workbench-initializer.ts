@@ -24,7 +24,7 @@ import {EnvironmentProviders, InjectionToken, Injector, makeEnvironmentProviders
  * - {@link WorkbenchStartupPhase.Startup}
  * - {@link WorkbenchStartupPhase.PostStartup}
  *
- * The function can call `inject` to get any required dependencies.
+ * The function can call `inject` to get required dependencies.
  *
  * @param initializerFn - Specifies the function to execute.
  * @param options - Controls execution of the function.
@@ -86,7 +86,7 @@ export enum WorkbenchStartupPhase {
  * - {@link WorkbenchStartupPhase.Startup}
  * - {@link WorkbenchStartupPhase.PostStartup}
  *
- * The function can call `inject` to get any required dependencies.
+ * The function can call `inject` to get required dependencies.
  *
  * @example - Registration of an initializer function
  * ```ts

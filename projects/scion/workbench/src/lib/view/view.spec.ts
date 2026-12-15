@@ -44,6 +44,7 @@ import {SciViewportComponent} from '@scion/components/viewport';
 import {MPart, MTreeNode, toEqualWorkbenchLayoutCustomMatcher} from '../testing/jasmine/matcher/to-equal-workbench-layout.matcher';
 import {PartId, ViewId} from '../workbench.identifiers';
 import {LogLevel} from '../logging/logging.model';
+import {provideTextProvider} from '@scion/components/text';
 
 describe('View', () => {
 
@@ -3015,8 +3016,8 @@ describe('View', () => {
           layout: factory => factory
             .addPart('part.main')
             .addView('view.100', {partId: 'part.main'}),
-          textProvider: text => `${text.toUpperCase()} (translated)`,
         }),
+        provideTextProvider(text => `${text.toUpperCase()} (translated)`),
       ],
     });
 
@@ -3039,8 +3040,8 @@ describe('View', () => {
           layout: factory => factory
             .addPart('part.main')
             .addView('view.100', {partId: 'part.main'}),
-          textProvider: text => `${text.toUpperCase()} (translated)`,
         }),
+        provideTextProvider(text => `${text.toUpperCase()} (translated)`),
       ],
     });
 

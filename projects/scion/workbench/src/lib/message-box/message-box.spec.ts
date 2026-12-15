@@ -4,15 +4,15 @@ import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
 import {WorkbenchComponent} from '../workbench.component';
 import {WorkbenchMessageBoxService} from './workbench-message-box.service';
+import {provideTextProvider} from '@scion/components/text';
 
 describe('Message Box', () => {
 
   it('should display translated message', async () => {
     TestBed.configureTestingModule({
       providers: [
-        provideWorkbenchForTest({
-          textProvider: text => `${text.toUpperCase()} (translated)`,
-        }),
+        provideWorkbenchForTest(),
+        provideTextProvider(text => `${text.toUpperCase()} (translated)`),
       ],
     });
 
@@ -31,9 +31,8 @@ describe('Message Box', () => {
   it('should display translated title', async () => {
     TestBed.configureTestingModule({
       providers: [
-        provideWorkbenchForTest({
-          textProvider: text => `${text.toUpperCase()} (translated)`,
-        }),
+        provideWorkbenchForTest(),
+        provideTextProvider(text => `${text.toUpperCase()} (translated)`),
       ],
     });
 
@@ -52,9 +51,8 @@ describe('Message Box', () => {
   it('should display translated action', async () => {
     TestBed.configureTestingModule({
       providers: [
-        provideWorkbenchForTest({
-          textProvider: text => `${text.toUpperCase()} (translated)`,
-        }),
+        provideWorkbenchForTest(),
+        provideTextProvider(text => `${text.toUpperCase()} (translated)`),
       ],
     });
 

@@ -1,12 +1,12 @@
 import {Component, input} from '@angular/core';
-import {TextPipe} from '../../../text/text.pipe';
+import {SciTextPipe} from '@scion/components/text';
 
 @Component({
   selector: 'wb-text',
-  template: '{{(text() | wbText)()}}',
+  template: '{{(text() | sciText)()}}',
   styleUrl: './text.component.scss',
   imports: [
-    TextPipe,
+    SciTextPipe,
   ],
 })
 export class TextComponent {

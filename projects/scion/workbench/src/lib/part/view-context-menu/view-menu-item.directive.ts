@@ -72,7 +72,7 @@ export class WorkbenchViewMenuItemDirective {
    * Predicate to match a specific context, such as a particular view or condition. Defaults to any context.
    *
    * The function:
-   * - Can call `inject` to get any required dependencies.
+   * - Can call `inject` to get required dependencies.
    * - Runs in a reactive context and is called again when tracked signals change.
    *   Use Angular's `untracked` function to execute code outside this reactive context.
    */
@@ -86,7 +86,7 @@ export class WorkbenchViewMenuItemDirective {
   /**
    * Emits when the menu item is clicked.
    *
-   * The function can call `inject` to get any required dependencies.
+   * The function can call `inject` to get required dependencies.
    */
   public readonly action = output<WorkbenchView>();
 

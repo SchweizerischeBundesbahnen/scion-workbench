@@ -26,7 +26,7 @@ inject(WorkbenchRouter).navigate(layout => layout
 ```
 
 > [!NOTE]
-> The function can call `inject` to get any required dependencies.
+> The function can call `inject` to get required dependencies.
 
 
 [menu-how-to]: /docs/site/howto/how-to.md

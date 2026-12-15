@@ -22,7 +22,6 @@ import {DefaultWorkbenchStorage, WorkbenchStorage} from './storage/workbench-sto
 import {provideLocationPatch} from './routing/ɵlocation';
 import {WorkbenchThemeSwitcher} from './theme/workbench-theme-switcher.service';
 import {ViewTabDragImageRenderer} from './view-dnd/view-tab-drag-image-renderer.service';
-import {provideWorkbenchTextProviders} from './text/text-providers';
 import {provideIconProvider} from '@scion/components/icon';
 import {provideWorkbenchViewContext} from './view/workbench-view-context.provider';
 import {provideWorkbenchPartContext} from './part/workbench-part-context.provider';
@@ -30,6 +29,8 @@ import {provideWorkbenchDialogContext} from './dialog/workbench-dialog-context.p
 import {provideWorkbenchPopupContext} from './popup/workbench-popup-context.provider';
 import {provideWorkbenchNotificationContext} from './notification/workbench-notification-context.provider';
 import {provideWorkbenchTypeReferences} from './workbench-type-references.provider';
+import {workbenchTextProvider} from './text/workbench-text-provider';
+import {provideTextProvider, ɵSCI_TEXT_PROVIDER_AFTER} from '@scion/components/text';
 
 /**
  * Enables and configures the SCION Workbench, returning a set of dependency-injection providers to be registered in Angular.
@@ -77,6 +78,60 @@ import {provideWorkbenchTypeReferences} from './workbench-type-references.provid
  *   ],
  * });
  * ```
+ *
+ * ### Texts and Localization
+ * Text providers are used to provide texts to the SCION Workbench. A text provider is a function that returns the text for a translation key.
+ *
+ * A text provider can be registered using the {@link provideTextProvider} function.
+ *
+ * ```ts
+ * import {bootstrapApplication} from '@angular/platform-browser';
+ * import {provideWorkbench} from '@scion/workbench';
+ * import {provideTextProvider} from '@scion/components/text';
+ *
+ * bootstrapApplication(AppComponent, {
+ *   providers: [
+ *     provideWorkbench(),
+ *     provideTextProvider((key, params) => {
+ *       return inject(TranslateService).translate(key, params); // The `TranslateService` is illustrative.
+ *     }),
+ *   ],
+ * });
+ * ```
+ *
+ * Multiple text providers can be registered. Providers are called in registration order. Returning `undefined` delegates to the next provider.
+ *
+ * The SCION Workbench uses the following built-in texts:
+ * - scion:workbench:clear.tooltip
+ * - scion:workbench:close.action
+ * - scion:workbench:close_all_tabs.action
+ * - scion:workbench:close_other_tabs.action
+ * - scion:workbench:close_tab.action
+ * - scion:workbench:close_tab.tooltip
+ * - scion:workbench:close_tabs_to_the_left.action
+ * - scion:workbench:close_tabs_to_the_right.action
+ * - scion:workbench:close.tooltip
+ * - scion:workbench:dev_mode_only_hint.tooltip
+ * - scion:workbench:minimize.tooltip
+ * - scion:workbench:move_tab_down.action
+ * - scion:workbench:move_tab_to_new_window.action
+ * - scion:workbench:move_tab_to_the_left.action
+ * - scion:workbench:move_tab_to_the_right.action
+ * - scion:workbench:move_tab_up.action
+ * - scion:workbench:no_views.message
+ * - scion:workbench:null_content.message
+ * - scion:workbench:null_view_developer_hint.message
+ * - scion:workbench:ok.action
+ * - scion:workbench:page_not_found.message
+ * - scion:workbench:page_not_found.title
+ * - scion:workbench:page_not_found_developer_hint.message
+ * - scion:workbench:page_not_found_part.message
+ * - scion:workbench:page_not_found_view.message
+ * - scion:workbench:reset_perspective.action
+ * - scion:workbench:show_open_tabs.tooltip
+ *
+ * Further Reading: The SCION Workbench uses the text mechanism of `@scion/components`. Refer to https://github.com/SchweizerischeBundesbahnen/scion-toolkit/blob/master/docs/site/scion-localization.md
+ * for more information about text providers and related APIs.
  *
  * ### Icons
  * Icon providers are used to provide icons to the SCION Workbench. An icon provider is a function that returns a component for an icon. The component renders the icon.
@@ -191,7 +246,12 @@ export function provideWorkbench(config?: WorkbenchConfig): EnvironmentProviders
     provideLogging(config),
     provideLocationPatch(),
     provideIconProvider(config.iconProvider),
-    provideWorkbenchTextProviders(config),
+    provideTextProvider(config.textProvider),
+    {
+      provide: ɵSCI_TEXT_PROVIDER_AFTER,
+      useValue: workbenchTextProvider,
+      multi: true,
+    },
     provideWorkbenchTypeReferences(),
     provideWorkbenchPartContext(),
     provideWorkbenchViewContext(),

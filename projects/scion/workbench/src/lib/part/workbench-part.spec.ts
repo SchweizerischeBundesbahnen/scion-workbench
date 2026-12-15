@@ -30,6 +30,7 @@ import {MPart, MTreeNode, toEqualWorkbenchLayoutCustomMatcher} from '../testing/
 import {WorkbenchMessageBoxService} from '../message-box/workbench-message-box.service';
 import {WorkbenchDialogService} from '../dialog/workbench-dialog.service';
 import {LogLevel} from '../logging';
+import {provideTextProvider} from '@scion/components/text';
 
 describe('WorkbenchPart', () => {
 
@@ -852,8 +853,8 @@ describe('WorkbenchPart', () => {
               .navigatePart('part.left', ['test-part'])
               .navigatePart('part.right', ['test-part']);
           },
-          textProvider: key => signal(texts[key as keyof typeof texts]),
         }),
+        provideTextProvider(key => signal(texts[key as keyof typeof texts])),
       ],
     });
     const fixture = styleFixture(TestBed.createComponent(WorkbenchComponent));

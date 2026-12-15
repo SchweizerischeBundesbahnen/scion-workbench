@@ -34,7 +34,7 @@ import {ɵWorkbenchLayout} from '../layout/ɵworkbench-layout';
 import {Objects, Observables} from '@scion/toolkit/util';
 import {Logger} from '../logging/logger';
 import {WorkbenchViewMenuItemRegistry} from './workbench-view-menu-item.registry';
-import {Translatable} from '../text/workbench-text-provider.model';
+import {Translatable} from '@scion/components/text';
 import {WorkbenchFocusMonitor} from '../focus/workbench-focus-tracker.service';
 import {WorkbenchPopupRegistry} from '../popup/workbench-popup.registry';
 import {boundingClientRect} from '@scion/components/dimension';

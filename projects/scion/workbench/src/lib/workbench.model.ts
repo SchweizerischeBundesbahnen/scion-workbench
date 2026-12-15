@@ -146,7 +146,7 @@ export interface WorkbenchMenuItem {
   /**
    * Function invoked when the menu item is clicked.
    *
-   * The function can call `inject` to get any required dependencies.
+   * The function can call `inject` to get required dependencies.
    */
   onAction: () => void;
   /**
@@ -175,7 +175,7 @@ export interface WorkbenchMenuItem {
  * The function:
  * - Can return a component or template, or an object literal for more control.
  * - Is called per part. Returning the action adds it to the part, returning `null` skips it.
- * - Can call `inject` to get any required dependencies.
+ * - Can call `inject` to get required dependencies.
  * - Runs in a reactive context and is called again when tracked signals change.
  *   Use Angular's `untracked` function to execute code outside this reactive context.
  */
@@ -186,7 +186,7 @@ export type WorkbenchPartActionFn = (part: WorkbenchPart) => WorkbenchPartAction
  *
  * The function:
  * - Is called per view. Returning the menu item adds it to the context menu of the view, returning `null` skips it.
- * - Can call `inject` to get any required dependencies.
+ * - Can call `inject` to get required dependencies.
  * - Runs in a reactive context and is called again when tracked signals change.
  *   Use Angular's `untracked` function to execute code outside this reactive context.
  */

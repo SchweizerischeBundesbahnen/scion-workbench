@@ -9,7 +9,7 @@
  */
 import {Injector, Provider} from '@angular/core';
 import {DialogId, NotificationId, PartId, PopupId, ViewId} from '../workbench.identifiers';
-import {Translatable} from '../text/workbench-text-provider.model';
+import {Translatable} from '@scion/components/text';
 
 /**
  * Controls the appearance and behavior of a message box.
@@ -17,14 +17,16 @@ import {Translatable} from '../text/workbench-text-provider.model';
 export interface WorkbenchMessageBoxOptions {
 
   /**
-   * Specifies the title of the message box.
+   * Specifies the title to be displayed for the message box.
    *
    * Can be text or a translation key. A translation key starts with the percent symbol (`%`) and may include parameters in matrix notation for text interpolation.
+   *
+   * SCION uses text providers to resolve translation keys. A text provider can be registered using {@link provideTextProvider}.
    */
   title?: Translatable;
 
   /**
-   * Defines buttons of the message box. Defaults to an 'OK' button (translation key: `workbench.ok.action`).
+   * Defines buttons of the message box. Defaults to an 'OK' button (translation key: `scion:workbench:ok.action`).
    *
    * Each property in the object literal represents a button, with the property value used as the button label.
    * Clicking a button closes the message box and returns the property key to the message box opener.

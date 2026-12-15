@@ -14,7 +14,7 @@ import {noop} from 'rxjs';
 import {FocusMonitor, FocusOrigin} from '@angular/cdk/a11y';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {UUID} from '@scion/toolkit/uuid';
-import {TextPipe} from '../text/text.pipe';
+import {SciTextPipe} from '@scion/components/text';
 import {SciIconComponent} from '@scion/components/icon';
 
 /**
@@ -26,7 +26,7 @@ import {SciIconComponent} from '@scion/components/icon';
   styleUrls: ['./filter-field.component.scss'],
   imports: [
     ReactiveFormsModule,
-    TextPipe,
+    SciTextPipe,
     SciIconComponent,
   ],
   providers: [

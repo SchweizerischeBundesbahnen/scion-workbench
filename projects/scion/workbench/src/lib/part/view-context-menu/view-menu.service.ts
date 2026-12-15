@@ -176,7 +176,7 @@ export class ViewMenuService {
     if (config) {
       this._workbenchService.registerViewMenuItem(view => ({
         content: TextComponent,
-        inputs: {text: '%workbench.close_tab.action'},
+        inputs: {text: '%scion:workbench:close_tab.action'},
         accelerator: config.accelerator ?? ['ctrl', 'k'],
         group: config.group ?? 'close',
         cssClass: config.cssClass ?? 'e2e-close',
@@ -190,7 +190,7 @@ export class ViewMenuService {
     if (config) {
       this._workbenchService.registerViewMenuItem(view => ({
         content: TextComponent,
-        inputs: {text: '%workbench.close_other_tabs.action'},
+        inputs: {text: '%scion:workbench:close_other_tabs.action'},
         accelerator: config.accelerator ?? ['ctrl', 'shift', 'k'],
         group: config.group ?? 'close',
         cssClass: config.cssClass ?? 'e2e-close-other-tabs',
@@ -204,7 +204,7 @@ export class ViewMenuService {
     if (config) {
       this._workbenchService.registerViewMenuItem(view => ({
         content: TextComponent,
-        inputs: {text: '%workbench.close_all_tabs.action'},
+        inputs: {text: '%scion:workbench:close_all_tabs.action'},
         accelerator: config.accelerator ?? ['ctrl', 'shift', 'alt', 'k'],
         group: config.group ?? 'close',
         cssClass: config.cssClass ?? 'e2e-close-all-tabs',
@@ -217,7 +217,7 @@ export class ViewMenuService {
     if (config) {
       this._workbenchService.registerViewMenuItem(view => ({
         content: TextComponent,
-        inputs: {text: '%workbench.close_tabs_to_the_right.action'},
+        inputs: {text: '%scion:workbench:close_tabs_to_the_right.action'},
         group: config.group ?? 'close',
         cssClass: config.cssClass ?? 'e2e-close-right-tabs',
         disabled: view.last(),
@@ -230,7 +230,7 @@ export class ViewMenuService {
     if (config) {
       this._workbenchService.registerViewMenuItem(view => ({
         content: TextComponent,
-        inputs: {text: '%workbench.close_tabs_to_the_left.action'},
+        inputs: {text: '%scion:workbench:close_tabs_to_the_left.action'},
         group: config.group ?? 'close',
         cssClass: config.cssClass ?? 'e2e-close-left-tabs',
         disabled: view.first(),
@@ -243,7 +243,7 @@ export class ViewMenuService {
     if (config) {
       this._workbenchService.registerViewMenuItem(view => ({
         content: TextComponent,
-        inputs: {text: '%workbench.move_tab_to_the_right.action'},
+        inputs: {text: '%scion:workbench:move_tab_to_the_right.action'},
         accelerator: ['ctrl', 'alt', 'end'],
         group: config.group ?? 'move',
         cssClass: config.cssClass ?? 'e2e-move-right',
@@ -257,7 +257,7 @@ export class ViewMenuService {
     if (config) {
       this._workbenchService.registerViewMenuItem(view => ({
         content: TextComponent,
-        inputs: {text: '%workbench.move_tab_to_the_left.action'},
+        inputs: {text: '%scion:workbench:move_tab_to_the_left.action'},
         group: config.group ?? 'move',
         cssClass: config.cssClass ?? 'e2e-move-left',
         disabled: view.first() && view.last(),
@@ -270,7 +270,7 @@ export class ViewMenuService {
     if (config) {
       this._workbenchService.registerViewMenuItem(view => ({
         content: TextComponent,
-        inputs: {text: '%workbench.move_tab_up.action'},
+        inputs: {text: '%scion:workbench:move_tab_up.action'},
         group: config.group ?? 'move',
         cssClass: config.cssClass ?? 'e2e-move-up',
         disabled: view.first() && view.last(),
@@ -283,7 +283,7 @@ export class ViewMenuService {
     if (config) {
       this._workbenchService.registerViewMenuItem(view => ({
         content: TextComponent,
-        inputs: {text: '%workbench.move_tab_down.action'},
+        inputs: {text: '%scion:workbench:move_tab_down.action'},
         group: config.group ?? 'move',
         cssClass: config.cssClass ?? 'e2e-move-down',
         disabled: view.first() && view.last(),
@@ -301,7 +301,7 @@ export class ViewMenuService {
 
         return {
           content: TextComponent,
-          inputs: {text: '%workbench.move_tab_to_new_window.action'},
+          inputs: {text: '%scion:workbench:move_tab_to_new_window.action'},
           group: config.group ?? 'open',
           cssClass: config.cssClass ?? 'e2e-move-to-new-window',
           onAction: () => view.move('new-window'),

@@ -10,7 +10,7 @@
 
 import {Component, inject} from '@angular/core';
 import {WorkbenchView} from '../../view/workbench-view.model';
-import {TextPipe} from '../../text/text.pipe';
+import {SciTextPipe} from '@scion/components/text';
 import {SciIconComponent} from '@scion/components/icon';
 
 @Component({
@@ -18,7 +18,7 @@ import {SciIconComponent} from '@scion/components/icon';
   templateUrl: './view-tab-content.component.html',
   styleUrls: ['./view-tab-content.component.scss'],
   imports: [
-    TextPipe,
+    SciTextPipe,
     SciIconComponent,
   ],
 })

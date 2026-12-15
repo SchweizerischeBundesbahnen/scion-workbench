@@ -11,8 +11,8 @@
 import {Commands, NavigationData, NavigationState} from '../routing/routing.model';
 import {ActivatedRoute} from '@angular/router';
 import {ActivityId} from '../workbench.identifiers';
-import {Translatable} from '../text/workbench-text-provider.model';
 import {WorkbenchLayoutFactory} from './workbench-layout.factory';
+import {Translatable} from '@scion/components/text';
 
 /**
  * The workbench layout is an arrangement of parts and views. Parts can be docked to the side or positioned relative to each other.
@@ -271,9 +271,11 @@ export interface ReferencePart {
  */
 export interface PartExtras {
   /**
-   * Title displayed in the part bar.
+   * Specifies the title to be displayed for the part.
    *
    * Can be text or a translation key. A translation key starts with the percent symbol (`%`) and may include parameters in matrix notation for text interpolation.
+   *
+   * SCION uses text providers to resolve translation keys. A text provider can be registered using {@link provideTextProvider}.
    */
   title?: Translatable;
   /**
@@ -305,27 +307,33 @@ export interface DockedPartExtras {
    */
   icon: string;
   /**
-   * Label displayed in the toggle button.
+   * Specifies the label to be displayed in the docking area for the part.
    *
    * Can be text or a translation key. A translation key starts with the percent symbol (`%`) and may include parameters in matrix notation for text interpolation.
+   *
+   * SCION uses text providers to resolve translation keys. A text provider can be registered using {@link provideTextProvider}.
    */
   label: Translatable;
   /**
-   * Tooltip displayed when hovering over the toggle button.
+   * Specifies the tooltip to be displayed when hovering over the part's toggle button in the docking area.
    *
    * Can be text or a translation key. A translation key starts with the percent symbol (`%`) and may include parameters in matrix notation for text interpolation.
+   *
+   * SCION uses text providers to resolve translation keys. A text provider can be registered using {@link provideTextProvider}.
    */
   tooltip?: Translatable;
   /**
-   * Title displayed in the part bar.
+   * Specifies the title to be displayed for the part.
    *
    * If not provided, defaults to {@link DockedPartExtras.label}. Set to `false` to not display a title.
    *
    * Can be text or a translation key. A translation key starts with the percent symbol (`%`) and may include parameters in matrix notation for text interpolation.
+   *
+   * SCION uses text providers to resolve translation keys. A text provider can be registered using {@link provideTextProvider}.
    */
   title?: Translatable | false;
   /**
-   * CSS class(es) to add to the docked part and its toggle button, e.g., to locate the part in tests.
+   * Specifies CSS class(es) to add to the docked part and its toggle button in the docking area, e.g., to locate the part in tests.
    */
   cssClass?: string | string[];
   /**
@@ -439,7 +447,7 @@ export interface MWorkbenchLayout {
  *
  * The workbench will invoke this function with a factory object to create the layout. The layout is immutable; each modification creates a new instance.
  *
- * The function can call `inject` to get any required dependencies.
+ * The function can call `inject` to get required dependencies.
  *
  * ## Workbench Layout
  * The workbench layout is an arrangement of parts and views. Parts can be docked to the side or positioned relative to each other.

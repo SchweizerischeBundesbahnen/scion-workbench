@@ -18,6 +18,7 @@ import {TestComponent} from '../testing/test.component';
 import {ɵWorkbenchDialog} from './ɵworkbench-dialog.model';
 import {LogLevel} from '../logging';
 import {WorkbenchMessageBoxService} from '../message-box/workbench-message-box.service';
+import {provideTextProvider} from '@scion/components/text';
 
 describe('Dialog', () => {
 
@@ -467,9 +468,8 @@ describe('Dialog', () => {
   it('should display translated title', async () => {
     TestBed.configureTestingModule({
       providers: [
-        provideWorkbenchForTest({
-          textProvider: text => `${text.toUpperCase()} (translated)`,
-        }),
+        provideWorkbenchForTest(),
+        provideTextProvider(text => `${text.toUpperCase()} (translated)`),
       ],
     });
 

@@ -120,7 +120,7 @@ export class ɵWorkbenchRouter implements WorkbenchRouter {
    *
    * Unlike {@link navigate}, does not perform the navigation but returns the URL tree instead.
    *
-   * The router will invoke the callback and pass the current layout for modification. The callback can call `inject` to get any required dependencies.
+   * The router will invoke the callback and pass the current layout for modification. The callback can call `inject` to get required dependencies.
    *
    * The following example adds a part to the left of the main area, inserts a view and navigates it.
    *

@@ -183,7 +183,7 @@ provideWorkbench({
 });
 ```
 
-Menu item texts can be changed or localized using a text provider registered via configuration passed to the `provideWorkbench` function. Learn more about localizing the SCION Workbench in [How to Localize][link-how-to-localize].
+Menu item texts can be changed or localized using a text provider registered using the `provideTextProvider` function. Learn more about localizing the SCION Workbench in [How to Localize][link-how-to-localize].
 
 
 [link-how-to-localize]: /docs/site/howto/how-to-localize.md

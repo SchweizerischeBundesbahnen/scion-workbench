@@ -6,15 +6,15 @@ import {WorkbenchComponent} from '../workbench.component';
 import {WorkbenchNotificationService} from './workbench-notification.service';
 import {Component, EnvironmentInjector, inject, InjectionToken, Injector, Type} from '@angular/core';
 import {By} from '@angular/platform-browser';
+import {provideTextProvider} from '@scion/components/text';
 
 describe('Notification', () => {
 
   it('should display translated notification', async () => {
     TestBed.configureTestingModule({
       providers: [
-        provideWorkbenchForTest({
-          textProvider: text => `${text.toUpperCase()} (translated)`,
-        }),
+        provideWorkbenchForTest(),
+        provideTextProvider(text => `${text.toUpperCase()} (translated)`),
       ],
     });
 
@@ -33,9 +33,8 @@ describe('Notification', () => {
   it('should display translated title', async () => {
     TestBed.configureTestingModule({
       providers: [
-        provideWorkbenchForTest({
-          textProvider: text => `${text.toUpperCase()} (translated)`,
-        }),
+        provideWorkbenchForTest(),
+        provideTextProvider(text => `${text.toUpperCase()} (translated)`),
       ],
     });
 

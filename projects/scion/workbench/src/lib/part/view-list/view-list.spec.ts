@@ -17,6 +17,7 @@ import {PartId, ViewId} from '../../workbench.identifiers';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {asyncScheduler, of} from 'rxjs';
 import {observeOn} from 'rxjs/operators';
+import {provideTextProvider} from '@scion/components/text';
 
 describe('View List', () => {
 
@@ -78,16 +79,16 @@ describe('View List', () => {
             .addPart('part.main')
             .addView('view.101', {partId: 'part.main'})
             .addView('view.102', {partId: 'part.main'}),
-          textProvider: key => {
-            switch (key) {
-              case 'view.101':
-                return 'view.a';
-              case 'view.102':
-                return 'view.b';
-              default:
-                return undefined;
-            }
-          },
+        }),
+        provideTextProvider(key => {
+          switch (key) {
+            case 'view.101':
+              return 'view.a';
+            case 'view.102':
+              return 'view.b';
+            default:
+              return undefined;
+          }
         }),
       ],
     });
@@ -115,16 +116,16 @@ describe('View List', () => {
             .addPart('part.main')
             .addView('view.101', {partId: 'part.main'})
             .addView('view.102', {partId: 'part.main'}),
-          textProvider: key => {
-            switch (key) {
-              case 'view.101':
-                return toSignal(of('view.a').pipe(observeOn(asyncScheduler)), {initialValue: key});
-              case 'view.102':
-                return toSignal(of('view.b').pipe(observeOn(asyncScheduler)), {initialValue: key});
-              default:
-                return undefined;
-            }
-          },
+        }),
+        provideTextProvider(key => {
+          switch (key) {
+            case 'view.101':
+              return toSignal(of('view.a').pipe(observeOn(asyncScheduler)), {initialValue: key});
+            case 'view.102':
+              return toSignal(of('view.b').pipe(observeOn(asyncScheduler)), {initialValue: key});
+            default:
+              return undefined;
+          }
         }),
       ],
     });

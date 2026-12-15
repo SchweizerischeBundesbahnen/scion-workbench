@@ -18,7 +18,7 @@ import {dimension} from '@scion/components/dimension';
 import {NgClass} from '@angular/common';
 import {EMPTY, fromEvent, mergeMap, of, pairwise, withLatestFrom} from 'rxjs';
 import {subscribeIn} from '@scion/toolkit/operators';
-import {TextPipe} from '../../text/text.pipe';
+import {SciTextPipe} from '@scion/components/text';
 import {SciIconComponent} from '@scion/components/icon';
 
 /**
@@ -35,7 +35,7 @@ export const PART_BAR_ELEMENT = new InjectionToken<HTMLElement>('PART_BAR_ELEMEN
     PartActionComponent,
     ViewListButtonComponent,
     NgClass,
-    TextPipe,
+    SciTextPipe,
     SciIconComponent,
   ],
   // Required for backward compatibility for zone-based applications to support child components with eager change detection.

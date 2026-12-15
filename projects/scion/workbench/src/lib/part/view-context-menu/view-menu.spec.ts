@@ -29,6 +29,7 @@ import {ɵWorkbenchRouter} from '../../routing/ɵworkbench-router.service';
 import {toShowCustomMatcher} from '../../testing/jasmine/matcher/to-show.matcher';
 import {WorkbenchViewMenuItemDirective} from './view-menu-item.directive';
 import {WorkbenchDialogService} from '../../dialog/workbench-dialog.service';
+import {provideTextProvider} from '@scion/components/text';
 
 describe('View Menu', () => {
 
@@ -898,22 +899,22 @@ describe('View Menu', () => {
             layout: factory => factory
               .addPart('part.part')
               .addView('view.100', {partId: 'part.part'}),
-            textProvider: key => texts[key],
           }),
+          provideTextProvider(key => texts[key]),
         ],
       });
 
       const texts: Record<string, string> = {
-        'workbench.close_tab.action': 'CLOSE',
-        'workbench.close_other_tabs.action': 'CLOSE OTHER TABS',
-        'workbench.close_all_tabs.action': 'CLOSE ALL TABS',
-        'workbench.close_tabs_to_the_right.action': 'CLOSE TABS TO THE RIGHT',
-        'workbench.close_tabs_to_the_left.action': 'CLOSE TABS TO THE LEFT',
-        'workbench.move_tab_to_the_right.action': 'MOVE RIGHT',
-        'workbench.move_tab_to_the_left.action': 'MOVE LEFT',
-        'workbench.move_tab_up.action': 'MOVE UP',
-        'workbench.move_tab_down.action': 'MOVE DOWN',
-        'workbench.move_tab_to_new_window.action': 'MOVE TO NEW WINDOW',
+        'scion:workbench:close_tab.action': 'CLOSE',
+        'scion:workbench:close_other_tabs.action': 'CLOSE OTHER TABS',
+        'scion:workbench:close_all_tabs.action': 'CLOSE ALL TABS',
+        'scion:workbench:close_tabs_to_the_right.action': 'CLOSE TABS TO THE RIGHT',
+        'scion:workbench:close_tabs_to_the_left.action': 'CLOSE TABS TO THE LEFT',
+        'scion:workbench:move_tab_to_the_right.action': 'MOVE RIGHT',
+        'scion:workbench:move_tab_to_the_left.action': 'MOVE LEFT',
+        'scion:workbench:move_tab_up.action': 'MOVE UP',
+        'scion:workbench:move_tab_down.action': 'MOVE DOWN',
+        'scion:workbench:move_tab_to_new_window.action': 'MOVE TO NEW WINDOW',
       };
 
       const fixture = styleFixture(TestBed.createComponent(WorkbenchComponent));

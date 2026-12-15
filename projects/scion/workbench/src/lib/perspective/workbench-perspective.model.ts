@@ -66,7 +66,7 @@ export interface WorkbenchPerspectiveDefinition {
    */
   id: string;
   /**
-   * Function to create the layout of the perspective. The function can call `inject` to get any required dependencies.
+   * Function to create the layout of the perspective. The function can call `inject` to get required dependencies.
    *
    * A perspective defines an arrangement of parts and views. Parts can be docked to the side or positioned relative to each other.
    * Views are stacked in parts and can be dragged to other parts. Content can be displayed in both parts and views.
@@ -83,7 +83,7 @@ export interface WorkbenchPerspectiveDefinition {
    */
   data?: {[key: string]: unknown};
   /**
-   * Decides if the perspective can be activated. The function can call `inject` to get any required dependencies.
+   * Decides if the perspective can be activated. The function can call `inject` to get required dependencies.
    */
   canActivate?: () => Promise<boolean> | boolean;
   /**
@@ -95,6 +95,6 @@ export interface WorkbenchPerspectiveDefinition {
 /**
  * Signature of a function that can be provided in {@link WorkbenchPerspectives#initialPerspective} to select the perspective for the initial workbench layout.
  *
- * The function is passed a list of registered perspectives. The function can call `inject` to get any required dependencies.
+ * The function is passed a list of registered perspectives. The function can call `inject` to get required dependencies.
  */
 export type WorkbenchPerspectiveSelectionFn = (perspectives: WorkbenchPerspective[]) => Promise<string | undefined> | string | undefined;
