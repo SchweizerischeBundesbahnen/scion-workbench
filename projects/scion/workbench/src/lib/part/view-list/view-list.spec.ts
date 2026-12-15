@@ -19,6 +19,7 @@ import {asyncScheduler, of} from 'rxjs';
 import {observeOn} from 'rxjs/operators';
 import {provideTextProvider} from '@scion/components/text';
 
+// TODO [menu] Rewrite to menu API
 describe('View List', () => {
 
   it('should list views', async () => {

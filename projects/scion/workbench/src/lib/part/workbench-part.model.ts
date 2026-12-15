@@ -8,7 +8,6 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-import {WorkbenchPartAction} from '../workbench.model';
 import {WorkbenchView} from '../view/workbench-view.model';
 import {Signal} from '@angular/core';
 import {NavigationData, NavigationState} from '../routing/routing.model';
@@ -21,6 +20,12 @@ import {Translatable} from '@scion/components/text';
  * positioned relative to each other. A part can display content or stack views.
  *
  * The part component can inject this handle to interact with the part.
+ *
+ * TODO [MENU]: Document public menu contribution points:
+ * - toolbar:workbench.part.titlebar
+ * - toolbar:workbench.part.tabbar
+ * - toolbar:workbench.part.toolbar
+ * - menu:workbench.part.toolbar
  *
  * @see WorkbenchView
  */
@@ -92,11 +97,6 @@ export abstract class WorkbenchPart {
    * Gets views opened in this part.
    */
   public abstract readonly views: Signal<WorkbenchView[]>;
-
-  /**
-   * Actions associated with this part.
-   */
-  public abstract readonly actions: Signal<WorkbenchPartAction[]>;
 
   /**
    * Specifies CSS class(es) to add to the part, e.g., to locate the part in tests.

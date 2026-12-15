@@ -18,6 +18,7 @@ import {WorkbenchStorage} from './storage/workbench-storage';
 import {SciTextProviderFn} from '@scion/components/text';
 import {SciIconProviderFn} from '@scion/components/icon';
 import {WorkbenchLayoutFn} from './layout/workbench-layout';
+import {SciKeyboardAccelerator} from '@scion/components/menu';
 
 /**
  * Configuration of the SCION Workbench.
@@ -63,6 +64,7 @@ export abstract class WorkbenchConfig {
    * - scion:workbench:move_tab_to_the_left.action
    * - scion:workbench:move_tab_to_the_right.action
    * - scion:workbench:move_tab_up.action
+   * - scion:workbench:no_views_found.message
    * - scion:workbench:null_content.message
    * - scion:workbench:null_view_developer_hint.message
    * - scion:workbench:ok.action
@@ -122,7 +124,7 @@ export abstract class WorkbenchConfig {
   /**
    * Specifies the component to display a view tab, enabling custom design or functionality.
    *
-   * The component can inject {@link WorkbenchView} and {@link VIEW_TAB_RENDERING_CONTEXT} to get a reference to the view and the rendering context.
+   * The component can inject {@link WorkbenchView} to get a reference to the view.
    */
   public abstract viewTabComponent?: ComponentType<unknown>;
 
@@ -220,7 +222,7 @@ export interface ViewMenuItemsConfig {
    * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
    * Translation key: `scion:workbench:close_tab.action`
    */
-  close?: MenuItemConfig | false;
+  close?: MenuItemConfig | LegacyMenuItemConfig | false;
   /**
    * Configures the menu item for closing other view tabs.
    *
@@ -229,7 +231,7 @@ export interface ViewMenuItemsConfig {
    * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
    * Translation key: `scion:workbench:close_other_tabs.action`
    */
-  closeOthers?: MenuItemConfig | false;
+  closeOthers?: MenuItemConfig | LegacyMenuItemConfig | false;
   /**
    * Configures the menu item for closing all view tabs.
    *
@@ -238,7 +240,7 @@ export interface ViewMenuItemsConfig {
    * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
    * Translation key: `scion:workbench:close_all_tabs.action`
    */
-  closeAll?: MenuItemConfig | false;
+  closeAll?: MenuItemConfig | LegacyMenuItemConfig | false;
   /**
    * Configures the menu item for closing view tabs to the right.
    *
@@ -247,7 +249,7 @@ export interface ViewMenuItemsConfig {
    * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
    * Translation key: `scion:workbench:close_tabs_to_the_right.action`
    */
-  closeToTheRight?: MenuItemConfig | false;
+  closeToTheRight?: MenuItemConfig | LegacyMenuItemConfig | false;
   /**
    * Configures the menu item for closing view tabs to the left.
    *
@@ -256,7 +258,7 @@ export interface ViewMenuItemsConfig {
    * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
    * Translation key: `scion:workbench:close_tabs_to_the_left.action`
    */
-  closeToTheLeft?: MenuItemConfig | false;
+  closeToTheLeft?: MenuItemConfig | LegacyMenuItemConfig | false;
   /**
    * Configures the menu item for moving a view up.
    *
@@ -265,7 +267,7 @@ export interface ViewMenuItemsConfig {
    * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
    * Translation key: `scion:workbench:move_tab_up.action`
    */
-  moveUp?: MenuItemConfig | false;
+  moveUp?: MenuItemConfig | LegacyMenuItemConfig | false;
   /**
    * Configures the menu item for moving a view to the right.
    *
@@ -274,7 +276,7 @@ export interface ViewMenuItemsConfig {
    * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
    * Translation key: `scion:workbench:move_tab_to_the_right.action`
    */
-  moveRight?: MenuItemConfig | false;
+  moveRight?: MenuItemConfig | LegacyMenuItemConfig | false;
   /**
    * Configures the menu item for moving a view down.
    *
@@ -283,7 +285,7 @@ export interface ViewMenuItemsConfig {
    * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
    * Translation key: `scion:workbench:move_tab_down.action`
    */
-  moveDown?: MenuItemConfig | false;
+  moveDown?: MenuItemConfig | LegacyMenuItemConfig | false;
   /**
    * Configures the menu item for moving a view to the left.
    *
@@ -292,7 +294,7 @@ export interface ViewMenuItemsConfig {
    * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
    * Translation key: `scion:workbench:move_tab_to_the_left.action`
    */
-  moveLeft?: MenuItemConfig | false;
+  moveLeft?: MenuItemConfig | LegacyMenuItemConfig | false;
   /**
    * Configures the menu item for moving a view to a new window.
    *
@@ -301,14 +303,30 @@ export interface ViewMenuItemsConfig {
    * The menu item text can be changed or localized using a {@link SciTextProviderFn}.
    * Translation key: `scion:workbench:move_tab_to_new_window.action`
    */
-  moveToNewWindow?: MenuItemConfig | false;
+  moveToNewWindow?: MenuItemConfig | LegacyMenuItemConfig | false;
 }
 
 /**
  * Configures a built-in menu item.
  */
 export interface MenuItemConfig {
+  accelerator?: SciKeyboardAccelerator;
+  cssClass?: string | string[];
+}
+
+/**
+ * Configures a built-in menu item.
+ *
+ * @deprecated since version 22.0.0-beta.2. Use {MenuItemConfig} instead.
+ */
+export interface LegacyMenuItemConfig {
+  /**
+   * @deprecated since version 22.0.0-beta.2. Specify the accelerator as {SciKeyboardAccelerator} object instead.
+   */
   accelerator?: string[];
+  /**
+   * @deprecated since version 22.0.0-beta.2. No replacement.
+   */
   group?: string;
   cssClass?: string | string[];
 }

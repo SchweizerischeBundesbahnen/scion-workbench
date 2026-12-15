@@ -63,6 +63,7 @@ The SCION Workbench uses the following built-in texts:
 | scion:workbench:move_tab_to_the_left.action           | Move Left                                                                                                                     |
 | scion:workbench:move_tab_to_the_right.action          | Move Right                                                                                                                    |
 | scion:workbench:move_tab_up.action                    | Move Up                                                                                                                       |
+| scion:workbench:no_views_found.message                | No views found.                                                                                                               |
 | scion:workbench:null_content.message                  | Nothing to show.                                                                                                              |
 | scion:workbench:null_view_developer_hint.message      | This view has not been navigated. Navigate the view "{{view}}" to display content.                                            |
 | scion:workbench:ok.action                             | OK                                                                                                                            |

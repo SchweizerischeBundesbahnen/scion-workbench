@@ -4,6 +4,7 @@
 $tokens: (
   --sci-workbench-view-background-color: var(--sci-workbench-part-background-color),
   --sci-workbench-view-peripheral-background-color: var(--sci-workbench-part-peripheral-background-color),
+  --sci-workbench-view-contextmenu-width: 18rem,
   --sci-workbench-part-background-color: var(--sci-color-background-primary),
   --sci-workbench-part-peripheral-background-color: var(--sci-color-gray-75),
   --sci-workbench-part-title-font-family: inherit,
@@ -13,8 +14,6 @@ $tokens: (
   --sci-workbench-part-bar-padding-inline: .5rem,
   --sci-workbench-part-bar-background-color: var(--sci-color-background-secondary),
   --sci-workbench-part-bar-divider-color: var(--sci-color-border),
-  --sci-workbench-part-bar-actions-padding-inline: 0,
-  --sci-workbench-part-bar-actions-gap: .5em,
   --sci-workbench-part-bar-border-bottom-width: 1px,
   --sci-workbench-part-divider-color: var(--sci-color-border),
   --sci-workbench-part-divider-color-hover: var(--sci-workbench-part-divider-color),
@@ -99,6 +98,6 @@ $tokens: (
   --sci-workbench-dialog-title-font-weight: normal,
   --sci-workbench-dialog-title-font-size: 1.1rem,
   --sci-workbench-dialog-title-align: center,
-  --sci-workbench-contextmenu-width: 18rem,
+  --sci-workbench-toolbar-visibility: on-hover-or-focus,
   --sci-throbber-color: var(--sci-color-accent),
 );

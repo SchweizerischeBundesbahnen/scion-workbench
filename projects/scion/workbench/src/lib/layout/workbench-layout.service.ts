@@ -67,6 +67,16 @@ export class WorkbenchLayoutService {
   );
 
   /**
+   * Controls when to display toolbars of the SCION Workbench.
+   *
+   * Defaults to the `--sci-workbench-toolbar-visibility` design token, or `on-hover-or-focus` if not set.
+   */
+  public readonly toolbarVisibility = renderingFlag<'always' | 'on-hover-or-focus'>(
+    'scion.workbench.appearance.toolbar.visibility',
+    readCssVariable(inject(DOCUMENT).documentElement, '--sci-workbench-toolbar-visibility', 'on-hover-or-focus'),
+  );
+
+  /**
    * Signals dragging a workbench element, such as dragging a view tab.
    */
   public signalDragging(dragging: boolean): void {

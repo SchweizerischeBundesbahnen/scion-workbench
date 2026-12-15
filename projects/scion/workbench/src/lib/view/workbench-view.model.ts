@@ -9,7 +9,7 @@
  */
 
 import {UrlSegment} from '@angular/router';
-import {CanCloseFn, CanCloseRef, WorkbenchMenuItem} from '../workbench.model';
+import {CanCloseFn, CanCloseRef} from '../workbench.model';
 import {WorkbenchPart} from '../part/workbench-part.model';
 import {NavigationData, NavigationState} from '../routing/routing.model';
 import {Signal} from '@angular/core';
@@ -22,6 +22,12 @@ import {Translatable} from '@scion/components/text';
  * Users can drag views from one part to another, even across windows, or place them side-by-side, horizontally and vertically.
  *
  * The view component can inject this handle to interact with the view.
+ *
+ * TODO [MENU]: Document public menu contribution points:
+ * - toolbar:workbench.part.titlebar
+ * - toolbar:workbench.part.tabbar
+ * - toolbar:workbench.part.toolbar
+ * - menu:workbench.part.toolbar
  *
  * @see WorkbenchRouter
  */
@@ -133,11 +139,6 @@ export abstract class WorkbenchView {
    * Indicates whether the tab of this view is scrolled into the tabbar.
    */
   public abstract readonly scrolledIntoView: Signal<boolean>;
-
-  /**
-   * Menu items associated with this view.
-   */
-  public abstract readonly menuItems: Signal<WorkbenchMenuItem[]>;
 
   /**
    * Gets the activation instant of this view.
