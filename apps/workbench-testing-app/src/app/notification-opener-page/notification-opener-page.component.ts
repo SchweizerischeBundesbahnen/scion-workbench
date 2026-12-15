@@ -12,7 +12,8 @@ import {Component, inject, signal, Type} from '@angular/core';
 import {FormGroup, NonNullableFormBuilder, ReactiveFormsModule} from '@angular/forms';
 import {Translatable, WorkbenchNotificationOptions, WorkbenchNotificationService} from '@scion/workbench';
 import {SciFormFieldComponent} from '@scion/components.internal/form-field';
-import {MultiValueInputComponent, parseTypedString, prune, stringifyError} from 'workbench-testing-app-common';
+import {MultiValueInputComponent, parseTypedString, stringifyError} from 'workbench-testing-app-common';
+import {prune} from '@scion/toolkit/util';
 import NotificationPageComponent from '../notification-page/notification-page.component';
 import {UUID} from '@scion/toolkit/uuid';
 import {KeyValueEntry, SciKeyValueFieldComponent} from '@scion/components.internal/key-value-field';
@@ -67,7 +68,7 @@ export default class NotificationOpenerPageComponent {
   private showNotification(): void {
     this.notificationOpenError.set(undefined);
     try {
-      const options: WorkbenchNotificationOptions = prune({
+      const options = prune<WorkbenchNotificationOptions>({
         inputs: SciKeyValueFieldComponent.toDictionary(this.form.controls.options.controls.inputs) ?? undefined,
         title: restoreLineBreaks(this.form.controls.options.controls.title.value) || undefined,
         severity: this.form.controls.options.controls.severity.value || undefined,

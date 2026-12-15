@@ -11,7 +11,8 @@
 import {Component, inject, signal, Type} from '@angular/core';
 import {FormGroup, NonNullableFormBuilder, ReactiveFormsModule} from '@angular/forms';
 import {DialogId, PartId, PopupId, Translatable, ViewId, NotificationId, WorkbenchMessageBoxOptions, WorkbenchMessageBoxService} from '@scion/workbench';
-import {MultiValueInputComponent, parseTypedString, prune, stringifyError} from 'workbench-testing-app-common';
+import {MultiValueInputComponent, parseTypedString, stringifyError} from 'workbench-testing-app-common';
+import {prune} from '@scion/toolkit/util';
 import {KeyValueEntry, SciKeyValueFieldComponent} from '@scion/components.internal/key-value-field';
 import {SciFormFieldComponent} from '@scion/components.internal/form-field';
 import {SciCheckboxComponent} from '@scion/components.internal/checkbox';
@@ -65,7 +66,7 @@ export default class MessageBoxOpenerPageComponent {
   }
 
   private openMessageBox(): Promise<string> {
-    const options: WorkbenchMessageBoxOptions = prune({
+    const options = prune<WorkbenchMessageBoxOptions>({
       title: restoreLineBreaks(this.form.controls.options.controls.title.value) || undefined,
       actions: SciKeyValueFieldComponent.toDictionary(this.form.controls.options.controls.actions) ?? undefined,
       severity: this.form.controls.options.controls.severity.value || undefined,

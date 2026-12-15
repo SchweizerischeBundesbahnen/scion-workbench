@@ -46,8 +46,8 @@ export default class RegisterRoutePageComponent {
 
   protected readonly form = form(signal(this._initialFormValue), path => {
     required(path.component);
-    hidden(path.canMatch.qualifier, ({valueOf}) => !isCanMatchWorkbenchCapabilityFn(valueOf(path.canMatch.fn)));
-    hidden(path.canMatch.hint, ({valueOf}) => !isCanMatchWorkbenchElementFn(valueOf(path.canMatch.fn)));
+    hidden(path.canMatch.qualifier, {when: ({valueOf}) => !isCanMatchWorkbenchCapabilityFn(valueOf(path.canMatch.fn))});
+    hidden(path.canMatch.hint, {when: ({valueOf}) => !isCanMatchWorkbenchElementFn(valueOf(path.canMatch.fn))});
   });
 
   protected onRegister(): false {
