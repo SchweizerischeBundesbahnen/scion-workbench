@@ -20,7 +20,7 @@ import {ViewId} from '../workbench.identifiers';
 import {WorkbenchView, WorkbenchViewNavigation} from '../view/workbench-view.model';
 import {VIEW_TAB_RENDERING_CONTEXT, ViewTabRenderingContext} from '../workbench.constants';
 import {WorkbenchPart} from '../part/workbench-part.model';
-import {Disposable} from '../common/disposable';
+import {Disposable} from '@scion/toolkit/types';
 import {throwError} from '../common/throw-error.util';
 import {UUID} from '@scion/toolkit/uuid';
 import {Translatable} from '../text/workbench-text-provider.model';

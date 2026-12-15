@@ -26,7 +26,7 @@ import {distinctUntilChanged} from 'rxjs/operators';
 import {WorkbenchDialogActionDirective} from './dialog-footer/workbench-dialog-action.directive';
 import {WorkbenchDialogFooterDirective} from './dialog-footer/workbench-dialog-footer.directive';
 import {WorkbenchDialogHeaderDirective} from './dialog-header/workbench-dialog-header.directive';
-import {Disposable} from '../common/disposable';
+import {Disposable} from '@scion/toolkit/types';
 import {Blockable} from '../glass-pane/blockable';
 import {Blocking} from '../glass-pane/blocking';
 import {boundingClientRect} from '@scion/components/dimension';
