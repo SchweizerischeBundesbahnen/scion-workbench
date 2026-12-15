@@ -17,7 +17,7 @@
     font-size: smaller;
     position: relative; // positioning context for separator pseudo element
     user-select: none;
-    cursor: var(--sci-workbench-button-cursor);
+    cursor: var(--sci-button-cursor);
 
     > wb-menu-item {
       flex: auto;

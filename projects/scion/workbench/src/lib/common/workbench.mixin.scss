@@ -22,17 +22,17 @@
   place-content: center;
   place-items: center;
   padding: .25em;
-  border-radius: var(--sci-corner);
+  border-radius: var(--sci-button-border-radius);
   user-select: none;
   overflow: hidden;
-  cursor: var(--sci-workbench-button-cursor);
+  cursor: var(--sci-button-cursor);
 
   &:hover:where(:not(:disabled)) {
-    background-color: var(--sci-workbench-button-background-color-hover);
+    background-color: var(--sci-button-background-color-hover);
   }
 
   &:active:where(:not(:disabled)) {
-    background-color: var(--sci-workbench-button-background-color-active);
+    background-color: var(--sci-button-background-color-active);
   }
 
   &:focus:not(:focus-visible) {
@@ -40,11 +40,11 @@
   }
 
   &:focus-visible {
-    outline: var(--sci-workbench-button-outline-width-focus) solid var(--sci-color-accent);
+    outline: var(--sci-button-outline-width) solid var(--sci-color-accent);
   }
 
   &:disabled {
-    color: var(--sci-color-gray-500);
+    color: var(--sci-button-text-color-disabled);
   }
 
   @content;
