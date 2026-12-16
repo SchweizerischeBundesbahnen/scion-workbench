@@ -9,15 +9,19 @@
 @import url('https://cdn.jsdelivr.net/npm/@scion/icons/scion-icon-font.css');
 
 html {
-  font-size: 14px; // defines 1rem as 14px
+  font-family: Roboto, sans-serif;
+  font-optical-sizing: auto;
+  font-size: 14px;
+  color: var(--sci-color-text);
+  background-color: var(--sci-color-background-primary);
+
+  position: absolute;
+  inset: 0;
 }
 
 body {
-  font-family: Roboto, sans-serif;
-  text-rendering: optimizeLegibility;
-  color: var(--sci-color-text);
-  background-color: var(--sci-color-background-primary);
-  height: 100%;
+  position: absolute;
+  inset: 0;
   margin: 0;
 }
 
@@ -43,3 +47,4 @@ button:not([class*="material-icons"]):not([class*="material-symbols"]) {
   --workbench-client-testing-app2-color: rgb(3, 80, 133);
   --devtools-app-color: rgb(72, 72, 72);
 }
+

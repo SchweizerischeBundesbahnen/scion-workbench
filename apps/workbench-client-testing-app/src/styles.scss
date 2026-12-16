@@ -7,15 +7,19 @@
 @import url('https://cdn.jsdelivr.net/npm/@scion/icons/scion-icon-font.css');
 
 html {
-  font-size: 14px; // defines 1rem as 14px
+  font-family: Roboto, sans-serif;
+  font-optical-sizing: auto;
+  font-size: 14px;
+  color: var(--sci-color-text);
+  background-color: unset; // Clear background color so the host background color is displayed.
+
+  position: absolute;
+  inset: 0;
 }
 
 body {
-  font-family: Roboto, sans-serif;
-  text-rendering: optimizeLegibility;
-  color: var(--sci-color-text);
-  background-color: unset; // Do not set the background color in microfrontends to inherit it from the embedding context of the workbench, such as view or dialog.
-  height: 100%;
+  position: absolute;
+  inset: 0;
   margin: 0;
 }
 

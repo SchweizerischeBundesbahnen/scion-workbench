@@ -6,5 +6,17 @@
 
 html {
   font-family: Roboto, sans-serif;
+  font-optical-sizing: auto;
   font-size: 14px;
+  color: var(--sci-color-text);
+  background-color: var(--sci-color-background-primary);
+
+  position: absolute;
+  inset: 0;
+}
+
+body {
+  position: absolute;
+  inset: 0;
+  margin: 0;
 }
