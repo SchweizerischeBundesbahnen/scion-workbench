@@ -35,11 +35,12 @@ import {Objects, Observables} from '@scion/toolkit/util';
 import {Logger} from '../logging/logger';
 import {WorkbenchViewMenuItemRegistry} from './workbench-view-menu-item.registry';
 import {Translatable} from '../text/workbench-text-provider.model';
-import {ViewSlotComponent} from './view-slot.component';
 import {WorkbenchFocusMonitor} from '../focus/workbench-focus-tracker.service';
 import {WorkbenchPopupRegistry} from '../popup/workbench-popup.registry';
 import {boundingClientRect} from '@scion/components/dimension';
 import {WORKBENCH_VIEW_CONTEXT} from './workbench-view-context.provider';
+import {type ViewSlotComponent} from './view-slot.component';
+import {WorkbenchTypeReferences} from '../workbench-type-references';
 
 /** @inheritDoc */
 export class ɵWorkbenchView implements WorkbenchView, Blockable {
@@ -108,7 +109,7 @@ export class ɵWorkbenchView implements WorkbenchView, Blockable {
    * Creates a portal to render {@link ViewSlotComponent} in the view's injection context.
    */
   private createPortal(): WbComponentPortal<ViewSlotComponent> {
-    return new WbComponentPortal(ViewSlotComponent, {
+    return new WbComponentPortal(inject(WorkbenchTypeReferences.ViewSlotComponent), {
       debugName: `ViewSlotComponent [${this.id}]`,
       providers: [
         {provide: ɵWorkbenchView, useValue: this},

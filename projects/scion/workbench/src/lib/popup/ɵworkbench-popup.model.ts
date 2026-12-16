@@ -12,7 +12,6 @@ import {Blockable} from '../glass-pane/blockable';
 import {assertNotInReactiveContext, ComponentRef, computed, DestroyableInjector, DestroyRef, DOCUMENT, effect, ElementRef, inject, Injector, NgZone, Signal, signal, untracked} from '@angular/core';
 import {WorkbenchFocusMonitor} from '../focus/workbench-focus-tracker.service';
 import {ComponentPortal, ComponentType} from '@angular/cdk/portal';
-import {WorkbenchPopupComponent} from './workbench-popup.component';
 import {boundingClientRect} from '@scion/components/dimension';
 import {fromEvent} from 'rxjs';
 import {ɵWorkbenchDialog} from '../dialog/ɵworkbench-dialog.model';
@@ -34,6 +33,8 @@ import {WorkbenchInvocationContext} from '../invocation-context/invocation-conte
 import {ViewDragService} from '../view-dnd/view-drag.service';
 import {WorkbenchPopupOptions} from './workbench-popup.options';
 import {WORKBENCH_POPUP_CONTEXT} from './workbench-popup-context.provider';
+import {type WorkbenchPopupComponent} from './workbench-popup.component';
+import {WorkbenchTypeReferences} from '../workbench-type-references';
 
 /** @inheritDoc */
 export class ɵWorkbenchPopup implements WorkbenchPopup, Blockable {
@@ -130,7 +131,7 @@ export class ɵWorkbenchPopup implements WorkbenchPopup, Blockable {
       ],
     });
     inject(DestroyRef).onDestroy(() => injector.destroy());
-    return new ComponentPortal(WorkbenchPopupComponent, null, injector);
+    return new ComponentPortal(inject(WorkbenchTypeReferences.WorkbenchPopupComponent), null, injector);
   }
 
   /**

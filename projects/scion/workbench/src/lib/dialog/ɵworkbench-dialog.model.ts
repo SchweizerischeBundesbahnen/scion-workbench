@@ -14,7 +14,6 @@ import {WorkbenchDialog, WorkbenchDialogSize} from './workbench-dialog.model';
 import {WorkbenchDialogOptions} from './workbench-dialog.options';
 import {ComponentPortal, ComponentType} from '@angular/cdk/portal';
 import {Overlay, OverlayRef} from '@angular/cdk/overlay';
-import {WorkbenchDialogComponent} from './workbench-dialog.component';
 import {WorkbenchDialogRegistry} from './workbench-dialog.registry';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {setStyle} from '../common/dom.util';
@@ -36,6 +35,8 @@ import {WorkbenchFocusMonitor} from '../focus/workbench-focus-tracker.service';
 import {DialogId} from '../workbench.identifiers';
 import {WorkbenchInvocationContext} from '../invocation-context/invocation-context';
 import {WORKBENCH_DIALOG_CONTEXT} from './workbench-dialog-context.provider';
+import {type WorkbenchDialogComponent} from './workbench-dialog.component';
+import {WorkbenchTypeReferences} from '../workbench-type-references';
 
 /** @inheritDoc */
 export class ɵWorkbenchDialog implements WorkbenchDialog, Blockable, Blocking {
@@ -256,7 +257,7 @@ export class ɵWorkbenchDialog implements WorkbenchDialog, Blockable, Blocking {
       ],
     });
     inject(DestroyRef).onDestroy(() => injector.destroy());
-    return new ComponentPortal(WorkbenchDialogComponent, null, injector);
+    return new ComponentPortal(inject(WorkbenchTypeReferences.WorkbenchDialogComponent), null, injector);
   }
 
   /**

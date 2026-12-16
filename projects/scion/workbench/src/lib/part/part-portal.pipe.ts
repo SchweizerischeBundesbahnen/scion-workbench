@@ -11,9 +11,9 @@
 import {inject, Pipe, PipeTransform} from '@angular/core';
 import {WorkbenchPartRegistry} from './workbench-part.registry';
 import type {PartComponent} from './part.component';
+import {type MainAreaPartComponent} from './main-area-part/main-area-part.component';
 import {PartId} from '../workbench.identifiers';
 import {WbComponentPortal} from '../portal/wb-component-portal';
-import {MainAreaPartComponent} from './main-area-part/main-area-part.component';
 
 /**
  * Resolves to the portal of given part, or throws an error if the part is not registered.

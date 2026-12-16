@@ -12,9 +12,10 @@ import {ɵWorkbenchDialog} from '../dialog/ɵworkbench-dialog.model';
 import {WorkbenchDialogRegistry} from '../dialog/workbench-dialog.registry';
 import {Blockable} from '../glass-pane/blockable';
 import {boundingClientRect} from '@scion/components/dimension';
-import {WorkbenchNotificationComponent} from './workbench-notification.component';
 import {WbComponentPortal} from '../portal/wb-component-portal';
 import {WORKBENCH_NOTIFICATION_CONTEXT} from './workbench-notification-context.provider';
+import {type WorkbenchNotificationComponent} from './workbench-notification.component';
+import {WorkbenchTypeReferences} from '../workbench-type-references';
 
 /** @inheritDoc */
 export class ɵWorkbenchNotification implements WorkbenchNotification, Blockable {
@@ -68,7 +69,7 @@ export class ɵWorkbenchNotification implements WorkbenchNotification, Blockable
    * Creates a portal to render {@link WorkbenchNotificationComponent} in the notification's injection context.
    */
   private createPortal(): WbComponentPortal<WorkbenchNotificationComponent> {
-    return new WbComponentPortal(WorkbenchNotificationComponent, {
+    return new WbComponentPortal(inject(WorkbenchTypeReferences.WorkbenchNotificationComponent), {
       injector: this._options.injector,
       providers: [
         {provide: ɵWorkbenchNotification, useValue: this},

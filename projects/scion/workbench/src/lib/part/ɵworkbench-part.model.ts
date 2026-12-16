@@ -26,10 +26,7 @@ import {WorkbenchRouteData} from '../routing/workbench-route-data';
 import {MPart, MTreeNode, WorkbenchGrids} from '../layout/workbench-grid.model';
 import {MActivity} from '../activity/workbench-activity.model';
 import {WbComponentPortal} from '../portal/wb-component-portal';
-import {PartSlotComponent} from './part-slot/part-slot.component';
 import {MAIN_AREA} from '../layout/workbench-layout';
-import {MainAreaPartComponent} from './main-area-part/main-area-part.component';
-import {PartComponent} from './part.component';
 import {ɵWorkbenchView} from '../view/ɵworkbench-view.model';
 import {WorkbenchFocusMonitor} from '../focus/workbench-focus-tracker.service';
 import {Translatable} from '../text/workbench-text-provider.model';
@@ -39,6 +36,10 @@ import {ɵWorkbenchDialog} from '../dialog/ɵworkbench-dialog.model';
 import {WorkbenchDialogRegistry} from '../dialog/workbench-dialog.registry';
 import {WORKBENCH_PART_CONTEXT} from './workbench-part-context.provider';
 import {Objects} from '@scion/toolkit/util';
+import {WorkbenchTypeReferences} from '../workbench-type-references';
+import {type MainAreaPartComponent} from './main-area-part/main-area-part.component';
+import {type PartComponent} from './part.component';
+import {type PartSlotComponent} from './part-slot/part-slot.component';
 
 /** @inheritDoc */
 export class ɵWorkbenchPart implements WorkbenchPart, Blockable {
@@ -110,7 +111,7 @@ export class ɵWorkbenchPart implements WorkbenchPart, Blockable {
    * Creates a portal to render {@link PartComponent} or {@link MainAreaPartComponent} in the part's injection context.
    */
   private createPartPortal(): WbComponentPortal<MainAreaPartComponent | PartComponent> {
-    return new WbComponentPortal<MainAreaPartComponent | PartComponent>(this.id === MAIN_AREA ? MainAreaPartComponent : PartComponent, {
+    return new WbComponentPortal<MainAreaPartComponent | PartComponent>(this.id === MAIN_AREA ? inject(WorkbenchTypeReferences.MainAreaPartComponent) : inject(WorkbenchTypeReferences.PartComponent), {
       debugName: `${this.id === MAIN_AREA ? 'MainAreaPartComponent' : 'PartComponent'} [${this.id}]`,
       providers: [
         {provide: ɵWorkbenchPart, useValue: this},
@@ -124,7 +125,7 @@ export class ɵWorkbenchPart implements WorkbenchPart, Blockable {
    * Creates a portal to render {@link PartSlotComponent} in the part's injection context.
    */
   private createPartSlotPortal(): WbComponentPortal<PartSlotComponent> {
-    return new WbComponentPortal(PartSlotComponent, {
+    return new WbComponentPortal(inject(WorkbenchTypeReferences.PartSlotComponent), {
       debugName: `PartSlotComponent [${this.id}]`,
       providers: [
         {provide: ɵWorkbenchPart, useValue: this},
