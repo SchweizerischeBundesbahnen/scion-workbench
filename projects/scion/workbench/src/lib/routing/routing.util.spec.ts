@@ -21,7 +21,6 @@ import {ViewId} from '../workbench.identifiers';
 import {WorkbenchComponent} from '../workbench.component';
 import {By} from '@angular/platform-browser';
 import {Component, inject, OnDestroy} from '@angular/core';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 
 describe('Routing.segmentsToCommands', () => {
 
@@ -62,8 +61,8 @@ describe('Routing.commandsToSegments', () => {
 
   it('should error if root segment contains matrix parameters', () => {
     TestBed.runInInjectionContext(() => {
-      expect(() => Routing.commandsToSegments(['', {name: 'param'}])).toThrowError('NG04003: Root segment cannot have matrix parameters');
-      expect(() => Routing.commandsToSegments([{name: 'param'}])).toThrowError('NG04003: Root segment cannot have matrix parameters');
+      expect(() => Routing.commandsToSegments(['', {name: 'param'}])).toThrow('NG04003: Root segment cannot have matrix parameters');
+      expect(() => Routing.commandsToSegments([{name: 'param'}])).toThrow('NG04003: Root segment cannot have matrix parameters');
     });
   });
 
@@ -86,7 +85,7 @@ describe('Routing.commandsToSegments', () => {
 
     // Expect 'Routing.commandsToSegments' to error.
     TestBed.runInInjectionContext(() => {
-      expect(() => Routing.commandsToSegments([{matrix: 'param'}], {relativeTo})).toThrowError('NG04003: Root segment cannot have matrix parameters');
+      expect(() => Routing.commandsToSegments([{matrix: 'param'}], {relativeTo})).toThrow('NG04003: Root segment cannot have matrix parameters');
     });
   });
 
@@ -320,15 +319,15 @@ describe('Routing.hasEmptyPathFromRoot', () => {
     await waitUntilWorkbenchStarted();
 
     const rootRoute = TestBed.inject(Router).routerState.root;
-    expect(Routing.hasEmptyPathFromRoot(Routing.resolveEffectiveRoute(rootRoute))).toBeTrue();
+    expect(Routing.hasEmptyPathFromRoot(Routing.resolveEffectiveRoute(rootRoute))).toBe(true);
 
     await TestBed.inject(WorkbenchRouter).navigate([], {hint: 'test-view', target: 'view.1'});
     const route1 = resolveEffectiveRoute('view.1');
-    expect(Routing.hasEmptyPathFromRoot(route1)).toBeTrue();
+    expect(Routing.hasEmptyPathFromRoot(route1)).toBe(true);
 
     await TestBed.inject(WorkbenchRouter).navigate(['path/to/view'], {target: 'view.2'});
     const route2 = resolveEffectiveRoute('view.2');
-    expect(Routing.hasEmptyPathFromRoot(route2)).toBeFalse();
+    expect(Routing.hasEmptyPathFromRoot(route2)).toBe(false);
   });
 });
 

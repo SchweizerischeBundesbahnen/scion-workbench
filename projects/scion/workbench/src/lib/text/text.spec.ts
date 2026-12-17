@@ -8,7 +8,6 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {computed, createEnvironmentInjector, DestroyRef, EnvironmentInjector, EnvironmentProviders, inject, Injector, makeEnvironmentProviders, signal, WritableSignal} from '@angular/core';
 import {TestBed} from '@angular/core/testing';
 import {text} from './text';
@@ -276,26 +275,26 @@ describe('Text Provider', () => {
     // Change key to text-2.
     key.set('%key-2');
     expect(translation()).toEqual('text-2a');
-    expect(textCaptor1.destroyed).toBeTrue();
+    expect(textCaptor1.destroyed).toBe(true);
     expect(textCaptor2.destroyed).toBeUndefined();
 
     // Update text-2.
     textCaptor2.subscriber!.next('text-2b');
     expect(translation()).toEqual('text-2b');
-    expect(textCaptor1.destroyed).toBeTrue();
+    expect(textCaptor1.destroyed).toBe(true);
     expect(textCaptor2.destroyed).toBeUndefined();
 
     // Update text-2.
     textCaptor2.subscriber!.next('text-2c');
     expect(translation()).toEqual('text-2c');
-    expect(textCaptor1.destroyed).toBeTrue();
+    expect(textCaptor1.destroyed).toBe(true);
     expect(textCaptor2.destroyed).toBeUndefined();
 
     // Provide text from previous observable.
     // Update text-1.
     textCaptor1.subscriber!.next('text-1d');
     expect(translation()).toEqual('text-2c');
-    expect(textCaptor1.destroyed).toBeTrue();
+    expect(textCaptor1.destroyed).toBe(true);
     expect(textCaptor2.destroyed).toBeUndefined();
   });
 
@@ -485,16 +484,16 @@ describe('Text Provider', () => {
 
     const injector = createEnvironmentInjector([], TestBed.inject(EnvironmentInjector));
     text('%key', {injector})();
-    expect(destroyed).toBeFalse();
+    expect(destroyed).toBe(false);
 
     // Destroy injection context.
     injector.destroy();
-    expect(destroyed).toBeTrue();
+    expect(destroyed).toBe(true);
   });
 
   it('should not propagate error', () => {
     // Spy console.
-    spyOn(console, 'error').and.callThrough();
+    vi.spyOn(console, 'error');
 
     TestBed.configureTestingModule({
       providers: [
@@ -510,12 +509,12 @@ describe('Text Provider', () => {
     // Expect key to be returned.
     expect(translated()).toEqual('%key');
     // Expected error to be logged.
-    expect(console.error).toHaveBeenCalledWith(jasmine.stringContaining('[TextProviderError] Failed to get text for \'%%key\'. Caused by:'), error);
+    expect(console.error).toHaveBeenCalledWith(expect.stringContaining('[TextProviderError] Failed to get text for \'%%key\'. Caused by:'), error);
   });
 
   it('should not propagate error (text as signal)', () => {
     // Spy console.
-    spyOn(console, 'error').and.callThrough();
+    vi.spyOn(console, 'error');
 
     TestBed.configureTestingModule({
       providers: [
@@ -533,7 +532,7 @@ describe('Text Provider', () => {
     // Expect key to be returned.
     expect(translated()).toEqual('%key');
     // Expected error to be logged.
-    expect(console.error).toHaveBeenCalledWith(jasmine.stringContaining('[TextProviderError] Failed to get text for \'%%key\'. Caused by:'), error);
+    expect(console.error).toHaveBeenCalledWith(expect.stringContaining('[TextProviderError] Failed to get text for \'%%key\'. Caused by:'), error);
   });
 });
 
@@ -572,7 +571,7 @@ describe('Workbench Text Provider', () => {
   });
 
   it('should not pass external keys to application text provider', () => {
-    const appTextProviderFn = jasmine.createSpy<WorkbenchTextProviderFn>('app-text-provider');
+    const appTextProviderFn = vi.fn().mockName('app-text-provider');
 
     TestBed.configureTestingModule({
       providers: [
@@ -584,15 +583,15 @@ describe('Workbench Text Provider', () => {
 
     text('%text', {injector: TestBed.inject(Injector)})();
     expect(appTextProviderFn).toHaveBeenCalledWith('text', {});
-    appTextProviderFn.calls.reset();
+    appTextProviderFn.mockClear();
 
     text('%workbench.text', {injector: TestBed.inject(Injector)})();
     expect(appTextProviderFn).toHaveBeenCalledWith('workbench.text', {});
-    appTextProviderFn.calls.reset();
+    appTextProviderFn.mockClear();
 
     text('%workbench.external.text', {injector: TestBed.inject(Injector)})();
     expect(appTextProviderFn).not.toHaveBeenCalled();
-    appTextProviderFn.calls.reset();
+    appTextProviderFn.mockClear();
   });
 });
 

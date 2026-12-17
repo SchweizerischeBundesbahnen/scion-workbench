@@ -6,10 +6,15 @@
     "rootDir": "..",
     "outDir": "../../../out-tsc/workbench.spec",
     "types": [
-      "jasmine"
-    ]
+      "vitest/globals"
+    ],
+    /* Allow importing mts file. See vitest.zone.config.mts */
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "vitest.config.mts",
+    "vitest.zone.config.mts"
   ]
 }

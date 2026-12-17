@@ -40,7 +40,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Perspective capability requires a qualifier/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Perspective capability requires a qualifier/);
   });
 
   it('should error if perspective capability has an empty qualifier', async () => {
@@ -63,7 +63,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Perspective capability requires a qualifier/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Perspective capability requires a qualifier/);
   });
 
   it('should error if perspective capability has no properties', async () => {
@@ -78,7 +78,7 @@ describe('Workbench Perspective Capability', () => {
       type: WorkbenchCapabilities.Perspective,
       qualifier: {perspective: 'testee'},
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Perspective capability requires properties/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Perspective capability requires properties/);
   });
 
   it('should error if perspective capability has no parts', async () => {
@@ -96,7 +96,7 @@ describe('Workbench Perspective Capability', () => {
         // missing parts
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Perspective capability requires the 'parts' property/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Perspective capability requires the 'parts' property/);
   });
 
   it('should error if perspective capability parts have no id', async () => {
@@ -129,7 +129,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Missing required 'id' property of part at index '1'/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Missing required 'id' property of part at index '1'/);
   });
 
   it('should error if perspective capability does not have unique part ids', async () => {
@@ -157,7 +157,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Parts of perspective must have a unique id/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Parts of perspective must have a unique id/);
   });
 
   it('should error if perspective capability does not have an initial part', async () => {
@@ -175,7 +175,7 @@ describe('Workbench Perspective Capability', () => {
         parts: [],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Perspective capability requires an initial part/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Perspective capability requires an initial part/);
   });
 
   it('should error if initial part of perspective capability is positioned (docked)', async () => {
@@ -199,7 +199,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Initial part 'testee' of perspective must not have the 'position' property/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Initial part 'testee' of perspective must not have the 'position' property/);
   });
 
   it('should error if initial part of perspective capability is positioned (aligned)', async () => {
@@ -223,7 +223,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Initial part 'testee' of perspective must not have the 'position' property/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Initial part 'testee' of perspective must not have the 'position' property/);
   });
 
   it('should error if other parts of perspective capability are not positioned', async () => {
@@ -251,7 +251,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Missing required 'position' property in part 'testee'/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Missing required 'position' property in part 'testee'/);
   });
 
   it('should error if docked parts of perspective capability have an illegal position', async () => {
@@ -279,7 +279,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Illegal position in docked part 'testee': 'illegal-docking-area'./);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Illegal position in docked part 'testee': 'illegal-docking-area'./);
   });
 
   it('should error if parts of perspective capability are missing align property', async () => {
@@ -309,7 +309,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Missing required 'align' property in part 'testee'/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Missing required 'align' property in part 'testee'/);
   });
 
   it('should error if aligned parts of perspective capability have an illegal alignment', async () => {
@@ -339,7 +339,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Illegal alignment of part 'testee': 'illegal-alignment'/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Illegal alignment of part 'testee': 'illegal-alignment'/);
   });
 
   it('should error if parts of perspective capability reference an illegal part', async () => {
@@ -370,7 +370,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Illegal part 'illegal-part' referenced in 'relativeTo' of part 'testee'. Part not found./);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Illegal part 'illegal-part' referenced in 'relativeTo' of part 'testee'. Part not found./);
   });
 
   it('should error if parts of perspective capability have no qualifier', async () => {
@@ -393,7 +393,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Missing required qualifier for part 'testee'/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Missing required qualifier for part 'testee'/);
   });
 
   it('should error if parts of perspective capability have an empty qualifier', async () => {
@@ -416,7 +416,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Missing required qualifier for part 'testee'/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Missing required qualifier for part 'testee'/);
   });
 
   it('should error if parts of perspective capability contain wildcards in qualifier', async () => {
@@ -439,7 +439,7 @@ describe('Workbench Perspective Capability', () => {
         ],
       },
     });
-    await expectAsync(result).toBeRejectedWithError(/\[PerspectiveDefinitionError] Qualifier for part 'testee' must be explicit and not contain wildcards/);
+    await expect(result).rejects.toThrow(/\[PerspectiveDefinitionError] Qualifier for part 'testee' must be explicit and not contain wildcards/);
   });
 
   it('should provide capability in perspective data', async () => {

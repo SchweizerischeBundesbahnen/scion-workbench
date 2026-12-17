@@ -5,10 +5,11 @@
   "compilerOptions": {
     "outDir": "../../../out-tsc/workbench-client.spec",
     "types": [
-      "jasmine"
+      "vitest/globals"
     ]
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "vitest.config.mts"
   ]
 }

@@ -13,7 +13,6 @@ import {provideWorkbenchForTest} from '../../testing/workbench.provider';
 import {styleFixture, waitUntilWorkbenchStarted} from '../../testing/testing.util';
 import {WorkbenchComponent} from '../../workbench.component';
 import {Component, inject, signal} from '@angular/core';
-import {expect} from '../../testing/jasmine/matcher/custom-matchers.definition';
 import {provideRouter} from '@angular/router';
 import {ɵWorkbenchService} from '../../ɵworkbench.service';
 import {WorkbenchViewMenuItemDirective} from './view-menu-item.directive';
@@ -63,9 +62,9 @@ describe('ViewMenuItemDirective', () => {
 
     const view = TestBed.inject(ɵWorkbenchService).getView('view.100')!;
     expect(view.menuItems()).toEqual([
-      jasmine.objectContaining({cssClass: 'menu-item-1'}),
-      jasmine.objectContaining({cssClass: 'menu-item-2'}),
-      jasmine.objectContaining({cssClass: 'menu-item-3'}),
+      expect.objectContaining({cssClass: 'menu-item-1'}),
+      expect.objectContaining({cssClass: 'menu-item-2'}),
+      expect.objectContaining({cssClass: 'menu-item-3'}),
     ]);
 
     // Change CSS class of menu item 2.
@@ -74,9 +73,9 @@ describe('ViewMenuItemDirective', () => {
 
     // Expect order to be retained.
     expect(view.menuItems()).toEqual([
-      jasmine.objectContaining({cssClass: 'menu-item-1'}),
-      jasmine.objectContaining({cssClass: 'MENU-ITEM-2'}),
-      jasmine.objectContaining({cssClass: 'menu-item-3'}),
+      expect.objectContaining({cssClass: 'menu-item-1'}),
+      expect.objectContaining({cssClass: 'MENU-ITEM-2'}),
+      expect.objectContaining({cssClass: 'menu-item-3'}),
     ]);
   });
 
@@ -118,7 +117,7 @@ describe('ViewMenuItemDirective', () => {
 
     // Expect contribution.
     await fixture.whenStable();
-    expect(view.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
 
     // Expect no contribution.
     view.getComponent<SpecViewComponent>()!.canMatch.set(false);
@@ -128,7 +127,7 @@ describe('ViewMenuItemDirective', () => {
     // Expect contribution.
     view.getComponent<SpecViewComponent>()!.canMatch.set(true);
     await fixture.whenStable();
-    expect(view.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
   });
 
   it('should pass the view to the `canMatch` function', async () => {
@@ -173,18 +172,18 @@ describe('ViewMenuItemDirective', () => {
     const view2 = TestBed.inject(WorkbenchService).getView('view.102')!;
 
     // Contribute menu item to all parts.
-    expect(view1.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view1.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
 
     // Contribute menu item to view 1.
     viewFilter.set('view.101');
-    expect(view1.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view1.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
     expect(view2.menuItems()).toEqual([]);
 
     // Contribute menu item to the right part.
     viewFilter.set('view.102');
     expect(view1.menuItems()).toEqual([]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
   });
 
   it('should run `canMach` function in the view\'s injection context', async () => {
@@ -240,18 +239,18 @@ describe('ViewMenuItemDirective', () => {
     const view2 = TestBed.inject(WorkbenchService).getView('view.102')!;
 
     // Contribute menu item to all views.
-    expect(view1.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view1.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
 
     // Contribute menu item to view 1.
     viewFilter.set('view.101');
-    expect(view1.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view1.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
     expect(view2.menuItems()).toEqual([]);
 
     // Contribute menu item to view 2.
     viewFilter.set('view.102');
     expect(view1.menuItems()).toEqual([]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
 
     // Contribute menu item to view 2 in the right part.
     viewFilter.set('view.102');
@@ -262,7 +261,7 @@ describe('ViewMenuItemDirective', () => {
     // Move view 2 to the right part.
     await TestBed.inject(WorkbenchRouter).navigate(layout => layout.moveView('view.102', 'part.right'));
     expect(view1.menuItems()).toEqual([]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
   });
 
   it('should contribute to view', async () => {
@@ -319,18 +318,18 @@ describe('ViewMenuItemDirective', () => {
 
     // Expect views to have different menu items.
     await view1.activate();
-    expect(view1.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee-1'})]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee-2'})]);
+    expect(view1.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee-1'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee-2'})]);
 
     await view2.activate();
-    expect(view1.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee-1'})]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee-2'})]);
+    expect(view1.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee-1'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee-2'})]);
 
     // Move view to the right part.
     await TestBed.inject(WorkbenchRouter).navigate(layout => layout.moveView('view.101', 'part.right', {activateView: true}));
 
     // Expect views to have different menu items.
-    expect(view1.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee-1'})]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee-2'})]);
+    expect(view1.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee-1'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee-2'})]);
   });
 });

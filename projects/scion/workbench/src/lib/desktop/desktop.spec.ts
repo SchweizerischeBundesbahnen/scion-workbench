@@ -13,21 +13,16 @@ import {WorkbenchRouter} from '../routing/workbench-router.service';
 import {styleFixture, waitUntilStable, waitUntilWorkbenchStarted} from '../testing/testing.util';
 import {withComponentContent} from '../testing/test.component';
 import {WorkbenchComponent} from '../workbench.component';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {provideRouter} from '@angular/router';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
 import {Component} from '@angular/core';
 import {MAIN_AREA} from '../layout/workbench-layout';
 import {WorkbenchDesktopDirective} from './desktop.directive';
-import {MPart, MTreeNode, toEqualWorkbenchLayoutCustomMatcher} from '../testing/jasmine/matcher/to-equal-workbench-layout.matcher';
+import {MPart, MTreeNode} from '../testing/vitest/matcher/to-equal-workbench-layout.matcher';
 import {SciViewportComponent} from '@scion/components/viewport';
 import {WorkbenchViewRegistry} from '../view/workbench-view.registry';
 
 describe('Desktop', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toEqualWorkbenchLayoutCustomMatcher);
-  });
 
   describe('Layout with main area', () => {
 

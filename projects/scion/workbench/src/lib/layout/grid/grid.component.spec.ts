@@ -11,13 +11,10 @@
 import {TestBed} from '@angular/core/testing';
 import {provideRouter, Router, RouterOutlet} from '@angular/router';
 import {WorkbenchRouter} from '../../routing/workbench-router.service';
-import {MPart, MTreeNode, toEqualWorkbenchLayoutCustomMatcher} from '../../testing/jasmine/matcher/to-equal-workbench-layout.matcher';
-import {toBeRegisteredCustomMatcher} from '../../testing/jasmine/matcher/to-be-registered.matcher';
+import {MPart, MTreeNode} from '../../testing/vitest/matcher/to-equal-workbench-layout.matcher';
 import {Component} from '@angular/core';
-import {expect} from '../../testing/jasmine/matcher/custom-matchers.definition';
 import {ViewDragService} from '../../view-dnd/view-drag.service';
 import {MAIN_AREA} from '../workbench-layout';
-import {toHaveComponentStateCustomMatcher} from '../../testing/jasmine/matcher/to-have-component-state.matcher';
 import {enterComponentState, TestComponent, withComponentContent, withComponentStateInputElement} from '../../testing/test.component';
 import {segments, styleFixture, waitUntilStable, waitUntilWorkbenchStarted} from '../../testing/testing.util';
 import {WorkbenchPartRegistry} from '../../part/workbench-part.registry';
@@ -31,12 +28,6 @@ import {throwError} from '../../common/throw-error.util';
 import {ɵWorkbenchService} from '../../ɵworkbench.service';
 
 describe('WorkbenchLayout Component', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toEqualWorkbenchLayoutCustomMatcher);
-    jasmine.addMatchers(toBeRegisteredCustomMatcher);
-    jasmine.addMatchers(toHaveComponentStateCustomMatcher);
-  });
 
   /**
    * Tests that the workbench layout is not discarded when navigating through the Angular router,
@@ -3291,8 +3282,8 @@ describe('WorkbenchLayout Component', () => {
     expect(TestBed.inject(WorkbenchService).getPart('part.initial')!.views().map(view => view.id)).toEqual(['view.101']);
 
     // Expect view handle to be partially updated.
-    expect(TestBed.inject(WorkbenchService).getView('view.101')!.active()).toBeTrue();
-    expect(TestBed.inject(WorkbenchService).getView('view.102')!.active()).toBeTrue();
+    expect(TestBed.inject(WorkbenchService).getView('view.101')!.active()).toBe(true);
+    expect(TestBed.inject(WorkbenchService).getView('view.102')!.active()).toBe(true);
 
     // Expect DOM not to be updated.
     expect(fixture).toEqualWorkbenchLayout({

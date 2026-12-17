@@ -9,8 +9,7 @@
  */
 
 import {TestBed} from '@angular/core/testing';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
-import {any, MPart, MTreeNode, toEqualWorkbenchLayoutCustomMatcher} from '../testing/jasmine/matcher/to-equal-workbench-layout.matcher';
+import {any, MPart, MTreeNode} from '../testing/vitest/matcher/to-equal-workbench-layout.matcher';
 import {TestComponent} from '../testing/test.component';
 import {WorkbenchRouter} from '../routing/workbench-router.service';
 import {MAIN_AREA, WorkbenchLayout} from './workbench-layout';
@@ -26,10 +25,6 @@ import {Maps} from '@scion/toolkit/util';
 import {firstValueFrom, Subject} from 'rxjs';
 
 describe('WorkbenchPerspectiveStorage', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toEqualWorkbenchLayoutCustomMatcher);
-  });
 
   it('should write the layout to storage on every layout change', async () => {
     // GIVEN: Single perspective with two parts

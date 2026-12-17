@@ -45,6 +45,6 @@ describe('Microfrontend Platform Lifecycle', () => {
     TestBed.resetTestingModule();
 
     // Expect SCION Microfrontend Platform to be stopped.
-    await expectAsync(firstValueFrom(MicrofrontendPlatform.state$.pipe(filter(state => state === PlatformState.Stopped)))).toBeResolved();
+    await expect(firstValueFrom(MicrofrontendPlatform.state$.pipe(filter(state => state === PlatformState.Stopped)))).resolves.not.toThrow();
   });
 });

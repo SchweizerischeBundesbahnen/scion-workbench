@@ -15,9 +15,7 @@ import {firstValueFrom, Subject} from 'rxjs';
 import {styleFixture, waitUntilStable, waitUntilWorkbenchStarted} from '../../testing/testing.util';
 import {provideWorkbenchForTest} from '../../testing/workbench.provider';
 import {WorkbenchComponent} from '../../workbench.component';
-import {expect} from '../../testing/jasmine/matcher/custom-matchers.definition';
 import {WorkbenchCapabilities, WorkbenchPopupCapability, WorkbenchPopupService} from '@scion/workbench-client';
-import {toShowCustomMatcher} from '../../testing/jasmine/matcher/to-show.matcher';
 import {WorkbenchRouter} from '../../routing/workbench-router.service';
 import {canMatchWorkbenchPopupCapability} from '../microfrontend-host/microfrontend-host-routes';
 import {LogLevel} from '../../logging/logging.model';
@@ -26,10 +24,6 @@ import {WorkbenchPopup} from '../../popup/workbench-popup.model';
 import {throwError} from '../../common/throw-error.util';
 
 describe('Microfrontend Host Popup', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toShowCustomMatcher);
-  });
 
   it('should allow opening multiple host popups in parallel', async () => {
     const canActivatePopup1$ = new Subject<true>();
@@ -268,17 +262,17 @@ describe('Microfrontend Host Popup', () => {
 
     styleFixture(TestBed.createComponent(WorkbenchComponent));
     await waitUntilWorkbenchStarted();
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
 
     void TestBed.inject(WorkbenchPopupService).open({component: 'popup'}, {anchor: {top: 0, left: 0}, cssClass: 'testee'});
     await waitUntilStable();
 
     const popup = getPopup({cssClass: 'testee'});
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Constructing MicrofrontendHostPopup [popupId=${popup.id}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Constructing MicrofrontendHostPopup [popupId=${popup.id}]`));
 
     popup.close();
     await waitUntilStable();
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Destroying MicrofrontendHostPopup [popupId=${popup.id}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Destroying MicrofrontendHostPopup [popupId=${popup.id}]`));
   });
 });
 

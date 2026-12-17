@@ -21,12 +21,12 @@ describe('Workbench', () => {
 
   it(`should error if not calling 'provideWorkbench()' before adding workbench component`, () => {
     TestBed.configureTestingModule({});
-    expect(() => TestBed.createComponent(WorkbenchComponent)).toThrowError(`[WorkbenchError] Missing required workbench providers. Did you forget to call 'provideWorkbench()' in the providers array of 'bootstrapApplication' or the root 'NgModule'?`);
+    expect(() => TestBed.createComponent(WorkbenchComponent)).toThrow(`[WorkbenchError] Missing required workbench providers. Did you forget to call 'provideWorkbench()' in the providers array of 'bootstrapApplication' or the root 'NgModule'?`);
   });
 
   it(`should error if not calling 'provideWorkbench()' before starting the workbench`, () => {
     TestBed.configureTestingModule({});
-    expect(() => TestBed.inject(WorkbenchLauncher).launch()).toThrowError(`[WorkbenchError] Missing required workbench providers. Did you forget to call 'provideWorkbench()' in the providers array of 'bootstrapApplication' or the root 'NgModule'?`);
+    expect(() => TestBed.inject(WorkbenchLauncher).launch()).toThrow(`[WorkbenchError] Missing required workbench providers. Did you forget to call 'provideWorkbench()' in the providers array of 'bootstrapApplication' or the root 'NgModule'?`);
   });
 
   /**
@@ -42,7 +42,7 @@ describe('Workbench', () => {
     await waitUntilWorkbenchStarted();
 
     // Expect document root to be positioned and to fill the page viewport.
-    expect(getComputedStyle(document.documentElement)).toEqual(jasmine.objectContaining({
+    expect(getComputedStyle(document.documentElement)).toEqual(expect.objectContaining({
       position: 'absolute',
       inset: '0px',
     }));
@@ -53,7 +53,7 @@ describe('Workbench', () => {
     element.style.inset = '0';
 
     // Expect workbench element to fill page viewport.
-    expect(getComputedStyle(element)).toEqual(jasmine.objectContaining({
+    expect(getComputedStyle(element)).toEqual(expect.objectContaining({
       width: `${document.documentElement.clientWidth}px`,
       height: `${document.documentElement.clientHeight}px`,
     }));
@@ -76,7 +76,7 @@ describe('Workbench', () => {
     document.adoptedStyleSheets.push(styleSheet);
 
     // Expect overrides to be applied.
-    expect(getComputedStyle(document.documentElement)).toEqual(jasmine.objectContaining({
+    expect(getComputedStyle(document.documentElement)).toEqual(expect.objectContaining({
       position: 'relative',
     }));
 
@@ -86,7 +86,7 @@ describe('Workbench', () => {
     element.style.inset = '0';
 
     // Expect workbench element to fill page viewport.
-    expect(getComputedStyle(element)).toEqual(jasmine.objectContaining({
+    expect(getComputedStyle(element)).toEqual(expect.objectContaining({
       width: `${document.documentElement.clientWidth}px`,
       height: `${document.documentElement.clientHeight}px`,
     }));
@@ -116,7 +116,7 @@ describe('Workbench', () => {
     const workbenchElement = fixture.debugElement.query(By.directive(WorkbenchComponent)).nativeElement as HTMLElement;
 
     // Expect the workbench element to be positioned absolute.
-    expect(getComputedStyle(workbenchElement)).toEqual(jasmine.objectContaining({
+    expect(getComputedStyle(workbenchElement)).toEqual(expect.objectContaining({
       position: 'absolute',
       inset: '10px',
     }));
@@ -139,7 +139,7 @@ describe('Workbench', () => {
     const workbenchElement = fixture.debugElement.query(By.directive(WorkbenchComponent)).nativeElement as HTMLElement;
 
     // Expect the workbench element to be positioned relative (by default in order to form a positioning context).
-    expect(getComputedStyle(workbenchElement)).toEqual(jasmine.objectContaining({
+    expect(getComputedStyle(workbenchElement)).toEqual(expect.objectContaining({
       position: 'relative',
     }));
 
@@ -151,7 +151,7 @@ describe('Workbench', () => {
     styleSheet.insertRule('wb-workbench { position: absolute');
 
     // Expect the workbench element to be positioned absolute.
-    expect(getComputedStyle(workbenchElement)).toEqual(jasmine.objectContaining({position: 'absolute'}));
+    expect(getComputedStyle(workbenchElement)).toEqual(expect.objectContaining({position: 'absolute'}));
 
     // Remove positioning of the workbench element.
     styleSheet.deleteRule(0);

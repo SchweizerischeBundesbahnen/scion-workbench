@@ -10,8 +10,7 @@
 
 import {MAIN_AREA_INITIAL_PART_ID, ɵWorkbenchLayout} from './ɵworkbench-layout';
 import {MAIN_AREA, WorkbenchLayout} from './workbench-layout';
-import {any, MPart, MTreeNode, toEqualWorkbenchLayoutCustomMatcher} from '../testing/jasmine/matcher/to-equal-workbench-layout.matcher';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
+import {any, MPart, MTreeNode} from '../testing/vitest/matcher/to-equal-workbench-layout.matcher';
 import {TestBed} from '@angular/core/testing';
 import {WorkbenchLayoutFactory} from './workbench-layout.factory';
 import {ɵWorkbenchLayoutFactory} from './ɵworkbench-layout.factory';
@@ -30,8 +29,6 @@ import {ACTIVITY_PANEL_HEIGHT, ACTIVITY_PANEL_RATIO, ACTIVITY_PANEL_WIDTH, MActi
 import {ɵWorkbenchRouter} from '../routing/ɵworkbench-router.service';
 
 describe('WorkbenchLayout', () => {
-
-  beforeEach(() => jasmine.addMatchers(toEqualWorkbenchLayoutCustomMatcher));
 
   it('should allow adding views', () => {
     const layout = TestBed.inject(ɵWorkbenchLayoutFactory)
@@ -225,7 +222,7 @@ describe('WorkbenchLayout', () => {
     });
 
     // Expect main area part not to be present.
-    expect((workbenchLayout as ɵWorkbenchLayout).hasPart(MAIN_AREA)).toBeFalse();
+    expect((workbenchLayout as ɵWorkbenchLayout).hasPart(MAIN_AREA)).toBe(false);
 
     // Expect the main area grid to be present as shared between layouts.
     expect((workbenchLayout as ɵWorkbenchLayout).grids.mainArea).toBeDefined();
@@ -690,7 +687,7 @@ describe('WorkbenchLayout', () => {
     expect(() => TestBed.inject(WorkbenchLayoutFactory)
       .addPart('part.A')
       .addPart('part.B', {relativeTo: 'unknown-part-id', align: 'left'}),
-    ).toThrowError(/NullElementError/);
+    ).toThrow(/NullElementError/);
   });
 
   it('should allow removing the main area part', () => {
@@ -833,8 +830,8 @@ describe('WorkbenchLayout', () => {
       .removeView('view.1', {force: true})
       .removeView('view.2', {force: true});
 
-    expect(() => workbenchLayout.part({partId: 'part.left'})).toThrowError(/NullPartError/);
-    expect(workbenchLayout.hasPart('part.left')).toBeFalse();
+    expect(() => workbenchLayout.part({partId: 'part.left'})).toThrow(/NullPartError/);
+    expect(workbenchLayout.hasPart('part.left')).toBe(false);
   });
 
   it('should not remove structural part when removing its last view', () => {
@@ -848,7 +845,7 @@ describe('WorkbenchLayout', () => {
       .removeView('view.1')
       .removeView('view.2');
 
-    expect(workbenchLayout.part({partId: 'part.left'})).toEqual(jasmine.objectContaining({id: 'part.left'}));
+    expect(workbenchLayout.part({partId: 'part.left'})).toEqual(expect.objectContaining({id: 'part.left'}));
   });
 
   /**
@@ -1053,7 +1050,7 @@ describe('WorkbenchLayout', () => {
       .moveView('view.2', 'part.right')
       .moveView('view.3', 'part.right');
 
-    expect(workbenchLayout.part({partId: 'part.right'}).views).toEqual(jasmine.arrayWithExactContents([
+    expect(workbenchLayout.part({partId: 'part.right'}).views).toEqual(expect.arrayWithExactContents([
       {id: 'view.1', navigation: {id: anything(), cssClass: ['class-navigation']}, cssClass: ['class-view']} satisfies MView,
       {id: 'view.2', navigation: {id: anything(), hint: 'some-hint'}} satisfies MView,
       {id: 'view.3', navigation: {id: anything(), data: {some: 'data'}}} satisfies MView,
@@ -1069,7 +1066,7 @@ describe('WorkbenchLayout', () => {
       .addView('view.1', {partId: 'part.part'})
       .navigateView('view.1', ['path/to/view'], {data: {some: 'data'}});
 
-    expect(workbenchLayout.part({partId: 'part.part'}).views).toEqual(jasmine.arrayWithExactContents([
+    expect(workbenchLayout.part({partId: 'part.part'}).views).toEqual(expect.arrayWithExactContents([
       {id: 'view.1', navigation: {id: anything(), data: {some: 'data'}}} satisfies MView,
     ]));
   });
@@ -1105,12 +1102,12 @@ describe('WorkbenchLayout', () => {
     const workbenchLayout = TestBed.inject(ɵWorkbenchLayoutFactory)
       .addPart('part.part')
       .addView('view.1', {partId: 'part.part'});
-    expect(() => workbenchLayout.navigateView('view.2', ['path/to/view'])).toThrowError(/NullViewError/);
+    expect(() => workbenchLayout.navigateView('view.2', ['path/to/view'])).toThrow(/NullViewError/);
   });
 
   it('should error when navigating non-existent part', () => {
     const workbenchLayout = TestBed.inject(ɵWorkbenchLayoutFactory).addPart('part.part');
-    expect(() => workbenchLayout.navigatePart('part.does-not-exist', ['path/to/part'])).toThrowError(/NullPartError/);
+    expect(() => workbenchLayout.navigatePart('part.does-not-exist', ['path/to/part'])).toThrow(/NullPartError/);
   });
 
   it('should retain view navigation state when moving view to another part', () => {
@@ -1387,7 +1384,7 @@ describe('WorkbenchLayout', () => {
       .moveView('view.2', 'part.A')
       .moveView('view.3', 'part.C');
 
-    expect(workbenchLayout.hasPart('part.B')).toBeFalse();
+    expect(workbenchLayout.hasPart('part.B')).toBe(false);
     expect(workbenchLayout.part({partId: 'part.A'}).views.map(view => view.id)).toEqual(['view.1', 'view.2']);
     expect(workbenchLayout.part({partId: 'part.C'}).views.map(view => view.id)).toEqual(['view.3']);
   });
@@ -2018,8 +2015,8 @@ describe('WorkbenchLayout', () => {
     const view3 = workbenchLayout.view({viewId: 'view.3'});
 
     expect(workbenchLayout.views({markedForRemoval: true}).map(view => view.id)).toEqual(['view.1', 'view.2']);
-    expect(view1.markedForRemoval).toBeTrue();
-    expect(view2.markedForRemoval).toBeTrue();
+    expect(view1.markedForRemoval).toBe(true);
+    expect(view2.markedForRemoval).toBe(true);
     expect(view3.markedForRemoval).toBeUndefined();
 
     // Remove view 2.
@@ -2053,7 +2050,7 @@ describe('WorkbenchLayout', () => {
       .addView('view.2', {partId: 'part.outerLeft'});
 
     // Find without criteria.
-    expect(workbenchLayout.parts().map(part => part.id)).toEqual(jasmine.arrayWithExactContents([
+    expect(workbenchLayout.parts().map(part => part.id)).toEqual(expect.arrayWithExactContents([
       MAIN_AREA,
       'part.outerLeft',
       'part.innerLeft',
@@ -2063,28 +2060,28 @@ describe('WorkbenchLayout', () => {
     ]));
 
     // Find by part id.
-    expect(workbenchLayout.parts({id: undefined}).map(part => part.id)).toEqual(jasmine.arrayWithExactContents([MAIN_AREA, 'part.outerLeft', 'part.innerLeft', 'part.initial', 'part.innerRight', 'part.outerRight']));
+    expect(workbenchLayout.parts({id: undefined}).map(part => part.id)).toEqual(expect.arrayWithExactContents([MAIN_AREA, 'part.outerLeft', 'part.innerLeft', 'part.initial', 'part.innerRight', 'part.outerRight']));
     expect(workbenchLayout.parts({id: 'part.innerLeft'}).map(part => part.id)).toEqual(['part.innerLeft']);
 
     // Find by view id.
-    expect(workbenchLayout.parts({viewId: undefined}).map(part => part.id)).toEqual(jasmine.arrayWithExactContents([MAIN_AREA, 'part.outerLeft', 'part.innerLeft', 'part.initial', 'part.innerRight', 'part.outerRight']));
+    expect(workbenchLayout.parts({viewId: undefined}).map(part => part.id)).toEqual(expect.arrayWithExactContents([MAIN_AREA, 'part.outerLeft', 'part.innerLeft', 'part.initial', 'part.innerRight', 'part.outerRight']));
     expect(workbenchLayout.parts({viewId: 'view.1'}).map(part => part.id)).toEqual(['part.innerLeft']);
     expect(workbenchLayout.parts({viewId: 'view.2'}).map(part => part.id)).toEqual(['part.outerLeft']);
 
     // Find by peripheral.
-    expect(workbenchLayout.parts({peripheral: undefined}).map(part => part.id)).toEqual(jasmine.arrayWithExactContents([MAIN_AREA, 'part.outerLeft', 'part.innerLeft', 'part.initial', 'part.innerRight', 'part.outerRight']));
-    expect(workbenchLayout.parts({peripheral: true}).map(part => part.id)).toEqual(jasmine.arrayWithExactContents(['part.outerLeft', 'part.outerRight']));
-    expect(workbenchLayout.parts({peripheral: false}).map(part => part.id)).toEqual(jasmine.arrayWithExactContents(['part.innerLeft', 'part.innerRight', 'part.initial', MAIN_AREA]));
+    expect(workbenchLayout.parts({peripheral: undefined}).map(part => part.id)).toEqual(expect.arrayWithExactContents([MAIN_AREA, 'part.outerLeft', 'part.innerLeft', 'part.initial', 'part.innerRight', 'part.outerRight']));
+    expect(workbenchLayout.parts({peripheral: true}).map(part => part.id)).toEqual(expect.arrayWithExactContents(['part.outerLeft', 'part.outerRight']));
+    expect(workbenchLayout.parts({peripheral: false}).map(part => part.id)).toEqual(expect.arrayWithExactContents(['part.innerLeft', 'part.innerRight', 'part.initial', MAIN_AREA]));
 
     // Find by grid.
-    expect(workbenchLayout.parts({grid: undefined}).map(part => part.id)).toEqual(jasmine.arrayWithExactContents([MAIN_AREA, 'part.outerLeft', 'part.innerLeft', 'part.initial', 'part.innerRight', 'part.outerRight']));
-    expect(workbenchLayout.parts({grid: 'main'}).map(part => part.id)).toEqual(jasmine.arrayWithExactContents(['part.outerLeft', MAIN_AREA, 'part.outerRight']));
-    expect(workbenchLayout.parts({grid: 'mainArea'}).map(part => part.id)).toEqual(jasmine.arrayWithExactContents(['part.innerLeft', 'part.initial', 'part.innerRight']));
+    expect(workbenchLayout.parts({grid: undefined}).map(part => part.id)).toEqual(expect.arrayWithExactContents([MAIN_AREA, 'part.outerLeft', 'part.innerLeft', 'part.initial', 'part.innerRight', 'part.outerRight']));
+    expect(workbenchLayout.parts({grid: 'main'}).map(part => part.id)).toEqual(expect.arrayWithExactContents(['part.outerLeft', MAIN_AREA, 'part.outerRight']));
+    expect(workbenchLayout.parts({grid: 'mainArea'}).map(part => part.id)).toEqual(expect.arrayWithExactContents(['part.innerLeft', 'part.initial', 'part.innerRight']));
 
     // Expect to throw if finding multiple parts.
-    expect(() => workbenchLayout.parts({}, {throwIfMulti: true})).toThrowError(/MultiPartError/);
+    expect(() => workbenchLayout.parts({}, {throwIfMulti: true})).toThrow(/MultiPartError/);
     // Expect to throw if finding no part.
-    expect(() => workbenchLayout.parts({id: 'part.99'}, {throwIfEmpty: true})).toThrowError(/NullPartError/);
+    expect(() => workbenchLayout.parts({id: 'part.99'}, {throwIfEmpty: true})).toThrow(/NullPartError/);
     // Expect empty array if finding no part.
     expect(workbenchLayout.parts({id: 'part.99'})).toEqual([]);
   });
@@ -2140,7 +2137,7 @@ describe('WorkbenchLayout', () => {
     expect(workbenchLayout.part({grid: 'main', partId: 'part.outerRight', viewId: 'view.4'}).id).toEqual('part.outerRight');
 
     // Expect to throw if finding no part.
-    expect(() => workbenchLayout.part({partId: 'part.99'})).toThrowError(/NullPartError/);
+    expect(() => workbenchLayout.part({partId: 'part.99'})).toThrow(/NullPartError/);
     // Expect to return null if finding no part.
     expect(workbenchLayout.part({partId: 'part.99'}, {orElse: null})).toBeNull();
   });
@@ -2194,7 +2191,7 @@ describe('WorkbenchLayout', () => {
     expect(workbenchLayout.grid({grid: workbenchLayout.grids['activity.2']!})).toEqual({gridName: 'activity.2', grid: workbenchLayout.grids['activity.2']});
 
     // Expect to throw if finding no grid.
-    expect(() => workbenchLayout.grid({partId: 'part.99'})).toThrowError(/NullGridError/);
+    expect(() => workbenchLayout.grid({partId: 'part.99'})).toThrow(/NullGridError/);
     // Expect to return null if finding no grid.
     expect(workbenchLayout.grid({partId: 'part.99'}, {orElse: null})).toBeNull();
   });
@@ -2241,22 +2238,22 @@ describe('WorkbenchLayout', () => {
       .addPart('part.activity-2-top', {dockTo: 'left-top'}, {icon: 'folder', label: 'Activity 2', ɵactivityId: 'activity.2'})
       .addPart('part.activity-2-bottom', {relativeTo: 'part.activity-2-top', align: 'bottom'});
 
-    expect(workbenchLayout.hasPart('part.initial', {grid: 'mainArea'})).toBeTrue();
-    expect(workbenchLayout.hasPart('part.inner', {grid: 'mainArea'})).toBeTrue();
-    expect(workbenchLayout.hasPart('part.outer', {grid: 'mainArea'})).toBeFalse();
-    expect(workbenchLayout.hasPart(MAIN_AREA, {grid: 'mainArea'})).toBeFalse();
+    expect(workbenchLayout.hasPart('part.initial', {grid: 'mainArea'})).toBe(true);
+    expect(workbenchLayout.hasPart('part.inner', {grid: 'mainArea'})).toBe(true);
+    expect(workbenchLayout.hasPart('part.outer', {grid: 'mainArea'})).toBe(false);
+    expect(workbenchLayout.hasPart(MAIN_AREA, {grid: 'mainArea'})).toBe(false);
 
-    expect(workbenchLayout.hasPart('part.activity-1', {grid: 'activity.1'})).toBeTrue();
-    expect(workbenchLayout.hasPart('part.activity-1', {grid: 'activity.2'})).toBeFalse();
-    expect(workbenchLayout.hasPart('part.activity-1', {grid: 'mainArea'})).toBeFalse();
+    expect(workbenchLayout.hasPart('part.activity-1', {grid: 'activity.1'})).toBe(true);
+    expect(workbenchLayout.hasPart('part.activity-1', {grid: 'activity.2'})).toBe(false);
+    expect(workbenchLayout.hasPart('part.activity-1', {grid: 'mainArea'})).toBe(false);
 
-    expect(workbenchLayout.hasPart('part.activity-2-top', {grid: 'activity.2'})).toBeTrue();
-    expect(workbenchLayout.hasPart('part.activity-2-top', {grid: 'activity.1'})).toBeFalse();
-    expect(workbenchLayout.hasPart('part.activity-2-top', {grid: 'mainArea'})).toBeFalse();
+    expect(workbenchLayout.hasPart('part.activity-2-top', {grid: 'activity.2'})).toBe(true);
+    expect(workbenchLayout.hasPart('part.activity-2-top', {grid: 'activity.1'})).toBe(false);
+    expect(workbenchLayout.hasPart('part.activity-2-top', {grid: 'mainArea'})).toBe(false);
 
-    expect(workbenchLayout.hasPart('part.activity-2-bottom', {grid: 'activity.2'})).toBeTrue();
-    expect(workbenchLayout.hasPart('part.activity-2-bottom', {grid: 'activity.1'})).toBeFalse();
-    expect(workbenchLayout.hasPart('part.activity-2-bottom', {grid: 'mainArea'})).toBeFalse();
+    expect(workbenchLayout.hasPart('part.activity-2-bottom', {grid: 'activity.2'})).toBe(true);
+    expect(workbenchLayout.hasPart('part.activity-2-bottom', {grid: 'activity.1'})).toBe(false);
+    expect(workbenchLayout.hasPart('part.activity-2-bottom', {grid: 'mainArea'})).toBe(false);
   });
 
   it('should return whether a view is contained in the layout', () => {
@@ -2274,31 +2271,31 @@ describe('WorkbenchLayout', () => {
       .addView('view.3', {partId: 'part.activity-1'})
       .addView('view.4', {partId: 'part.activity-2-top'});
 
-    expect(workbenchLayout.hasView('view.1')).toBeTrue();
-    expect(workbenchLayout.hasView('view.1', {grid: 'mainArea'})).toBeTrue();
-    expect(workbenchLayout.hasView('view.1', {grid: 'main'})).toBeFalse();
+    expect(workbenchLayout.hasView('view.1')).toBe(true);
+    expect(workbenchLayout.hasView('view.1', {grid: 'mainArea'})).toBe(true);
+    expect(workbenchLayout.hasView('view.1', {grid: 'main'})).toBe(false);
 
-    expect(workbenchLayout.hasView('view.2')).toBeTrue();
-    expect(workbenchLayout.hasView('view.2', {grid: 'mainArea'})).toBeFalse();
-    expect(workbenchLayout.hasView('view.2', {grid: 'main'})).toBeTrue();
+    expect(workbenchLayout.hasView('view.2')).toBe(true);
+    expect(workbenchLayout.hasView('view.2', {grid: 'mainArea'})).toBe(false);
+    expect(workbenchLayout.hasView('view.2', {grid: 'main'})).toBe(true);
 
-    expect(workbenchLayout.hasView('view.3')).toBeTrue();
-    expect(workbenchLayout.hasView('view.3', {grid: 'mainArea'})).toBeFalse();
-    expect(workbenchLayout.hasView('view.3', {grid: 'main'})).toBeFalse();
-    expect(workbenchLayout.hasView('view.3', {grid: 'activity.1'})).toBeTrue();
-    expect(workbenchLayout.hasView('view.3', {grid: 'activity.2'})).toBeFalse();
+    expect(workbenchLayout.hasView('view.3')).toBe(true);
+    expect(workbenchLayout.hasView('view.3', {grid: 'mainArea'})).toBe(false);
+    expect(workbenchLayout.hasView('view.3', {grid: 'main'})).toBe(false);
+    expect(workbenchLayout.hasView('view.3', {grid: 'activity.1'})).toBe(true);
+    expect(workbenchLayout.hasView('view.3', {grid: 'activity.2'})).toBe(false);
 
-    expect(workbenchLayout.hasView('view.4')).toBeTrue();
-    expect(workbenchLayout.hasView('view.4', {grid: 'mainArea'})).toBeFalse();
-    expect(workbenchLayout.hasView('view.4', {grid: 'main'})).toBeFalse();
-    expect(workbenchLayout.hasView('view.4', {grid: 'activity.1'})).toBeFalse();
-    expect(workbenchLayout.hasView('view.4', {grid: 'activity.2'})).toBeTrue();
+    expect(workbenchLayout.hasView('view.4')).toBe(true);
+    expect(workbenchLayout.hasView('view.4', {grid: 'mainArea'})).toBe(false);
+    expect(workbenchLayout.hasView('view.4', {grid: 'main'})).toBe(false);
+    expect(workbenchLayout.hasView('view.4', {grid: 'activity.1'})).toBe(false);
+    expect(workbenchLayout.hasView('view.4', {grid: 'activity.2'})).toBe(true);
 
-    expect(workbenchLayout.hasView('view.99')).toBeFalse();
-    expect(workbenchLayout.hasView('view.99', {grid: 'mainArea'})).toBeFalse();
-    expect(workbenchLayout.hasView('view.99', {grid: 'main'})).toBeFalse();
-    expect(workbenchLayout.hasView('view.99', {grid: 'activity.1'})).toBeFalse();
-    expect(workbenchLayout.hasView('view.99', {grid: 'activity.2'})).toBeFalse();
+    expect(workbenchLayout.hasView('view.99')).toBe(false);
+    expect(workbenchLayout.hasView('view.99', {grid: 'mainArea'})).toBe(false);
+    expect(workbenchLayout.hasView('view.99', {grid: 'main'})).toBe(false);
+    expect(workbenchLayout.hasView('view.99', {grid: 'activity.1'})).toBe(false);
+    expect(workbenchLayout.hasView('view.99', {grid: 'activity.2'})).toBe(false);
   });
 
   it('should find views by criteria', () => {
@@ -2316,39 +2313,39 @@ describe('WorkbenchLayout', () => {
       .navigateView('view.3', ['path/to/view']);
 
     // Find without criteria.
-    expect(workbenchLayout.views().map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
+    expect(workbenchLayout.views().map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
 
     // Find by view id.
-    expect(workbenchLayout.views({id: undefined}).map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
+    expect(workbenchLayout.views({id: undefined}).map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
     expect(workbenchLayout.views({id: 'view.1'}).map(view => view.id)).toEqual(['view.1']);
 
     // Find by part id.
-    expect(workbenchLayout.views({partId: undefined}).map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
+    expect(workbenchLayout.views({partId: undefined}).map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
     expect(workbenchLayout.views({partId: 'part.initial'}).map(view => view.id)).toEqual(['view.1']);
     expect(workbenchLayout.views({partId: 'part.inner'}).map(view => view.id)).toEqual(['view.2']);
     expect(workbenchLayout.views({partId: 'part.outer'}).map(view => view.id)).toEqual(['view.3']);
 
     // Find by peripheral.
-    expect(workbenchLayout.views({peripheral: undefined}).map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
-    expect(workbenchLayout.views({peripheral: true}).map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.3']));
-    expect(workbenchLayout.views({peripheral: false}).map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2']));
+    expect(workbenchLayout.views({peripheral: undefined}).map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
+    expect(workbenchLayout.views({peripheral: true}).map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.3']));
+    expect(workbenchLayout.views({peripheral: false}).map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.2']));
 
     // Find by grid.
-    expect(workbenchLayout.views({grid: undefined}).map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
-    expect(workbenchLayout.views({grid: 'main'}).map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.3']));
-    expect(workbenchLayout.views({grid: 'mainArea'}).map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2']));
+    expect(workbenchLayout.views({grid: undefined}).map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
+    expect(workbenchLayout.views({grid: 'main'}).map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.3']));
+    expect(workbenchLayout.views({grid: 'mainArea'}).map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.2']));
 
     // Find by navigation hint.
-    expect(workbenchLayout.views({navigationHint: undefined}).map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
-    expect(workbenchLayout.views({navigationHint: 'hint1'}).map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1']));
-    expect(workbenchLayout.views({navigationHint: 'hint2'}).map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.2']));
+    expect(workbenchLayout.views({navigationHint: undefined}).map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
+    expect(workbenchLayout.views({navigationHint: 'hint1'}).map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1']));
+    expect(workbenchLayout.views({navigationHint: 'hint2'}).map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.2']));
     expect(workbenchLayout.views({navigationHint: ''}).map(view => view.id)).toEqual([]);
     expect(workbenchLayout.views({navigationHint: null}).map(view => view.id)).toEqual(['view.3']);
 
     // Expect to throw if finding multiple views.
-    expect(() => workbenchLayout.views({}, {throwIfMulti: true})).toThrowError(/MultiViewError/);
+    expect(() => workbenchLayout.views({}, {throwIfMulti: true})).toThrow(/MultiViewError/);
     // Expect to throw if finding no view.
-    expect(() => workbenchLayout.views({id: 'view.99'}, {throwIfEmpty: true})).toThrowError(/NullViewError/);
+    expect(() => workbenchLayout.views({id: 'view.99'}, {throwIfEmpty: true})).toThrow(/NullViewError/);
     // Expect empty array if finding no view.
     expect(workbenchLayout.views({id: 'view.99'})).toEqual([]);
   });
@@ -2381,7 +2378,7 @@ describe('WorkbenchLayout', () => {
     expect(layout
       .views({segments: new UrlSegmentMatcher(segments(['path', 'to', 'view', '2']), {matchWildcardPath: false, matchMatrixParams: false})})
       .map(view => view.id),
-    ).toEqual(jasmine.arrayWithExactContents(['view.2', 'view.3']));
+    ).toEqual(expect.arrayWithExactContents(['view.2', 'view.3']));
 
     expect(layout
       .views({segments: new UrlSegmentMatcher(segments(['path', 'to', 'view', '*']), {matchWildcardPath: false, matchMatrixParams: false})})
@@ -2391,7 +2388,7 @@ describe('WorkbenchLayout', () => {
     expect(layout
       .views({segments: new UrlSegmentMatcher(segments(['path', 'to', 'view', '*']), {matchWildcardPath: true, matchMatrixParams: false})})
       .map(view => view.id),
-    ).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
+    ).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
   });
 
   it('should find views by URL segments (matrix params matching)', () => {
@@ -2407,7 +2404,7 @@ describe('WorkbenchLayout', () => {
     expect(layout
       .views({segments: new UrlSegmentMatcher(segments(['path', 'to', 'view']), {matchWildcardPath: false, matchMatrixParams: false})})
       .map(view => view.id),
-    ).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
+    ).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
 
     expect(layout
       .views({segments: new UrlSegmentMatcher(segments(['path', 'to', 'view']), {matchWildcardPath: false, matchMatrixParams: true})})
@@ -2417,7 +2414,7 @@ describe('WorkbenchLayout', () => {
     expect(layout
       .views({segments: new UrlSegmentMatcher(segments(['path', 'to', 'view', {matrixParam: 'A'}]), {matchWildcardPath: false, matchMatrixParams: false})})
       .map(view => view.id),
-    ).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
+    ).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.3']));
 
     expect(layout
       .views({segments: new UrlSegmentMatcher(segments(['path', 'to', 'view', {matrixParam: 'A'}]), {matchWildcardPath: false, matchMatrixParams: true})})
@@ -2437,7 +2434,7 @@ describe('WorkbenchLayout', () => {
     expect(workbenchLayout.view({viewId: 'view.1'}).id).toEqual('view.1');
 
     // Expect to throw if finding no view.
-    expect(() => workbenchLayout.view({viewId: 'view.99'})).toThrowError(/NullViewError/);
+    expect(() => workbenchLayout.view({viewId: 'view.99'})).toThrow(/NullViewError/);
     // Expect to return null if finding no view.
     expect(workbenchLayout.view({viewId: 'view.99'}, {orElse: null})).toBeNull();
   });
@@ -2537,50 +2534,50 @@ describe('WorkbenchLayout', () => {
 
     // Rename 'view.1' to 'view.10'
     let changedLayout = workbenchLayout.renameView('view.1', 'view.10');
-    expect(changedLayout.views().map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.10', 'view.2', 'view.3', 'view.4']));
+    expect(changedLayout.views().map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.10', 'view.2', 'view.3', 'view.4']));
 
     // Rename 'view.1' to 'view.10' [grid=mainArea]
     changedLayout = workbenchLayout.renameView('view.1', 'view.10');
-    expect(changedLayout.views().map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.10', 'view.2', 'view.3', 'view.4']));
+    expect(changedLayout.views().map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.10', 'view.2', 'view.3', 'view.4']));
 
     // Rename 'view.3' to 'view.30'
     changedLayout = workbenchLayout.renameView('view.3', 'view.30');
-    expect(changedLayout.views().map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.30', 'view.4']));
+    expect(changedLayout.views().map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.30', 'view.4']));
 
     // Rename 'view.3' to 'view.30' [grid=workbench]
     changedLayout = workbenchLayout.renameView('view.3', 'view.30');
-    expect(changedLayout.views().map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.30', 'view.4']));
+    expect(changedLayout.views().map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.30', 'view.4']));
 
     // Rename 'view.99' (does not exist)
-    expect(() => workbenchLayout.renameView('view.99', 'view.999')).toThrowError(/NullViewError/);
+    expect(() => workbenchLayout.renameView('view.99', 'view.999')).toThrow(/NullViewError/);
 
     // Rename 'view.1' to 'view.2'
-    expect(() => workbenchLayout.renameView('view.1', 'view.2')).toThrowError(/\[ViewRenameError] View id must be unique/);
+    expect(() => workbenchLayout.renameView('view.1', 'view.2')).toThrow(/\[ViewRenameError] View id must be unique/);
 
     // Rename 'view.2' to 'view.3'
-    expect(() => workbenchLayout.renameView('view.2', 'view.3')).toThrowError(/\[ViewRenameError] View id must be unique/);
+    expect(() => workbenchLayout.renameView('view.2', 'view.3')).toThrow(/\[ViewRenameError] View id must be unique/);
 
     // Rename 'view.3' to 'view.4'
-    expect(() => workbenchLayout.renameView('view.3', 'view.4')).toThrowError(/\[ViewRenameError] View id must be unique/);
+    expect(() => workbenchLayout.renameView('view.3', 'view.4')).toThrow(/\[ViewRenameError] View id must be unique/);
 
     // Rename 'view.1' to 'view.10' and expect activated view to be changed.
     changedLayout = workbenchLayout.renameView('view.1', 'view.10');
-    expect(changedLayout.views().map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.10', 'view.2', 'view.3', 'view.4']));
+    expect(changedLayout.views().map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.10', 'view.2', 'view.3', 'view.4']));
     expect(changedLayout.part({viewId: 'view.10'}).activeViewId).toEqual('view.10');
 
     // Rename 'view.2' to 'view.20' and expect activated view not to be changed.
     changedLayout = workbenchLayout.renameView('view.2', 'view.20');
-    expect(changedLayout.views().map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.20', 'view.3', 'view.4']));
+    expect(changedLayout.views().map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.20', 'view.3', 'view.4']));
     expect(changedLayout.part({viewId: 'view.20'}).activeViewId).toEqual('view.1');
 
     // Rename 'view.3' to 'view.30' and expect activated view to be changed.
     changedLayout = workbenchLayout.renameView('view.3', 'view.30');
-    expect(changedLayout.views().map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.30', 'view.4']));
+    expect(changedLayout.views().map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.30', 'view.4']));
     expect(changedLayout.part({viewId: 'view.30'}).activeViewId).toEqual('view.30');
 
     // Rename 'view.4' to 'view.40' and expect activated view not to be changed.
     changedLayout = workbenchLayout.renameView('view.4', 'view.40');
-    expect(changedLayout.views().map(view => view.id)).toEqual(jasmine.arrayWithExactContents(['view.1', 'view.2', 'view.3', 'view.40']));
+    expect(changedLayout.views().map(view => view.id)).toEqual(expect.arrayWithExactContents(['view.1', 'view.2', 'view.3', 'view.40']));
     expect(changedLayout.part({viewId: 'view.40'}).activeViewId).toEqual('view.3');
   });
 
@@ -2599,14 +2596,14 @@ describe('WorkbenchLayout', () => {
     expect(findParentNode('part.left').ratio).toEqual(.3);
 
     // Expect to error if setting the ratio on a node not contained in the layout.
-    expect(() => workbenchLayout.setTreeNodeSplitRatio('does-not-exist', .3)).toThrowError(/NullTreeNodeError/);
+    expect(() => workbenchLayout.setTreeNodeSplitRatio('does-not-exist', .3)).toThrow(/NullTreeNodeError/);
 
     // Expect to error if setting an illegal ratio.
-    expect(() => workbenchLayout.setTreeNodeSplitRatio(findParentNode('part.left').id, -.1)).toThrowError(/LayoutModifyError/);
-    expect(() => workbenchLayout.setTreeNodeSplitRatio(findParentNode('part.left').id, 0)).not.toThrowError(/LayoutModifyError/);
-    expect(() => workbenchLayout.setTreeNodeSplitRatio(findParentNode('part.left').id, .5)).not.toThrowError(/LayoutModifyError/);
-    expect(() => workbenchLayout.setTreeNodeSplitRatio(findParentNode('part.left').id, 1)).not.toThrowError(/LayoutModifyError/);
-    expect(() => workbenchLayout.setTreeNodeSplitRatio(findParentNode('part.left').id, 1.1)).toThrowError(/LayoutModifyError/);
+    expect(() => workbenchLayout.setTreeNodeSplitRatio(findParentNode('part.left').id, -.1)).toThrow(/LayoutModifyError/);
+    expect(() => workbenchLayout.setTreeNodeSplitRatio(findParentNode('part.left').id, 0)).not.toThrow(/LayoutModifyError/);
+    expect(() => workbenchLayout.setTreeNodeSplitRatio(findParentNode('part.left').id, .5)).not.toThrow(/LayoutModifyError/);
+    expect(() => workbenchLayout.setTreeNodeSplitRatio(findParentNode('part.left').id, 1)).not.toThrow(/LayoutModifyError/);
+    expect(() => workbenchLayout.setTreeNodeSplitRatio(findParentNode('part.left').id, 1.1)).toThrow(/LayoutModifyError/);
 
     function findParentNode(partId: PartId): MTreeNode {
       const parent = workbenchLayout.part({partId}).parent;
@@ -2917,10 +2914,10 @@ describe('WorkbenchLayout', () => {
       .addPart('right-bottom', {align: 'bottom', relativeTo: 'right-top'});
 
     // Expect layout not to be equal if not using stable part identifiers.
-    expect(workbenchLayout1.equals(workbenchLayout2, {excludeTreeNodeId: true})).toBeFalse();
+    expect(workbenchLayout1.equals(workbenchLayout2, {excludeTreeNodeId: true})).toBe(false);
 
     // Expect layout to be equal if using stable part identifiers.
-    expect(workbenchLayout1.equals(workbenchLayout2, {excludeTreeNodeId: true, assignStablePartIdentifier: true})).toBeTrue();
+    expect(workbenchLayout1.equals(workbenchLayout2, {excludeTreeNodeId: true, assignStablePartIdentifier: true})).toBe(true);
   });
 
   it('should compare view identifiers based on their order in the layout', async () => {
@@ -2941,10 +2938,10 @@ describe('WorkbenchLayout', () => {
       .addView('view.4', {partId: 'part.right', cssClass: 'view-4'});
 
     // Expect layout not to be equal if not using stable view identifiers.
-    expect(workbenchLayout1.equals(workbenchLayout2, {excludeTreeNodeId: true})).toBeFalse();
+    expect(workbenchLayout1.equals(workbenchLayout2, {excludeTreeNodeId: true})).toBe(false);
 
     // Expect layout to be equal if using stable view identifiers.
-    expect(workbenchLayout1.equals(workbenchLayout2, {excludeTreeNodeId: true, assignStableViewIdentifier: true})).toBeTrue();
+    expect(workbenchLayout1.equals(workbenchLayout2, {excludeTreeNodeId: true, assignStableViewIdentifier: true})).toBe(true);
   });
 
   it('should add view referencing an alternative part id', async () => {
@@ -2959,7 +2956,7 @@ describe('WorkbenchLayout', () => {
   it('should throw when adding view that references non-existent part', async () => {
     expect(() => TestBed.inject(ɵWorkbenchLayoutFactory)
       .addPart(MAIN_AREA)
-      .addView('testee', {partId: '999'})).toThrowError(/ViewAddError/);
+      .addView('testee', {partId: '999'})).toThrow(/ViewAddError/);
   });
 
   it('should throw when adding view that references ambiguous parts', async () => {
@@ -2967,7 +2964,7 @@ describe('WorkbenchLayout', () => {
       .addPart(MAIN_AREA)
       .addPart('part', {align: 'right'})
       .addPart('part', {align: 'left'});
-    expect(() => layout.addView('testee', {partId: 'part'})).toThrowError(/ViewAddError/);
+    expect(() => layout.addView('testee', {partId: 'part'})).toThrow(/ViewAddError/);
   });
 
   it('should remove multiple parts by alternative id', async () => {
@@ -2976,11 +2973,11 @@ describe('WorkbenchLayout', () => {
       .addPart(MAIN_AREA)
       .addPart('part', {align: 'right'})
       .addPart('part', {align: 'left'});
-    expect(layout.parts({id: 'part'})).toHaveSize(2);
+    expect(layout.parts({id: 'part'})).toHaveLength(2);
 
     // Remove parts with alternative id "part".
     layout = layout.removePart('part');
-    expect(layout.parts({id: 'part'})).toHaveSize(0);
+    expect(layout.parts({id: 'part'})).toHaveLength(0);
   });
 
   it('should navigate multiple parts by alternative id', () => {
@@ -2989,7 +2986,7 @@ describe('WorkbenchLayout', () => {
       .addPart(MAIN_AREA)
       .addPart('part', {align: 'right', relativeTo: MAIN_AREA})
       .addPart('part', {align: 'left', relativeTo: MAIN_AREA});
-    expect(layout.parts({id: 'part'})).toHaveSize(2);
+    expect(layout.parts({id: 'part'})).toHaveLength(2);
 
     // Navigate parts with alternative id "part".
     layout = layout.navigatePart('part', ['test-part']);
@@ -3039,11 +3036,11 @@ describe('WorkbenchLayout', () => {
       .addPart('part.activity-1-bottom', {align: 'bottom', relativeTo: 'part.activity-1-top'})
       .addPart('part.right', {align: 'right', relativeTo: 'part.left'});
 
-    expect(layout.isPeripheralPart('part.activity-1-top')).toBeTrue();
-    expect(layout.isPeripheralPart('part.activity-1-bottom')).toBeTrue();
-    expect(layout.isPeripheralPart(MAIN_AREA)).toBeFalse();
-    expect(layout.isPeripheralPart('part.left')).toBeFalse();
-    expect(layout.isPeripheralPart('part.right')).toBeFalse();
+    expect(layout.isPeripheralPart('part.activity-1-top')).toBe(true);
+    expect(layout.isPeripheralPart('part.activity-1-bottom')).toBe(true);
+    expect(layout.isPeripheralPart(MAIN_AREA)).toBe(false);
+    expect(layout.isPeripheralPart('part.left')).toBe(false);
+    expect(layout.isPeripheralPart('part.right')).toBe(false);
   });
 
   it('should compute if part is located in the peripheral area (layout with activities and no main area)', async () => {
@@ -3053,10 +3050,10 @@ describe('WorkbenchLayout', () => {
       .addPart('part.activity-1-top', {dockTo: 'left-top'}, {icon: 'folder', label: 'Activity'})
       .addPart('part.activity-1-bottom', {align: 'bottom', relativeTo: 'part.activity-1-top'});
 
-    expect(layout.isPeripheralPart('part.activity-1-top')).toBeTrue();
-    expect(layout.isPeripheralPart('part.activity-1-bottom')).toBeTrue();
-    expect(layout.isPeripheralPart('part.left')).toBeFalse();
-    expect(layout.isPeripheralPart('part.right')).toBeFalse();
+    expect(layout.isPeripheralPart('part.activity-1-top')).toBe(true);
+    expect(layout.isPeripheralPart('part.activity-1-bottom')).toBe(true);
+    expect(layout.isPeripheralPart('part.left')).toBe(false);
+    expect(layout.isPeripheralPart('part.right')).toBe(false);
   });
 
   it('should compute if part is located in the peripheral area (layout with activities and parts in main grid and main area)', async () => {
@@ -3069,12 +3066,12 @@ describe('WorkbenchLayout', () => {
       .addPart('part.activity-1-top', {dockTo: 'left-top'}, {icon: 'folder', label: 'Activity'})
       .addPart('part.activity-1-bottom', {align: 'bottom', relativeTo: 'part.activity-1-top'});
 
-    expect(layout.isPeripheralPart('part.activity-1-top')).toBeTrue();
-    expect(layout.isPeripheralPart('part.activity-1-bottom')).toBeTrue();
-    expect(layout.isPeripheralPart('part.bottom')).toBeFalse();
-    expect(layout.isPeripheralPart(MAIN_AREA)).toBeFalse();
-    expect(layout.isPeripheralPart('part.left')).toBeFalse();
-    expect(layout.isPeripheralPart('part.right')).toBeFalse();
+    expect(layout.isPeripheralPart('part.activity-1-top')).toBe(true);
+    expect(layout.isPeripheralPart('part.activity-1-bottom')).toBe(true);
+    expect(layout.isPeripheralPart('part.bottom')).toBe(false);
+    expect(layout.isPeripheralPart(MAIN_AREA)).toBe(false);
+    expect(layout.isPeripheralPart('part.left')).toBe(false);
+    expect(layout.isPeripheralPart('part.right')).toBe(false);
   });
 
   it('should compute if part is located in the peripheral area (layout with parts in main grid and main area)', async () => {
@@ -3086,11 +3083,11 @@ describe('WorkbenchLayout', () => {
       .addPart('part.left', {align: 'left'})
       .addPart('part.right', {align: 'right'});
 
-    expect(layout.isPeripheralPart('part.left')).toBeTrue();
-    expect(layout.isPeripheralPart('part.right')).toBeTrue();
-    expect(layout.isPeripheralPart(MAIN_AREA)).toBeFalse();
-    expect(layout.isPeripheralPart('part.top')).toBeFalse();
-    expect(layout.isPeripheralPart('part.bottom')).toBeFalse();
+    expect(layout.isPeripheralPart('part.left')).toBe(true);
+    expect(layout.isPeripheralPart('part.right')).toBe(true);
+    expect(layout.isPeripheralPart(MAIN_AREA)).toBe(false);
+    expect(layout.isPeripheralPart('part.top')).toBe(false);
+    expect(layout.isPeripheralPart('part.bottom')).toBe(false);
   });
 
   it('should compute if part is located in the peripheral area (layout with parts in main grid and no main area)', async () => {
@@ -3098,8 +3095,8 @@ describe('WorkbenchLayout', () => {
       .addPart('part.left')
       .addPart('part.right', {align: 'right'});
 
-    expect(layout.isPeripheralPart('part.left')).toBeFalse();
-    expect(layout.isPeripheralPart('part.right')).toBeFalse();
+    expect(layout.isPeripheralPart('part.left')).toBe(false);
+    expect(layout.isPeripheralPart('part.right')).toBe(false);
   });
 
   it('should find active part by criteria', () => {
@@ -3302,28 +3299,28 @@ describe('WorkbenchLayout', () => {
     const bottomRightNode = deserializedLayout.treeNode({nodeId: bottomRightPart.parent!.id});
     const rootNode = deserializedLayout.treeNode({nodeId: bottomRightNode.parent!.id});
 
-    expect(leftPart.visible).toBeTrue(); // part with views is visible
-    expect(mainAreaPart.visible).toBeTrue(); // main area is visible
-    expect(mainAreaNode.visible).toBeTrue(); // node has visible children
-    expect(rightPart.visible).toBeTrue(); // navigated part is visible
-    expect(rightNode.visible).toBeTrue(); // node has visible children
-    expect(bottomLeftPart.visible).toBeFalse(); // part without navigation and views is not visible
-    expect(bottomRightPart.visible).toBeFalse(); // part without navigation and views is not visible
-    expect(bottomRightNode.visible).toBeFalse(); // node has no visible children
-    expect(rootNode.visible).toBeTrue(); // node has visible children
+    expect(leftPart.visible).toBe(true); // part with views is visible
+    expect(mainAreaPart.visible).toBe(true); // main area is visible
+    expect(mainAreaNode.visible).toBe(true); // node has visible children
+    expect(rightPart.visible).toBe(true); // navigated part is visible
+    expect(rightNode.visible).toBe(true); // node has visible children
+    expect(bottomLeftPart.visible).toBe(false); // part without navigation and views is not visible
+    expect(bottomRightPart.visible).toBe(false); // part without navigation and views is not visible
+    expect(bottomRightNode.visible).toBe(false); // node has no visible children
+    expect(rootNode.visible).toBe(true); // node has visible children
 
     // Expect "visible" property to be computed for parts in Activity 1.
     const activityPart = deserializedLayout.part({partId: 'part.activity-1'});
-    expect(activityPart.visible).toBeTrue(); // navigated part is visible
+    expect(activityPart.visible).toBe(true); // navigated part is visible
 
     // Expect "visible" property to be computed for parts in Activity 2.
     const topActivityPart = deserializedLayout.part({partId: 'part.activity-2-top'});
     const bottomActivityPart = deserializedLayout.part({partId: 'part.activity-2-bottom'});
     const activity2Node = deserializedLayout.treeNode({nodeId: topActivityPart.parent!.id});
 
-    expect(topActivityPart.visible).toBeTrue(); // reference part is visible since no other part is visible in grid
-    expect(bottomActivityPart.visible).toBeFalse(); // part without navigation and views is not visible
-    expect(activity2Node.visible).toBeTrue(); // node has visible children
+    expect(topActivityPart.visible).toBe(true); // reference part is visible since no other part is visible in grid
+    expect(bottomActivityPart.visible).toBe(false); // part without navigation and views is not visible
+    expect(activity2Node.visible).toBe(true); // node has visible children
   });
 
   it('should assert grid to contain active part', () => {
@@ -3334,7 +3331,7 @@ describe('WorkbenchLayout', () => {
       },
     };
     // Assert active part to be contained in the grid.
-    expect(() => TestBed.inject(ɵWorkbenchLayoutFactory).create({grids})).toThrowError(/NullActivePartError/);
+    expect(() => TestBed.inject(ɵWorkbenchLayoutFactory).create({grids})).toThrow(/NullActivePartError/);
   });
 
   it('should assert grid to contain reference part', () => {
@@ -3346,7 +3343,7 @@ describe('WorkbenchLayout', () => {
       },
     };
     // Assert reference part to be contained in the grid.
-    expect(() => TestBed.inject(ɵWorkbenchLayoutFactory).create({grids})).toThrowError(/NullReferencePartError/);
+    expect(() => TestBed.inject(ɵWorkbenchLayoutFactory).create({grids})).toThrow(/NullReferencePartError/);
   });
 
   it('should check an activation instant to be the latest', () => {
@@ -3361,46 +3358,46 @@ describe('WorkbenchLayout', () => {
       .activateView('view.2')
       .clearActivationInstants();
 
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBeFalse();
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBe(false);
 
     layout = layout.activateView('view.1');
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBeTrue();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBeFalse();
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBe(true);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBe(false);
 
     layout = layout.activateView('view.2');
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBeTrue();
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBe(true);
 
     layout = layout.activatePart('part.left');
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBeTrue();
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBeFalse();
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBe(true);
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBe(false);
 
     layout = layout.activatePart('part.right');
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBeTrue();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBeFalse();
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBe(true);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBe(false);
 
     layout = layout.activateView('view.1', {activatePart: true});
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBeTrue();
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBeTrue();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBeFalse();
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBe(true);
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBe(true);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBe(false);
 
     layout = layout.activateView('view.2', {activatePart: true});
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBeTrue();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBeFalse();
-    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBeTrue();
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.left'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.part({partId: 'part.right'}).activationInstant!)).toBe(true);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.1'}).activationInstant!)).toBe(false);
+    expect(layout.isLatestActivationInstant(layout.view({viewId: 'view.2'}).activationInstant!)).toBe(true);
   });
 
   describe('Activity (Docked Parts)', () => {
@@ -4154,12 +4151,12 @@ describe('WorkbenchLayout', () => {
     it('should return whether layout contains activities', async () => {
       const layout1 = TestBed.inject(ɵWorkbenchLayoutFactory)
         .addPart('part.main');
-      expect(layout1.hasActivities()).toBeFalse();
+      expect(layout1.hasActivities()).toBe(false);
 
       const layout2 = TestBed.inject(ɵWorkbenchLayoutFactory)
         .addPart('part.main')
         .addPart('part.activity', {dockTo: 'left-top'}, {icon: 'folder', label: 'Activity'});
-      expect(layout2.hasActivities()).toBeTrue();
+      expect(layout2.hasActivities()).toBe(true);
     });
 
     it('should return whether layout contains a specific activity', async () => {
@@ -4167,9 +4164,9 @@ describe('WorkbenchLayout', () => {
         .addPart('part.main')
         .addPart('part.activity-1', {dockTo: 'left-top'}, {icon: 'folder', label: 'Activity 1', ɵactivityId: 'activity.1'})
         .addPart('part.activity-2', {dockTo: 'left-top'}, {icon: 'folder', label: 'Activity 2', ɵactivityId: 'activity.2'});
-      expect(layout.hasActivity('activity.1')).toBeTrue();
-      expect(layout.hasActivity('activity.2')).toBeTrue();
-      expect(layout.hasActivity('activity.99')).toBeFalse();
+      expect(layout.hasActivity('activity.1')).toBe(true);
+      expect(layout.hasActivity('activity.2')).toBe(true);
+      expect(layout.hasActivity('activity.99')).toBe(false);
     });
 
     it('should find activities by criteria', () => {
@@ -4185,35 +4182,35 @@ describe('WorkbenchLayout', () => {
         .activatePart('part.activity-3-bottom');
 
       // Find without criteria.
-      expect(workbenchLayout.activities().map(activity => activity.id)).toEqual(jasmine.arrayWithExactContents(['activity.1', 'activity.2', 'activity.3']));
+      expect(workbenchLayout.activities().map(activity => activity.id)).toEqual(expect.arrayWithExactContents(['activity.1', 'activity.2', 'activity.3']));
 
       // Find by id.
-      expect(workbenchLayout.activities({id: undefined}).map(activity => activity.id)).toEqual(jasmine.arrayWithExactContents(['activity.1', 'activity.2', 'activity.3']));
+      expect(workbenchLayout.activities({id: undefined}).map(activity => activity.id)).toEqual(expect.arrayWithExactContents(['activity.1', 'activity.2', 'activity.3']));
       expect(workbenchLayout.activities({id: 'activity.1'}).map(activity => activity.id)).toEqual(['activity.1']);
       expect(workbenchLayout.activities({id: 'activity.2'}).map(activity => activity.id)).toEqual(['activity.2']);
       expect(workbenchLayout.activities({id: 'activity.3'}).map(activity => activity.id)).toEqual(['activity.3']);
 
       // Find by active state.
-      expect(workbenchLayout.activities({active: undefined}).map(activity => activity.id)).toEqual(jasmine.arrayWithExactContents(['activity.1', 'activity.2', 'activity.3']));
-      expect(workbenchLayout.activities({active: true}).map(activity => activity.id)).toEqual(jasmine.arrayWithExactContents(['activity.1', 'activity.3']));
+      expect(workbenchLayout.activities({active: undefined}).map(activity => activity.id)).toEqual(expect.arrayWithExactContents(['activity.1', 'activity.2', 'activity.3']));
+      expect(workbenchLayout.activities({active: true}).map(activity => activity.id)).toEqual(expect.arrayWithExactContents(['activity.1', 'activity.3']));
       expect(workbenchLayout.activities({active: false}).map(activity => activity.id)).toEqual(['activity.2']);
 
       // Find by part id.
-      expect(workbenchLayout.activities({partId: undefined}).map(activity => activity.id)).toEqual(jasmine.arrayWithExactContents(['activity.1', 'activity.2', 'activity.3']));
+      expect(workbenchLayout.activities({partId: undefined}).map(activity => activity.id)).toEqual(expect.arrayWithExactContents(['activity.1', 'activity.2', 'activity.3']));
       expect(workbenchLayout.activities({partId: 'part.activity-1'}).map(activity => activity.id)).toEqual(['activity.1']);
       expect(workbenchLayout.activities({partId: 'part.activity-2'}).map(activity => activity.id)).toEqual(['activity.2']);
       expect(workbenchLayout.activities({partId: 'part.activity-3-top'}).map(activity => activity.id)).toEqual(['activity.3']);
       expect(workbenchLayout.activities({partId: 'part.activity-3-bottom'}).map(activity => activity.id)).toEqual(['activity.3']);
 
       // Find by view id.
-      expect(workbenchLayout.activities({viewId: undefined}).map(activity => activity.id)).toEqual(jasmine.arrayWithExactContents(['activity.1', 'activity.2', 'activity.3']));
+      expect(workbenchLayout.activities({viewId: undefined}).map(activity => activity.id)).toEqual(expect.arrayWithExactContents(['activity.1', 'activity.2', 'activity.3']));
       expect(workbenchLayout.activities({viewId: 'view.101'}).map(activity => activity.id)).toEqual(['activity.2']);
       expect(workbenchLayout.activities({viewId: 'view.102'}).map(activity => activity.id)).toEqual(['activity.3']);
 
       // Expect to throw if finding multiple activities.
-      expect(() => workbenchLayout.activities({}, {throwIfMulti: true})).toThrowError(/MultiActivityError/);
+      expect(() => workbenchLayout.activities({}, {throwIfMulti: true})).toThrow(/MultiActivityError/);
       // Expect to throw if finding no activity.
-      expect(() => workbenchLayout.activities({id: 'activity.99'}, {throwIfEmpty: true})).toThrowError(/NullActivityError/);
+      expect(() => workbenchLayout.activities({id: 'activity.99'}, {throwIfEmpty: true})).toThrow(/NullActivityError/);
       // Expect empty array if finding no activity.
       expect(workbenchLayout.activities({id: 'activity.99'})).toEqual([]);
     });
@@ -4246,9 +4243,9 @@ describe('WorkbenchLayout', () => {
       expect(workbenchLayout.activity({viewId: 'view.102'}).id).toEqual('activity.3');
 
       // Expect to throw if finding multiple activities.
-      expect(() => workbenchLayout.activity({active: false})).toThrowError(/MultiActivityError/);
+      expect(() => workbenchLayout.activity({active: false})).toThrow(/MultiActivityError/);
       // Expect to throw if finding no activity.
-      expect(() => workbenchLayout.activity({id: 'activity.99'})).toThrowError(/NullActivityError/);
+      expect(() => workbenchLayout.activity({id: 'activity.99'})).toThrow(/NullActivityError/);
       // Expect null if finding no activity.
       expect(workbenchLayout.activity({id: 'activity.99'}, {orElse: null})).toBeNull();
     });
@@ -4270,16 +4267,16 @@ describe('WorkbenchLayout', () => {
       const bottomRightStack = workbenchLayout.activityLayout.toolbars.bottomRight;
 
       // Find without criteria.
-      expect(workbenchLayout.activityStacks()).toEqual(jasmine.arrayWithExactContents([leftTopStack, leftBottomStack, rightTopStack, rightBottomStack, bottomLeftStack, bottomRightStack]));
+      expect(workbenchLayout.activityStacks()).toEqual(expect.arrayWithExactContents([leftTopStack, leftBottomStack, rightTopStack, rightBottomStack, bottomLeftStack, bottomRightStack]));
 
       // Find by activityId id.
-      expect(workbenchLayout.activityStacks({activityId: undefined})).toEqual(jasmine.arrayWithExactContents([leftTopStack, leftBottomStack, rightTopStack, rightBottomStack, bottomLeftStack, bottomRightStack]));
+      expect(workbenchLayout.activityStacks({activityId: undefined})).toEqual(expect.arrayWithExactContents([leftTopStack, leftBottomStack, rightTopStack, rightBottomStack, bottomLeftStack, bottomRightStack]));
       expect(workbenchLayout.activityStacks({activityId: 'activity.1'})).toEqual([leftTopStack]);
       expect(workbenchLayout.activityStacks({activityId: 'activity.2'})).toEqual([leftBottomStack]);
       expect(workbenchLayout.activityStacks({activityId: 'activity.3'})).toEqual([rightTopStack]);
 
       // Find by docking area.
-      expect(workbenchLayout.activityStacks({dockTo: undefined})).toEqual(jasmine.arrayWithExactContents([leftTopStack, leftBottomStack, rightTopStack, rightBottomStack, bottomLeftStack, bottomRightStack]));
+      expect(workbenchLayout.activityStacks({dockTo: undefined})).toEqual(expect.arrayWithExactContents([leftTopStack, leftBottomStack, rightTopStack, rightBottomStack, bottomLeftStack, bottomRightStack]));
       expect(workbenchLayout.activityStacks({dockTo: {dockTo: 'left-top'}})).toEqual([leftTopStack]);
       expect(workbenchLayout.activityStacks({dockTo: {dockTo: 'left-bottom'}})).toEqual([leftBottomStack]);
       expect(workbenchLayout.activityStacks({dockTo: {dockTo: 'right-top'}})).toEqual([rightTopStack]);
@@ -4288,20 +4285,20 @@ describe('WorkbenchLayout', () => {
       expect(workbenchLayout.activityStacks({dockTo: {dockTo: 'bottom-right'}})).toEqual([bottomRightStack]);
 
       // Find by part id.
-      expect(workbenchLayout.activityStacks({partId: undefined})).toEqual(jasmine.arrayWithExactContents([leftTopStack, leftBottomStack, rightTopStack, rightBottomStack, bottomLeftStack, bottomRightStack]));
+      expect(workbenchLayout.activityStacks({partId: undefined})).toEqual(expect.arrayWithExactContents([leftTopStack, leftBottomStack, rightTopStack, rightBottomStack, bottomLeftStack, bottomRightStack]));
       expect(workbenchLayout.activityStacks({partId: 'part.activity-1'})).toEqual([leftTopStack]);
       expect(workbenchLayout.activityStacks({partId: 'part.activity-2'})).toEqual([leftBottomStack]);
       expect(workbenchLayout.activityStacks({partId: 'part.activity-3-top'})).toEqual([rightTopStack]);
       expect(workbenchLayout.activityStacks({partId: 'part.activity-3-bottom'})).toEqual([rightTopStack]);
 
       // Find by view id.
-      expect(workbenchLayout.activityStacks({viewId: undefined})).toEqual(jasmine.arrayWithExactContents([leftTopStack, leftBottomStack, rightTopStack, rightBottomStack, bottomLeftStack, bottomRightStack]));
+      expect(workbenchLayout.activityStacks({viewId: undefined})).toEqual(expect.arrayWithExactContents([leftTopStack, leftBottomStack, rightTopStack, rightBottomStack, bottomLeftStack, bottomRightStack]));
       expect(workbenchLayout.activityStacks({viewId: 'view.1'})).toEqual([rightTopStack]);
 
       // Expect to throw if finding multiple activity stacks.
-      expect(() => workbenchLayout.activityStacks({}, {throwIfMulti: true})).toThrowError(/MultiActivityStackError/);
+      expect(() => workbenchLayout.activityStacks({}, {throwIfMulti: true})).toThrow(/MultiActivityStackError/);
       // Expect to throw if finding no activity stack.
-      expect(() => workbenchLayout.activityStacks({activityId: 'activity.99'}, {throwIfEmpty: true})).toThrowError(/NullActivityStackError/);
+      expect(() => workbenchLayout.activityStacks({activityId: 'activity.99'}, {throwIfEmpty: true})).toThrow(/NullActivityStackError/);
       // Expect empty array if finding no activity stack.
       expect(workbenchLayout.activityStacks({activityId: 'activity.99'})).toEqual([]);
     });
@@ -4345,7 +4342,7 @@ describe('WorkbenchLayout', () => {
       expect(workbenchLayout.activityStack({viewId: 'view.1'})).toEqual(rightTopStack);
 
       // Expect to throw if finding no activity stack.
-      expect(() => workbenchLayout.activityStack({activityId: 'activity.99'})).toThrowError(/NullActivityStackError/);
+      expect(() => workbenchLayout.activityStack({activityId: 'activity.99'})).toThrow(/NullActivityStackError/);
       // Expect null if finding no activity stack.
       expect(workbenchLayout.activityStack({activityId: 'activity.99'}, {orElse: null})).toBeNull();
     });
@@ -4616,8 +4613,8 @@ describe('WorkbenchLayout', () => {
       expect(workbenchLayout.grids['activity.2']!.referencePartId).toEqual('part.activity-2-top');
 
       // Expect reference part to be structural.
-      expect(workbenchLayout.part({partId: 'part.activity-1'}).structural).toBeTrue();
-      expect(workbenchLayout.part({partId: 'part.activity-2-top'}).structural).toBeTrue();
+      expect(workbenchLayout.part({partId: 'part.activity-1'}).structural).toBe(true);
+      expect(workbenchLayout.part({partId: 'part.activity-2-top'}).structural).toBe(true);
     });
 
     it('should not remove reference part when removing its last view', () => {
@@ -4677,7 +4674,7 @@ describe('WorkbenchLayout', () => {
       expect(workbenchLayout.activePart({grid: 'main'}).id).toEqual('part.right');
 
       // Expect part not to be removed.
-      expect(workbenchLayout.hasPart('part.right')).toBeTrue();
+      expect(workbenchLayout.hasPart('part.right')).toBe(true);
     });
 
     it('should have metadata as configured', () => {
@@ -4692,7 +4689,7 @@ describe('WorkbenchLayout', () => {
       expect(workbenchLayout.grids['activity.1']!.referencePartId).toEqual('part.activity-1');
       expect(workbenchLayout.part({partId: 'part.activity-1'}).title).toEqual('Title');
       expect(workbenchLayout.part({partId: 'part.activity-1'}).cssClass).toEqual(['class-1']);
-      expect(workbenchLayout.part({partId: 'part.activity-1'}).structural).toBeTrue();
+      expect(workbenchLayout.part({partId: 'part.activity-1'}).structural).toBe(true);
       expect(workbenchLayout.activityLayout.toolbars.leftTop.activeActivityId).toBeUndefined();
     });
 
@@ -4832,7 +4829,7 @@ describe('WorkbenchLayout', () => {
         .removePart('part.activity-bottom-left');
 
       // Expect activity not to be removed.
-      expect(workbenchLayout.activityLayout.toolbars.leftTop.activities).toHaveSize(1);
+      expect(workbenchLayout.activityLayout.toolbars.leftTop.activities).toHaveLength(1);
 
       // Expect grid not to be removed.
       expect(workbenchLayout.grids['activity.1']).toBeDefined();
@@ -4959,13 +4956,13 @@ describe('WorkbenchLayout', () => {
       };
 
       // Assert no error
-      expect(() => TestBed.inject(ɵWorkbenchLayoutFactory).create({grids, activityLayout})).not.toThrowError();
+      expect(() => TestBed.inject(ɵWorkbenchLayoutFactory).create({grids, activityLayout})).not.toThrow();
 
       // Assert activity to have a MActivity.
-      expect(() => TestBed.inject(ɵWorkbenchLayoutFactory).create({grids})).toThrowError(/NullActivityError/);
+      expect(() => TestBed.inject(ɵWorkbenchLayoutFactory).create({grids})).toThrow(/NullActivityError/);
 
       // Assert activity to have a MPartGrid.
-      expect(() => TestBed.inject(ɵWorkbenchLayoutFactory).create({activityLayout})).toThrowError(/NullGridError/);
+      expect(() => TestBed.inject(ɵWorkbenchLayoutFactory).create({activityLayout})).toThrow(/NullGridError/);
     });
 
     it('should assert activity to have reference part', () => {
@@ -4995,7 +4992,7 @@ describe('WorkbenchLayout', () => {
       };
 
       // Assert activity to have reference part.
-      expect(() => TestBed.inject(ɵWorkbenchLayoutFactory).create({grids, activityLayout})).toThrowError(/NullReferencePartError/);
+      expect(() => TestBed.inject(ɵWorkbenchLayoutFactory).create({grids, activityLayout})).toThrow(/NullReferencePartError/);
     });
 
     it('should close activity when removing last view', () => {

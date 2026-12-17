@@ -13,7 +13,6 @@ import {NgZone} from '@angular/core';
 import {WorkbenchLauncher} from './workbench-launcher.service';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
 import {provideWorkbenchInitializer, WorkbenchStartupPhase} from './workbench-initializer';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 
 describe('Workbench Startup', () => {
 
@@ -28,7 +27,7 @@ describe('Workbench Startup', () => {
     });
 
     await TestBed.inject(WorkbenchLauncher).launch();
-    expect(insideZone).toBeTrue();
+    expect(insideZone).toBe(true);
   });
 
   it('should run Startup function in Angular zone', async () => {
@@ -42,7 +41,7 @@ describe('Workbench Startup', () => {
     });
 
     await TestBed.inject(WorkbenchLauncher).launch();
-    expect(insideZone).toBeTrue();
+    expect(insideZone).toBe(true);
   });
 
   it('should run PostStartup function in Angular zone', async () => {
@@ -56,6 +55,6 @@ describe('Workbench Startup', () => {
     });
 
     await TestBed.inject(WorkbenchLauncher).launch();
-    expect(insideZone).toBeTrue();
+    expect(insideZone).toBe(true);
   });
 });

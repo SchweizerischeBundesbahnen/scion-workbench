@@ -16,19 +16,13 @@ import {WorkbenchService} from '../../workbench.service';
 import {Component, effect, inject, InjectionToken, Injector, input, signal, TemplateRef, viewChild} from '@angular/core';
 import {UUID} from '@scion/toolkit/uuid';
 import {WorkbenchPart} from '../workbench-part.model';
-import {expect} from '../../testing/jasmine/matcher/custom-matchers.definition';
 import {By} from '@angular/platform-browser';
 import {WorkbenchDialogService} from '../../dialog/workbench-dialog.service';
 import {provideRouter} from '@angular/router';
 import {ɵWorkbenchRouter} from '../../routing/ɵworkbench-router.service';
-import {toShowCustomMatcher} from '../../testing/jasmine/matcher/to-show.matcher';
 import {WorkbenchPartActionDirective} from './part-action.directive';
 
 describe('PartAction', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toShowCustomMatcher);
-  });
 
   it('should retain order when updating action', async () => {
     TestBed.configureTestingModule({
@@ -63,9 +57,9 @@ describe('PartAction', () => {
 
     const part = TestBed.inject(WorkbenchService).getPart('part.part')!;
     expect(part.actions()).toEqual([
-      jasmine.objectContaining({cssClass: 'action-1'}),
-      jasmine.objectContaining({cssClass: 'action-2'}),
-      jasmine.objectContaining({cssClass: 'action-3'}),
+      expect.objectContaining({cssClass: 'action-1'}),
+      expect.objectContaining({cssClass: 'action-2'}),
+      expect.objectContaining({cssClass: 'action-3'}),
     ]);
 
     // Change CSS class of action 2.
@@ -73,9 +67,9 @@ describe('PartAction', () => {
 
     // Expect order to be retained.
     expect(part.actions()).toEqual([
-      jasmine.objectContaining({cssClass: 'action-1'}),
-      jasmine.objectContaining({cssClass: 'ACTION-2'}),
-      jasmine.objectContaining({cssClass: 'action-3'}),
+      expect.objectContaining({cssClass: 'action-1'}),
+      expect.objectContaining({cssClass: 'ACTION-2'}),
+      expect.objectContaining({cssClass: 'action-3'}),
     ]);
   });
 
@@ -337,18 +331,18 @@ describe('PartAction', () => {
     });
 
     // Contribute action to all parts.
-    expect(leftPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
-    expect(rightPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(leftPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
+    expect(rightPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
 
     // Contribute action to the left part.
     partFilter.set('part.left');
-    expect(leftPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(leftPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
     expect(rightPart.actions()).toEqual([]);
 
     // Contribute action to the right part.
     partFilter.set('part.right');
     expect(leftPart.actions()).toEqual([]);
-    expect(rightPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(rightPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
   });
 
   it('should pass the part to the factory function', async () => {
@@ -382,18 +376,18 @@ describe('PartAction', () => {
     });
 
     // Contribute action to all parts.
-    expect(leftPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
-    expect(rightPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(leftPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
+    expect(rightPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
 
     // Contribute action to the left part.
     partFilter.set('part.left');
-    expect(leftPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(leftPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
     expect(rightPart.actions()).toEqual([]);
 
     // Contribute action to the right part.
     partFilter.set('part.right');
     expect(leftPart.actions()).toEqual([]);
-    expect(rightPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(rightPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
   });
 
   it('should construct part action in part injection context', async () => {
