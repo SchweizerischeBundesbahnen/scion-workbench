@@ -33,7 +33,7 @@ describe('WorkbenchProvider', () => {
       ],
     });
 
-    await expectAsync(TestBed.inject(Router).navigate(['lazy'])).toBeRejectedWithError(/ProvideWorkbenchError/);
+    await expect(TestBed.inject(Router).navigate(['lazy'])).rejects.toThrow(/ProvideWorkbenchError/);
   });
 });
 

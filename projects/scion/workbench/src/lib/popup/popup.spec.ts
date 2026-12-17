@@ -1,7 +1,6 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {styleFixture, waitUntilStable, waitUntilWorkbenchStarted} from '../testing/testing.util';
 import {Component, DestroyRef, EnvironmentInjector, inject, InjectionToken, Injector, Type} from '@angular/core';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
 import {WorkbenchComponent} from '../workbench.component';
 import {By} from '@angular/platform-browser';
@@ -44,7 +43,7 @@ describe('Popup', () => {
     popupComponent.popup.close();
 
     // Expect the injector to be destroyed.
-    expect(injectorDestroyed).toBeTrue();
+    expect(injectorDestroyed).toBe(true);
   });
 
   it('should destroy component when closing the popup', async () => {
@@ -80,7 +79,7 @@ describe('Popup', () => {
     await waitUntilStable();
 
     // Expect the component to be destroyed.
-    expect(popupComponent.destroyed).toBeTrue();
+    expect(popupComponent.destroyed).toBe(true);
   });
 
   it('should destroy popup-aware services when closing the popup', async () => {
@@ -105,23 +104,23 @@ describe('Popup', () => {
     await waitUntilWorkbenchStarted();
 
     // Spy console.
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
 
     // Open popup.
     void TestBed.inject(WorkbenchPopupService).open(SpecPopupComponent, {anchor: {x: 0, y: 0}, id: 'popup.1'});
     await waitUntilStable();
 
     // Expect popup-aware services to be constructed.
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining('Constructing WorkbenchMessageBoxService [context=popup.1]'));
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining('Constructing WorkbenchDialogService [context=popup.1]'));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining('Constructing WorkbenchMessageBoxService [context=popup.1]'));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining('Constructing WorkbenchDialogService [context=popup.1]'));
 
     // Close popup.
     TestBed.inject(WorkbenchPopupRegistry).get('popup.1').close();
     await waitUntilStable();
 
     // Expect popup-aware services to be destroyed.
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining('Destroying WorkbenchMessageBoxService [context=popup.1]'));
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining('Destroying WorkbenchDialogService [context=popup.1]'));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining('Destroying WorkbenchMessageBoxService [context=popup.1]'));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining('Destroying WorkbenchDialogService [context=popup.1]'));
   });
 
   it('should allow for custom injector', async () => {

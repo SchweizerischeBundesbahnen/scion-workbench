@@ -1,8 +1,6 @@
-import {toShowCustomMatcher} from '../testing/jasmine/matcher/to-show.matcher';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {styleFixture, waitUntilStable, waitUntilWorkbenchStarted} from '../testing/testing.util';
 import {Component, DestroyRef, EnvironmentInjector, inject, InjectionToken, Injector, signal, Type} from '@angular/core';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
 import {WorkbenchDialogService} from './workbench-dialog.service';
 import {WorkbenchComponent} from '../workbench.component';
@@ -11,7 +9,6 @@ import {WorkbenchDialogHeaderDirective} from './dialog-header/workbench-dialog-h
 import {WorkbenchDialogFooterDirective} from './dialog-footer/workbench-dialog-footer.directive';
 import {WorkbenchDialogActionDirective} from './dialog-footer/workbench-dialog-action.directive';
 import {WorkbenchDialog} from './workbench-dialog.model';
-import {toBeActiveCustomMatcher} from '../testing/jasmine/matcher/to-be-active.matcher';
 import {WorkbenchDialogRegistry} from './workbench-dialog.registry';
 import {throwError} from '../common/throw-error.util';
 import {TestComponent} from '../testing/test.component';
@@ -20,11 +17,6 @@ import {LogLevel} from '../logging';
 import {WorkbenchMessageBoxService} from '../message-box/workbench-message-box.service';
 
 describe('Dialog', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toShowCustomMatcher);
-    jasmine.addMatchers(toBeActiveCustomMatcher);
-  });
 
   it('should destroy handle\'s injector when closing the dialog', async () => {
     TestBed.configureTestingModule({
@@ -47,7 +39,7 @@ describe('Dialog', () => {
     dialog.close();
 
     // Expect the injector to be destroyed.
-    expect(injectorDestroyed).toBeTrue();
+    expect(injectorDestroyed).toBe(true);
   });
 
   it('should destroy component when closing the dialog', async () => {
@@ -83,7 +75,7 @@ describe('Dialog', () => {
     await waitUntilStable();
 
     // Expect the component to be destroyed.
-    expect(dialogComponent.destroyed).toBeTrue();
+    expect(dialogComponent.destroyed).toBe(true);
   });
 
   it('should destroy dialog-aware services when closing the dialog', async () => {
@@ -110,7 +102,7 @@ describe('Dialog', () => {
     await waitUntilWorkbenchStarted();
 
     // Spy console.
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
 
     // Open dialog.
     void TestBed.inject(WorkbenchDialogService).open(SpecDialogComponent);
@@ -119,16 +111,16 @@ describe('Dialog', () => {
     const dialog = getDialogComponent(fixture, SpecDialogComponent).dialog;
 
     // Expect dialog-aware services to be constructed.
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Constructing WorkbenchMessageBoxService [context=${dialog.id}]`));
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Constructing WorkbenchDialogService [context=${dialog.id}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Constructing WorkbenchMessageBoxService [context=${dialog.id}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Constructing WorkbenchDialogService [context=${dialog.id}]`));
 
     // Close dialog.
     dialog.close();
     await waitUntilStable();
 
     // Expect dialog-aware services to be destroyed.
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Destroying WorkbenchMessageBoxService [context=${dialog.id}]`));
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Destroying WorkbenchDialogService [context=${dialog.id}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Destroying WorkbenchMessageBoxService [context=${dialog.id}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Destroying WorkbenchDialogService [context=${dialog.id}]`));
   });
 
   it('should allow for custom injector', async () => {
@@ -301,7 +293,7 @@ describe('Dialog', () => {
 
     // Spy console.
     const errors = new Array<any>();
-    spyOn(console, 'error').and.callThrough().and.callFake((args: unknown[]) => errors.push(...args));
+    vi.spyOn(console, 'error').mockImplementation((args: unknown[]) => errors.push(...args));
 
     // Open dialog.
     void TestBed.inject(WorkbenchDialogService).open(SpecDialogComponent);
@@ -311,7 +303,7 @@ describe('Dialog', () => {
     expect(fixture.debugElement.parent!).toShow(SpecDialogComponent);
 
     // Expect not to throw `ExpressionChangedAfterItHasBeenCheckedError`.
-    expect(errors).not.toContain(jasmine.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
+    expect(errors).not.toContainEqual(expect.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
   });
 
   it('should show header after one change detection cycle', async () => {
@@ -340,7 +332,7 @@ describe('Dialog', () => {
 
     // Spy console.
     const errors = new Array<any>();
-    spyOn(console, 'error').and.callThrough().and.callFake((args: unknown[]) => errors.push(...args));
+    vi.spyOn(console, 'error').mockImplementation((args: unknown[]) => errors.push(...args));
 
     // Open dialog.
     void TestBed.inject(WorkbenchDialogService).open(SpecDialogComponent);
@@ -361,7 +353,7 @@ describe('Dialog', () => {
     expect(body).toShow(By.css('header.spec-header'));
 
     // Expect not to throw `ExpressionChangedAfterItHasBeenCheckedError`.
-    expect(errors).not.toContain(jasmine.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
+    expect(errors).not.toContainEqual(expect.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
   });
 
   it('should show footer after one change detection cycle', async () => {
@@ -390,7 +382,7 @@ describe('Dialog', () => {
 
     // Spy console.
     const errors = new Array<any>();
-    spyOn(console, 'error').and.callThrough().and.callFake((args: unknown[]) => errors.push(...args));
+    vi.spyOn(console, 'error').mockImplementation((args: unknown[]) => errors.push(...args));
 
     // Open dialog.
     void TestBed.inject(WorkbenchDialogService).open(SpecDialogComponent);
@@ -411,7 +403,7 @@ describe('Dialog', () => {
     expect(body).toShow(By.css('footer.spec-footer'));
 
     // Expect not to throw `ExpressionChangedAfterItHasBeenCheckedError`.
-    expect(errors).not.toContain(jasmine.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
+    expect(errors).not.toContainEqual(expect.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
   });
 
   it('should show action after one change detection cycle', async () => {
@@ -440,7 +432,7 @@ describe('Dialog', () => {
 
     // Spy console.
     const errors = new Array<any>();
-    spyOn(console, 'error').and.callThrough().and.callFake((args: unknown[]) => errors.push(...args));
+    vi.spyOn(console, 'error').mockImplementation((args: unknown[]) => errors.push(...args));
 
     // Open dialog.
     void TestBed.inject(WorkbenchDialogService).open(SpecDialogComponent);
@@ -461,7 +453,7 @@ describe('Dialog', () => {
     expect(body).toShow(By.css('button.spec-action'));
 
     // Expect not to throw `ExpressionChangedAfterItHasBeenCheckedError`.
-    expect(errors).not.toContain(jasmine.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
+    expect(errors).not.toContainEqual(expect.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
   });
 
   it('should display translated title', async () => {

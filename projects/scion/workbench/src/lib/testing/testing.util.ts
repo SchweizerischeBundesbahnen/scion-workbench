@@ -58,8 +58,8 @@ export function segments(commands: Commands): UrlSegment[] {
 }
 
 /**
- * Alias for {@link jasmine.anything}, but casts to the expected type.
+ * Alias for {@link expect.anything}, but casts to the expected type.
  */
 export function anything<T>(): T {
-  return jasmine.anything() as unknown as T;
+  return expect.anything() as T;
 }

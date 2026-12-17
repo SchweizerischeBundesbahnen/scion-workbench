@@ -13,7 +13,6 @@ import {TestComponent} from '../testing/test.component';
 import {styleFixture, waitUntilStable, waitUntilWorkbenchStarted} from '../testing/testing.util';
 import {WorkbenchComponent} from '../workbench.component';
 import {WorkbenchViewRegistry} from '../view/workbench-view.registry';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {WorkbenchPartRegistry} from './workbench-part.registry';
 import {provideRouter} from '@angular/router';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
@@ -26,16 +25,12 @@ import {WorkbenchService} from '../workbench.service';
 import {MAIN_AREA} from '../layout/workbench-layout';
 import {SciViewportComponent} from '@scion/components/viewport';
 import {ɵWorkbenchService} from '../ɵworkbench.service';
-import {MPart, MTreeNode, toEqualWorkbenchLayoutCustomMatcher} from '../testing/jasmine/matcher/to-equal-workbench-layout.matcher';
+import {MPart, MTreeNode} from '../testing/vitest/matcher/to-equal-workbench-layout.matcher';
 import {WorkbenchMessageBoxService} from '../message-box/workbench-message-box.service';
 import {WorkbenchDialogService} from '../dialog/workbench-dialog.service';
 import {LogLevel} from '../logging';
 
 describe('WorkbenchPart', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toEqualWorkbenchLayoutCustomMatcher);
-  });
 
   it('should destroy handle\'s injector when removing the part', async () => {
     TestBed.configureTestingModule({
@@ -60,7 +55,7 @@ describe('WorkbenchPart', () => {
     await waitUntilStable();
 
     // Expect the injector to be destroyed.
-    expect(injectorDestroyed).toBeTrue();
+    expect(injectorDestroyed).toBe(true);
   });
 
   it('should destroy component when removing the part', async () => {
@@ -101,7 +96,7 @@ describe('WorkbenchPart', () => {
     await waitUntilStable();
 
     // Expect the component to be destroyed.
-    expect(partComponent.destroyed).toBeTrue();
+    expect(partComponent.destroyed).toBe(true);
   });
 
   it('should destroy part-aware services when removing the part', async () => {
@@ -129,7 +124,7 @@ describe('WorkbenchPart', () => {
     await waitUntilWorkbenchStarted();
 
     // Spy console.
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
 
     // Add part.
     await TestBed.inject(WorkbenchRouter).navigate(layout => layout
@@ -139,15 +134,15 @@ describe('WorkbenchPart', () => {
     await waitUntilStable();
 
     // Expect part-aware services to be constructed.
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining('Constructing WorkbenchMessageBoxService [context=part.testee]'));
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining('Constructing WorkbenchDialogService [context=part.testee]'));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining('Constructing WorkbenchMessageBoxService [context=part.testee]'));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining('Constructing WorkbenchDialogService [context=part.testee]'));
 
     // Remove part.
     await TestBed.inject(WorkbenchRouter).navigate(layout => layout.removePart('part.testee'));
 
     // Expect part-aware services to be destroyed.
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining('Destroying WorkbenchMessageBoxService [context=part.testee]'));
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining('Destroying WorkbenchDialogService [context=part.testee]'));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining('Destroying WorkbenchMessageBoxService [context=part.testee]'));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining('Destroying WorkbenchDialogService [context=part.testee]'));
   });
 
   it('should activate part even if view is already active', async () => {
@@ -172,15 +167,15 @@ describe('WorkbenchPart', () => {
     await waitUntilWorkbenchStarted();
 
     // Expect part 'left-top' to be active.
-    expect(TestBed.inject(WorkbenchPartRegistry).get('part.left-top').active()).toBeTrue();
-    expect(TestBed.inject(WorkbenchPartRegistry).get('part.left-bottom').active()).toBeFalse();
+    expect(TestBed.inject(WorkbenchPartRegistry).get('part.left-top').active()).toBe(true);
+    expect(TestBed.inject(WorkbenchPartRegistry).get('part.left-bottom').active()).toBe(false);
 
     // WHEN activating already active view
     await TestBed.inject(WorkbenchViewRegistry).get('view.102').activate();
 
     // THEN expect part to be activated.
-    expect(TestBed.inject(WorkbenchPartRegistry).get('part.left-top').active()).toBeFalse();
-    expect(TestBed.inject(WorkbenchPartRegistry).get('part.left-bottom').active()).toBeTrue();
+    expect(TestBed.inject(WorkbenchPartRegistry).get('part.left-top').active()).toBe(false);
+    expect(TestBed.inject(WorkbenchPartRegistry).get('part.left-bottom').active()).toBe(true);
   });
 
   it('should activate part using `Part.activate()`', async () => {
@@ -297,10 +292,10 @@ describe('WorkbenchPart', () => {
     const activity3BottomPart = TestBed.inject(ɵWorkbenchService).getPart('part.activity-3-bottom')!;
 
     // Assert active state of Part handles.
-    expect(activity1Part.active()).toBeFalse();
-    expect(activity2Part.active()).toBeFalse();
-    expect(activity3TopPart.active()).toBeFalse();
-    expect(activity3BottomPart.active()).toBeFalse();
+    expect(activity1Part.active()).toBe(false);
+    expect(activity2Part.active()).toBe(false);
+    expect(activity3TopPart.active()).toBe(false);
+    expect(activity3BottomPart.active()).toBe(false);
 
     // Assert active state of MParts.
     expect(layout().activePart({grid: 'activity.1'})!.id).toEqual('part.activity-1');
@@ -334,10 +329,10 @@ describe('WorkbenchPart', () => {
     });
 
     // Assert active state of Part handles.
-    expect(activity1Part.active()).toBeTrue();
-    expect(activity2Part.active()).toBeFalse();
-    expect(activity3TopPart.active()).toBeFalse();
-    expect(activity3BottomPart.active()).toBeFalse();
+    expect(activity1Part.active()).toBe(true);
+    expect(activity2Part.active()).toBe(false);
+    expect(activity3TopPart.active()).toBe(false);
+    expect(activity3BottomPart.active()).toBe(false);
 
     // Assert active state of MParts.
     expect(layout().activePart({grid: 'activity.1'})!.id).toEqual('part.activity-1');
@@ -371,10 +366,10 @@ describe('WorkbenchPart', () => {
     });
 
     // Assert active state of Part handles.
-    expect(activity1Part.active()).toBeFalse();
-    expect(activity2Part.active()).toBeTrue();
-    expect(activity3TopPart.active()).toBeFalse();
-    expect(activity3BottomPart.active()).toBeFalse();
+    expect(activity1Part.active()).toBe(false);
+    expect(activity2Part.active()).toBe(true);
+    expect(activity3TopPart.active()).toBe(false);
+    expect(activity3BottomPart.active()).toBe(false);
 
     // Assert active state of MParts.
     expect(layout().activePart({grid: 'activity.1'})!.id).toEqual('part.activity-1');
@@ -413,10 +408,10 @@ describe('WorkbenchPart', () => {
     });
 
     // Assert active state of Part handles.
-    expect(activity1Part.active()).toBeFalse();
-    expect(activity2Part.active()).toBeFalse();
-    expect(activity3TopPart.active()).toBeTrue();
-    expect(activity3BottomPart.active()).toBeFalse();
+    expect(activity1Part.active()).toBe(false);
+    expect(activity2Part.active()).toBe(false);
+    expect(activity3TopPart.active()).toBe(true);
+    expect(activity3BottomPart.active()).toBe(false);
 
     // Assert active state of MParts.
     expect(layout().activePart({grid: 'activity.1'})!.id).toEqual('part.activity-1');
@@ -455,10 +450,10 @@ describe('WorkbenchPart', () => {
     });
 
     // Assert active state of Part handles.
-    expect(activity1Part.active()).toBeFalse();
-    expect(activity2Part.active()).toBeFalse();
-    expect(activity3TopPart.active()).toBeFalse();
-    expect(activity3BottomPart.active()).toBeTrue();
+    expect(activity1Part.active()).toBe(false);
+    expect(activity2Part.active()).toBe(false);
+    expect(activity3TopPart.active()).toBe(false);
+    expect(activity3BottomPart.active()).toBe(true);
 
     // Assert active state of MParts.
     expect(layout().activePart({grid: 'activity.1'})!.id).toEqual('part.activity-1');
@@ -492,10 +487,10 @@ describe('WorkbenchPart', () => {
     });
 
     // Assert active state of Part handles.
-    expect(activity1Part.active()).toBeFalse();
-    expect(activity2Part.active()).toBeTrue();
-    expect(activity3TopPart.active()).toBeFalse();
-    expect(activity3BottomPart.active()).toBeFalse();
+    expect(activity1Part.active()).toBe(false);
+    expect(activity2Part.active()).toBe(true);
+    expect(activity3TopPart.active()).toBe(false);
+    expect(activity3BottomPart.active()).toBe(false);
 
     // Assert active state of MParts.
     expect(layout().activePart({grid: 'activity.1'})!.id).toEqual('part.activity-1');
@@ -534,10 +529,10 @@ describe('WorkbenchPart', () => {
     });
 
     // Assert active state of Part handles.
-    expect(activity1Part.active()).toBeFalse();
-    expect(activity2Part.active()).toBeFalse();
-    expect(activity3TopPart.active()).toBeFalse();
-    expect(activity3BottomPart.active()).toBeTrue();
+    expect(activity1Part.active()).toBe(false);
+    expect(activity2Part.active()).toBe(false);
+    expect(activity3TopPart.active()).toBe(false);
+    expect(activity3BottomPart.active()).toBe(true);
 
     // Assert active state of MParts.
     expect(layout().activePart({grid: 'activity.1'})!.id).toEqual('part.activity-1');
@@ -571,10 +566,10 @@ describe('WorkbenchPart', () => {
     });
 
     // Assert active state of Part handles.
-    expect(activity1Part.active()).toBeFalse();
-    expect(activity2Part.active()).toBeTrue();
-    expect(activity3TopPart.active()).toBeFalse();
-    expect(activity3BottomPart.active()).toBeFalse();
+    expect(activity1Part.active()).toBe(false);
+    expect(activity2Part.active()).toBe(true);
+    expect(activity3TopPart.active()).toBe(false);
+    expect(activity3BottomPart.active()).toBe(false);
 
     // Assert active state of MParts.
     expect(layout().activePart({grid: 'activity.1'})!.id).toEqual('part.activity-1');
@@ -613,10 +608,10 @@ describe('WorkbenchPart', () => {
     });
 
     // Assert active state of Part handles.
-    expect(activity1Part.active()).toBeFalse();
-    expect(activity2Part.active()).toBeFalse();
-    expect(activity3TopPart.active()).toBeTrue();
-    expect(activity3BottomPart.active()).toBeFalse();
+    expect(activity1Part.active()).toBe(false);
+    expect(activity2Part.active()).toBe(false);
+    expect(activity3TopPart.active()).toBe(true);
+    expect(activity3BottomPart.active()).toBe(false);
 
     // Assert active state of MParts.
     expect(layout().activePart({grid: 'activity.1'})!.id).toEqual('part.activity-1');
@@ -752,7 +747,7 @@ describe('WorkbenchPart', () => {
     // Expect properties to be set in constructor.
     const componentInstancePart1 = TestBed.inject(WorkbenchPartRegistry).get('part.testee').getComponent<SpecPart1Component>()!;
     expect(componentInstancePart1).toBeInstanceOf(SpecPart1Component);
-    expect(componentInstancePart1.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'part-1'}, state: {state: 'part-1'}, hint: 'part-1'}));
+    expect(componentInstancePart1.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'part-1'}, state: {state: 'part-1'}, hint: 'part-1'}));
     expect(componentInstancePart1.navigationCssClassReadInConstructor).toEqual(['part-1']);
 
     // Navigate to 'part-2'.
@@ -761,10 +756,10 @@ describe('WorkbenchPart', () => {
     // Expect properties to be set in constructor.
     const componentInstancePart2 = TestBed.inject(WorkbenchPartRegistry).get('part.testee').getComponent<SpecPart2Component>()!;
     expect(componentInstancePart2).toBeInstanceOf(SpecPart2Component);
-    expect(componentInstancePart2.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'part-2'}, state: {state: 'part-2'}, hint: 'part-2'}));
+    expect(componentInstancePart2.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'part-2'}, state: {state: 'part-2'}, hint: 'part-2'}));
     expect(componentInstancePart2.navigationCssClassReadInConstructor).toEqual(['part-2']);
     // Expect properties not to be changed until destroyed previous component.
-    expect(componentInstancePart1.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'part-1'}, state: {state: 'part-1'}, hint: 'part-1'}));
+    expect(componentInstancePart1.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'part-1'}, state: {state: 'part-1'}, hint: 'part-1'}));
     expect(componentInstancePart1.navigationCssClassReadInDestroy).toEqual(['part-1']);
 
     // Navigate to 'part/3'.
@@ -773,10 +768,10 @@ describe('WorkbenchPart', () => {
     // Expect properties to be set in constructor.
     const componentInstancePart3 = TestBed.inject(WorkbenchPartRegistry).get('part.testee').getComponent<SpecPart3Component>()!;
     expect(componentInstancePart3).toBeInstanceOf(SpecPart3Component);
-    expect(componentInstancePart3.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'part-3'}, state: {state: 'part-3'}, hint: 'part-3'}));
+    expect(componentInstancePart3.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'part-3'}, state: {state: 'part-3'}, hint: 'part-3'}));
     expect(componentInstancePart3.navigationCssClassReadInConstructor).toEqual(['part-3']);
     // Expect properties not to be changed until destroyed previous component.
-    expect(componentInstancePart2.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'part-2'}, state: {state: 'part-2'}, hint: 'part-2'}));
+    expect(componentInstancePart2.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'part-2'}, state: {state: 'part-2'}, hint: 'part-2'}));
     expect(componentInstancePart2.navigationCssClassReadInDestroy).toEqual(['part-2']);
 
     // Navigate to 'part/4'.
@@ -785,10 +780,10 @@ describe('WorkbenchPart', () => {
     // Expect properties to be set in constructor.
     const componentInstancePart4 = TestBed.inject(WorkbenchPartRegistry).get('part.testee').getComponent<SpecPart4Component>()!;
     expect(componentInstancePart4).toBeInstanceOf(SpecPart4Component);
-    expect(componentInstancePart4.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'part-4'}, state: {state: 'part-4'}, hint: 'part-4'}));
+    expect(componentInstancePart4.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'part-4'}, state: {state: 'part-4'}, hint: 'part-4'}));
     expect(componentInstancePart4.navigationCssClassReadInConstructor).toEqual(['part-4']);
     // Expect properties not to be changed until destroyed previous component.
-    expect(componentInstancePart3.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'part-3'}, state: {state: 'part-3'}, hint: 'part-3'}));
+    expect(componentInstancePart3.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'part-3'}, state: {state: 'part-3'}, hint: 'part-3'}));
     expect(componentInstancePart3.navigationCssClassReadInDestroy).toEqual(['part-3']);
 
     // Navigate to 'path/to/module-a/part-5'.
@@ -797,10 +792,10 @@ describe('WorkbenchPart', () => {
     // Expect properties to be set in constructor.
     const componentInstancePart5 = TestBed.inject(WorkbenchPartRegistry).get('part.testee').getComponent<SpecPart5Component>()!;
     expect(componentInstancePart5).toBeInstanceOf(SpecPart5Component);
-    expect(componentInstancePart5.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'part-5'}, state: {state: 'part-5'}, hint: 'part-5'}));
+    expect(componentInstancePart5.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'part-5'}, state: {state: 'part-5'}, hint: 'part-5'}));
     expect(componentInstancePart5.navigationCssClassReadInConstructor).toEqual(['part-5']);
     // Expect properties not to be changed until destroyed previous component.
-    expect(componentInstancePart4.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'part-4'}, state: {state: 'part-4'}, hint: 'part-4'}));
+    expect(componentInstancePart4.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'part-4'}, state: {state: 'part-4'}, hint: 'part-4'}));
     expect(componentInstancePart4.navigationCssClassReadInDestroy).toEqual(['part-4']);
 
     // Navigate to 'path/to/module-b/part/6'.
@@ -809,10 +804,10 @@ describe('WorkbenchPart', () => {
     // Expect properties to be set in constructor.
     const componentInstancePart6 = TestBed.inject(WorkbenchPartRegistry).get('part.testee').getComponent<SpecPart6Component>()!;
     expect(componentInstancePart6).toBeInstanceOf(SpecPart6Component);
-    expect(componentInstancePart6.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'part-6'}, state: {state: 'part-6'}, hint: 'part-6'}));
+    expect(componentInstancePart6.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'part-6'}, state: {state: 'part-6'}, hint: 'part-6'}));
     expect(componentInstancePart6.navigationCssClassReadInConstructor).toEqual(['part-6']);
     // Expect properties not to be changed until destroyed previous component.
-    expect(componentInstancePart5.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'part-5'}, state: {state: 'part-5'}, hint: 'part-5'}));
+    expect(componentInstancePart5.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'part-5'}, state: {state: 'part-5'}, hint: 'part-5'}));
     expect(componentInstancePart5.navigationCssClassReadInDestroy).toEqual(['part-5']);
 
     // Navigate to 'path/to/module-b/part/7'.
@@ -821,17 +816,17 @@ describe('WorkbenchPart', () => {
     // Expect properties to be set in constructor.
     const componentInstancePart7 = TestBed.inject(WorkbenchPartRegistry).get('part.testee').getComponent<SpecPart7Component>()!;
     expect(componentInstancePart7).toBeInstanceOf(SpecPart7Component);
-    expect(componentInstancePart7.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'part-7'}, state: {state: 'part-7'}, hint: 'part-7'}));
+    expect(componentInstancePart7.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'part-7'}, state: {state: 'part-7'}, hint: 'part-7'}));
     expect(componentInstancePart7.navigationCssClassReadInConstructor).toEqual(['part-7']);
     // Expect properties not to be changed until destroyed previous component.
-    expect(componentInstancePart6.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'part-6'}, state: {state: 'part-6'}, hint: 'part-6'}));
+    expect(componentInstancePart6.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'part-6'}, state: {state: 'part-6'}, hint: 'part-6'}));
     expect(componentInstancePart6.navigationCssClassReadInDestroy).toEqual(['part-6']);
 
     // Remove part.
     await workbenchRouter.navigate(layout => layout.removePart('part.testee'));
     await waitUntilStable();
     // Expect properties not to be changed until destroyed previous component.
-    expect(componentInstancePart7.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'part-7'}, state: {state: 'part-7'}, hint: 'part-7'}));
+    expect(componentInstancePart7.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'part-7'}, state: {state: 'part-7'}, hint: 'part-7'}));
     expect(componentInstancePart7.navigationCssClassReadInDestroy).toEqual(['part-7']);
   });
 
@@ -887,10 +882,10 @@ describe('WorkbenchPart', () => {
     await waitUntilStable();
 
     // Expect part to be in main area.
-    expect(TestBed.inject(WorkbenchPartRegistry).get('part.inMainArea').isInMainArea).toBeTrue();
+    expect(TestBed.inject(WorkbenchPartRegistry).get('part.inMainArea').isInMainArea).toBe(true);
 
     // Expect part not to be in main area.
-    expect(TestBed.inject(WorkbenchPartRegistry).get('part.notInMainArea').isInMainArea).toBeFalse();
+    expect(TestBed.inject(WorkbenchPartRegistry).get('part.notInMainArea').isInMainArea).toBe(false);
   });
 
   describe('Part Bar', () => {

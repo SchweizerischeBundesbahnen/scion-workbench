@@ -12,12 +12,10 @@ import {TestBed} from '@angular/core/testing';
 import {inject, Injector} from '@angular/core';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
 import {MicrofrontendPlatformInitializerFn, MicrofrontendPlatformStartupPhase, provideMicrofrontendPlatformInitializer} from './microfrontend-platform-initializer';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {WorkbenchLauncher} from '../startup/workbench-launcher.service';
 import {firstValueFrom, timer} from 'rxjs';
 import {provideWorkbenchInitializer, WorkbenchStartupPhase} from '../startup/workbench-initializer';
-import createSpy = jasmine.createSpy;
-import Spy = jasmine.Spy;
+import type {Mock} from 'vitest';
 
 describe('Microfrontend Platform Initializer', () => {
 
@@ -72,7 +70,7 @@ describe('Microfrontend Platform Initializer', () => {
 
     // Start the workbench.
     const startup = TestBed.inject(WorkbenchLauncher).launch();
-    await expectAsync(startup).toBePending();
+    await expect(startup).toBePending();
 
     // Expect Workbench PreStartup function to have been called.
     expect(workbenchPreStartupFn).toHaveBeenCalledTimes(1);
@@ -85,7 +83,7 @@ describe('Microfrontend Platform Initializer', () => {
     await firstValueFrom(timer(100));
 
     // Expect startup to still be pending.
-    await expectAsync(startup).toBePending();
+    await expect(startup).toBePending();
 
     // Expect Microfrontend PreStartup function to have been called.
     expect(microfrontendPlatformPreStartupFn).toHaveBeenCalledTimes(1);
@@ -97,7 +95,7 @@ describe('Microfrontend Platform Initializer', () => {
     await firstValueFrom(timer(100));
 
     // Expect startup to still be pending.
-    await expectAsync(startup).toBePending();
+    await expect(startup).toBePending();
 
     // Expect Microfrontend PostStartup function to have been called.
     expect(microfrontendPlatformPostStartupFn).toHaveBeenCalledTimes(1);
@@ -108,7 +106,7 @@ describe('Microfrontend Platform Initializer', () => {
     await firstValueFrom(timer(100));
 
     // Expect startup to still be pending.
-    await expectAsync(startup).toBePending();
+    await expect(startup).toBePending();
 
     // Expect Workbench PostStartup function to have been called.
     expect(workbenchPostStartupFn).toHaveBeenCalledTimes(1);
@@ -117,7 +115,7 @@ describe('Microfrontend Platform Initializer', () => {
     workbenchPostStartupFn.resolve();
 
     // Expect startup to be resolved.
-    await expectAsync(startup).toBeResolved();
+    await expect(startup).resolves.not.toThrow();
 
     // Expect invocation order.
     expect(microfrontendPlatformPreStartupFn).toHaveBeenCalledTimes(1);
@@ -186,10 +184,9 @@ describe('Microfrontend Platform Initializer', () => {
 /**
  * Creates a blocking {@link MicrofrontendPlatformInitializerFn} spy that can be resolved.
  */
-function createInitializerSpyFn(config: {debugName: string}): Spy<MicrofrontendPlatformInitializerFn> & {resolve: () => void} {
+function createInitializerSpyFn(config: {debugName: string}): Mock<MicrofrontendPlatformInitializerFn> & {resolve: () => void} {
   let resolveFn!: () => void;
   const promise = new Promise<void>(resolve => resolveFn = resolve);
-  const spyFn = createSpy(config.debugName).and.callFake(() => promise) as Spy<MicrofrontendPlatformInitializerFn> & {resolve: () => void};
-  spyFn.resolve = resolveFn;
-  return spyFn;
+  const spyFn = vi.fn(() => promise).mockName(config.debugName);
+  return Object.assign(spyFn, {resolve: resolveFn});
 }

@@ -16,59 +16,59 @@ describe('UrlSegmentMatcher', () => {
   describe('Flags: {matchMatrixParams: false}', () => {
     it('should match segments (pattern without matrix params)', () => {
       const matcher = new UrlSegmentMatcher(segments(['a', 'b', 'c']), {matchMatrixParams: false, matchWildcardPath: false});
-      expect(matcher.matches(segments(['a', 'b', 'c']))).toBeTrue();
-      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1', param2: 'value2'}]))).toBeTrue();
-      expect(matcher.matches(segments(['a', 'c', 'b']))).toBeFalse();
-      expect(matcher.matches(segments(['a', 'b']))).toBeFalse();
-      expect(matcher.matches(segments(['a', 'b', 'c', 'd']))).toBeFalse();
-      expect(matcher.matches(segments([]))).toBeFalse();
-      expect(matcher.matches(segments(['']))).toBeFalse();
+      expect(matcher.matches(segments(['a', 'b', 'c']))).toBe(true);
+      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1', param2: 'value2'}]))).toBe(true);
+      expect(matcher.matches(segments(['a', 'c', 'b']))).toBe(false);
+      expect(matcher.matches(segments(['a', 'b']))).toBe(false);
+      expect(matcher.matches(segments(['a', 'b', 'c', 'd']))).toBe(false);
+      expect(matcher.matches(segments([]))).toBe(false);
+      expect(matcher.matches(segments(['']))).toBe(false);
     });
 
     it('should match segments (pattern with matrix params)', () => {
       const matcher = new UrlSegmentMatcher(segments(['a', 'b', 'c', {param1: 'value1', param2: 'value2'}]), {matchMatrixParams: false, matchWildcardPath: false});
-      expect(matcher.matches(segments(['a', 'b', 'c']))).toBeTrue();
-      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1', param2: 'value2'}]))).toBeTrue();
-      expect(matcher.matches(segments(['a', 'c', 'b']))).toBeFalse();
-      expect(matcher.matches(segments(['a', 'b']))).toBeFalse();
-      expect(matcher.matches(segments(['a', 'b', 'c', 'd']))).toBeFalse();
-      expect(matcher.matches(segments([]))).toBeFalse();
-      expect(matcher.matches(segments(['']))).toBeFalse();
+      expect(matcher.matches(segments(['a', 'b', 'c']))).toBe(true);
+      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1', param2: 'value2'}]))).toBe(true);
+      expect(matcher.matches(segments(['a', 'c', 'b']))).toBe(false);
+      expect(matcher.matches(segments(['a', 'b']))).toBe(false);
+      expect(matcher.matches(segments(['a', 'b', 'c', 'd']))).toBe(false);
+      expect(matcher.matches(segments([]))).toBe(false);
+      expect(matcher.matches(segments(['']))).toBe(false);
     });
   });
 
   describe('Flags: {matchMatrixParams: true}', () => {
     it('should match segments (pattern without matrix params)', () => {
       const matcher = new UrlSegmentMatcher(segments(['a', 'b', 'c']), {matchMatrixParams: true, matchWildcardPath: false});
-      expect(matcher.matches(segments(['a', 'b', 'c']))).toBeTrue();
-      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1', param2: 'value2'}]))).toBeFalse();
+      expect(matcher.matches(segments(['a', 'b', 'c']))).toBe(true);
+      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1', param2: 'value2'}]))).toBe(false);
     });
 
     it('should match segments (pattern with matrix params)', () => {
       const matcher = new UrlSegmentMatcher(segments(['a', 'b', 'c', {param1: 'value1', param2: 'value2'}]), {matchMatrixParams: true, matchWildcardPath: false});
-      expect(matcher.matches(segments(['a', 'b', 'c']))).toBeFalse();
-      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1', param2: 'value2'}]))).toBeTrue();
-      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1'}]))).toBeFalse();
-      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1', param2: 'value2', param3: 'value3'}]))).toBeFalse();
-      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1', param2: 'other'}]))).toBeFalse();
+      expect(matcher.matches(segments(['a', 'b', 'c']))).toBe(false);
+      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1', param2: 'value2'}]))).toBe(true);
+      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1'}]))).toBe(false);
+      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1', param2: 'value2', param3: 'value3'}]))).toBe(false);
+      expect(matcher.matches(segments(['a', 'b', 'c', {param1: 'value1', param2: 'other'}]))).toBe(false);
     });
   });
 
   describe('Flags: {matchWildcardPath: false}', () => {
     it('should match segments', () => {
       const matcher = new UrlSegmentMatcher(segments(['a', '*', 'c']), {matchMatrixParams: false, matchWildcardPath: false});
-      expect(matcher.matches(segments(['a', '*', 'c']))).toBeTrue();
-      expect(matcher.matches(segments(['a', 'x', 'c']))).toBeFalse();
-      expect(matcher.matches(segments(['a', 'c']))).toBeFalse();
+      expect(matcher.matches(segments(['a', '*', 'c']))).toBe(true);
+      expect(matcher.matches(segments(['a', 'x', 'c']))).toBe(false);
+      expect(matcher.matches(segments(['a', 'c']))).toBe(false);
     });
   });
 
   describe('Flags: {matchWildcardPath: true}', () => {
     it('should match segments', () => {
       const matcher = new UrlSegmentMatcher(segments(['a', '*', 'c']), {matchMatrixParams: false, matchWildcardPath: true});
-      expect(matcher.matches(segments(['a', '*', 'c']))).toBeTrue();
-      expect(matcher.matches(segments(['a', 'x', 'c']))).toBeTrue();
-      expect(matcher.matches(segments(['a', 'c']))).toBeFalse();
+      expect(matcher.matches(segments(['a', '*', 'c']))).toBe(true);
+      expect(matcher.matches(segments(['a', 'x', 'c']))).toBe(true);
+      expect(matcher.matches(segments(['a', 'c']))).toBe(false);
     });
   });
 });

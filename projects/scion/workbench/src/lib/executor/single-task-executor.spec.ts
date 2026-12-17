@@ -45,25 +45,25 @@ describe('SingleTaskExecutor', () => {
     // Wait for task 1 to be executed.
     await firstValueFrom(timer(100));
     expect(executionLog).toEqual(['task 1']);
-    await expectAsync(task1).toBePending();
-    await expectAsync(task2).toBePending();
-    await expectAsync(task3).toBePending();
+    await expect(task1).toBePending();
+    await expect(task2).toBePending();
+    await expect(task3).toBePending();
 
     // Complete task 1.
     completeTask1$.next();
     await firstValueFrom(timer(100));
     expect(executionLog).toEqual(['task 1', 'task 2']);
-    await expectAsync(task1).toBeResolvedTo('task 1 completed');
-    await expectAsync(task2).toBePending();
-    await expectAsync(task3).toBePending();
+    await expect(task1).resolves.toEqual('task 1 completed');
+    await expect(task2).toBePending();
+    await expect(task3).toBePending();
 
     // Complete task 2.
     completeTask2$.next();
     await firstValueFrom(timer(100));
     expect(executionLog).toEqual(['task 1', 'task 2', 'task 3']);
-    await expectAsync(task1).toBeResolvedTo('task 1 completed');
-    await expectAsync(task2).toBeResolvedTo('task 2 completed');
-    await expectAsync(task3).toBeResolvedTo('task 3 completed');
+    await expect(task1).resolves.toEqual('task 1 completed');
+    await expect(task2).resolves.toEqual('task 2 completed');
+    await expect(task3).resolves.toEqual('task 3 completed');
   });
 
   it('should destroy executor when destroying injector', async () => {
@@ -87,8 +87,8 @@ describe('SingleTaskExecutor', () => {
     // Wait for task 1 to be executed.
     await firstValueFrom(timer(100));
     expect(executionLog).toEqual(['task 1']);
-    await expectAsync(task1).toBePending();
-    await expectAsync(task2).toBePending();
+    await expect(task1).toBePending();
+    await expect(task2).toBePending();
 
     // Destroy injector.
     injector.destroy();
@@ -99,7 +99,7 @@ describe('SingleTaskExecutor', () => {
 
     // Expect task 2 not to be executed.
     expect(executionLog).toEqual(['task 1']);
-    await expectAsync(task1).toBeResolved();
-    await expectAsync(task2).toBePending();
+    await expect(task1).resolves.not.toThrow();
+    await expect(task2).toBePending();
   });
 });

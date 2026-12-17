@@ -12,7 +12,6 @@ import {TestBed} from '@angular/core/testing';
 import {Component, inject, OnDestroy} from '@angular/core';
 import {provideRouter, Router} from '@angular/router';
 import {WorkbenchRouter} from '../routing/workbench-router.service';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {styleFixture, waitUntilWorkbenchStarted, waitUntilStable} from '../testing/testing.util';
 import {WorkbenchComponent} from '../workbench.component';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
@@ -22,13 +21,9 @@ import {WorkbenchView} from '../view/workbench-view.model';
 import {throwError} from '../common/throw-error.util';
 import {ɵWorkbenchService} from '../ɵworkbench.service';
 import {MAIN_AREA} from '../layout/workbench-layout';
-import {any, MPart, MTreeNode, toEqualWorkbenchLayoutCustomMatcher} from '../testing/jasmine/matcher/to-equal-workbench-layout.matcher';
+import {any, MPart, MTreeNode} from '../testing/vitest/matcher/to-equal-workbench-layout.matcher';
 
 describe('WorkbenchRouter', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toEqualWorkbenchLayoutCustomMatcher);
-  });
 
   it('should not automatically activate part when opening view through `WorkbenchLayout.addView`', async () => {
     TestBed.configureTestingModule({
@@ -335,7 +330,7 @@ describe('WorkbenchRouter', () => {
     // Open view.102 [canActivate=false].
     canActivate2 = () => throwError('navigation error');
     const navigation2 = workbenchRouter.navigate(['path/to/view/2'], {target: 'view.102'});
-    await expectAsync(navigation2).toBeRejectedWithError('navigation error');
+    await expect(navigation2).rejects.toThrow('navigation error');
     await waitUntilStable();
     expect(fixture).toEqualWorkbenchLayout({
       grids: {
@@ -370,7 +365,7 @@ describe('WorkbenchRouter', () => {
       .addView('view.103', {partId: 'part.initial'})
       .navigateView('view.103', ['path/to/view/3']),
     );
-    await expectAsync(navigation3).toBeRejectedWithError('navigation error');
+    await expect(navigation3).rejects.toThrow('navigation error');
     await waitUntilStable();
     expect(fixture).toEqualWorkbenchLayout({
       grids: {
@@ -652,7 +647,7 @@ describe('WorkbenchRouter', () => {
       .addPart('part.102', {align: 'right'})
       .navigatePart('part.102', ['path/to/part/2']),
     );
-    await expectAsync(navigation2).toBeRejectedWithError('navigation error');
+    await expect(navigation2).rejects.toThrow('navigation error');
     await waitUntilStable();
     expect(fixture).toEqualWorkbenchLayout({
       grids: {
@@ -723,7 +718,7 @@ describe('WorkbenchRouter', () => {
       .addPart('part.103', {align: 'bottom'})
       .navigatePart('part.103', ['path/to/part/3']),
     );
-    await expectAsync(navigation3).toBeRejectedWithError('navigation error');
+    await expect(navigation3).rejects.toThrow('navigation error');
     await waitUntilStable();
     expect(fixture).toEqualWorkbenchLayout({
       grids: {

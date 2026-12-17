@@ -16,7 +16,6 @@ import {WorkbenchService} from '../../workbench.service';
 import {WorkbenchRouter} from '../../routing/workbench-router.service';
 import {Component, inject, signal} from '@angular/core';
 import {WorkbenchPartActionDirective} from './part-action.directive';
-import {expect} from '../../testing/jasmine/matcher/custom-matchers.definition';
 import {provideRouter} from '@angular/router';
 import {ɵWorkbenchService} from '../../ɵworkbench.service';
 import {By} from '@angular/platform-browser';
@@ -64,9 +63,9 @@ describe('PartActionDirective', () => {
     const view = TestBed.inject(ɵWorkbenchService).getView('view.100')!;
 
     expect(part.actions()).toEqual([
-      jasmine.objectContaining({cssClass: 'action-1'}),
-      jasmine.objectContaining({cssClass: 'action-2'}),
-      jasmine.objectContaining({cssClass: 'action-3'}),
+      expect.objectContaining({cssClass: 'action-1'}),
+      expect.objectContaining({cssClass: 'action-2'}),
+      expect.objectContaining({cssClass: 'action-3'}),
     ]);
 
     // Change CSS class of action 2.
@@ -75,9 +74,9 @@ describe('PartActionDirective', () => {
 
     // Expect order to be retained.
     expect(part.actions()).toEqual([
-      jasmine.objectContaining({cssClass: 'action-1'}),
-      jasmine.objectContaining({cssClass: 'ACTION-2'}),
-      jasmine.objectContaining({cssClass: 'action-3'}),
+      expect.objectContaining({cssClass: 'action-1'}),
+      expect.objectContaining({cssClass: 'ACTION-2'}),
+      expect.objectContaining({cssClass: 'action-3'}),
     ]);
   });
 
@@ -119,7 +118,7 @@ describe('PartActionDirective', () => {
 
     // Expect contribution.
     await fixture.whenStable();
-    expect(part.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(part.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
 
     // Expect no contribution.
     view.getComponent<SpecViewComponent>()!.canMatch.set(false);
@@ -129,7 +128,7 @@ describe('PartActionDirective', () => {
     // Expect contribution.
     view.getComponent<SpecViewComponent>()!.canMatch.set(true);
     await fixture.whenStable();
-    expect(part.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(part.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
   });
 
   it('should pass the part to the `canMatch` function', async () => {
@@ -172,18 +171,18 @@ describe('PartActionDirective', () => {
     const rightPart = TestBed.inject(WorkbenchService).getPart('part.right')!;
 
     // Contribute action to all parts.
-    expect(leftPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
-    expect(rightPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(leftPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
+    expect(rightPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
 
     // Contribute action to the left part.
     partFilter.set('part.left');
-    expect(leftPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(leftPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
     expect(rightPart.actions()).toEqual([]);
 
     // Contribute action to the right part.
     partFilter.set('part.right');
     expect(leftPart.actions()).toEqual([]);
-    expect(rightPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(rightPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
   });
 
   it('should run `canMach` function in the part\'s injection context', async () => {
@@ -227,18 +226,18 @@ describe('PartActionDirective', () => {
     const rightPart = TestBed.inject(WorkbenchService).getPart('part.right')!;
 
     // Contribute action to all parts.
-    expect(leftPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
-    expect(rightPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(leftPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
+    expect(rightPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
 
     // Contribute action to the left part.
     partFilter.set('part.left');
-    expect(leftPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(leftPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
     expect(rightPart.actions()).toEqual([]);
 
     // Contribute action to the right part.
     partFilter.set('part.right');
     expect(leftPart.actions()).toEqual([]);
-    expect(rightPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(rightPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
   });
 
   it('should align action', async () => {
@@ -344,7 +343,7 @@ describe('PartActionDirective', () => {
 
     // Expect action because view is active.
     await view1.activate();
-    expect(leftPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(leftPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
     expect(rightPart.actions()).toEqual([]);
 
     // Expect no action because view is not active.
@@ -354,7 +353,7 @@ describe('PartActionDirective', () => {
 
     // Expect action because view is active.
     await view1.activate();
-    expect(leftPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(leftPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
     expect(rightPart.actions()).toEqual([]);
 
     // Move view to the right part.
@@ -362,7 +361,7 @@ describe('PartActionDirective', () => {
 
     // Expect action in the right part.
     expect(leftPart.actions()).toEqual([]);
-    expect(rightPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(rightPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
   });
 
   it('should contribute to part', async () => {
@@ -412,7 +411,7 @@ describe('PartActionDirective', () => {
     const rightPart = TestBed.inject(WorkbenchService).getPart('part.right')!;
 
     // Expect action in left part.
-    expect(leftPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(leftPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
     expect(rightPart.actions()).toEqual([]);
 
     // Open view in left part.
@@ -426,7 +425,7 @@ describe('PartActionDirective', () => {
     await TestBed.inject(WorkbenchService).getView('view.100')!.close();
 
     // Expect action in left part.
-    expect(leftPart.actions()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(leftPart.actions()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
     expect(rightPart.actions()).toEqual([]);
   });
 });

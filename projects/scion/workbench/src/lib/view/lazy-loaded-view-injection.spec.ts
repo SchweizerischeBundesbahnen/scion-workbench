@@ -10,7 +10,6 @@
 
 import {TestBed} from '@angular/core/testing';
 import {Component, inject, Injectable, InjectionToken} from '@angular/core';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {provideRouter, Routes} from '@angular/router';
 import {styleFixture, waitUntilWorkbenchStarted} from '../testing/testing.util';
 import {WorkbenchComponent} from '../workbench.component';
@@ -58,8 +57,8 @@ describe('Lazily loaded view', () => {
 
     // Verify injection token
     const viewComponent = fixture.debugElement.query(By.directive(Feature_View_Component)).componentInstance as Feature_View_Component;
-    expect(viewComponent.featureService).not.withContext('(3)').toBeNull();
-    expect(viewComponent.featureService).not.withContext('(4)').toBeUndefined();
+    expect(viewComponent.featureService, '(3)').not.toBeNull();
+    expect(viewComponent.featureService, '(4)').not.toBeUndefined();
   });
 
   /**
@@ -83,7 +82,7 @@ describe('Lazily loaded view', () => {
 
     // Verify injection token
     const viewComponent = fixture.debugElement.query(By.directive(Feature_View_Component)).componentInstance as Feature_View_Component;
-    expect(viewComponent.injectedValue).withContext('(2)').toEqual('child-injector-value');
+    expect(viewComponent.injectedValue, '(2)').toEqual('child-injector-value');
   });
 });
 
