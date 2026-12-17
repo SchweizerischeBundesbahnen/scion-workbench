@@ -5,7 +5,7 @@ const rootConfig = require("../../../eslint.config.js");
 module.exports = tseslint.config(
   ...rootConfig,
   {
-    files: ["**/*.ts"],
+    files: ["**/*.{ts,mts}"],
     rules: {},
   },
 );

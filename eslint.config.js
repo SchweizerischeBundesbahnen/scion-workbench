@@ -7,7 +7,7 @@ const rxjs = require("@smarttools/eslint-plugin-rxjs");
 
 module.exports = tseslint.config(
   {
-    files: ["**/*.ts"],
+    files: ["**/*.{ts,mts}"],
     extends: [
       eslint.configs.recommended, // https://eslint.org/docs/latest/rules/
       tseslint.configs.strictTypeChecked, // https://typescript-eslint.io/users/configs#strict-type-checked

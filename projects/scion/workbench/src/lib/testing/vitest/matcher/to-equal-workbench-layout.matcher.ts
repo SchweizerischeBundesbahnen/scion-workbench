@@ -8,10 +8,7 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-import CustomMatcher = jasmine.CustomMatcher;
-import MatchersUtil = jasmine.MatchersUtil;
-import CustomMatcherResult = jasmine.CustomMatcherResult;
-import ObjectContaining = jasmine.ObjectContaining;
+import {expect, type MatcherResult} from 'vitest';
 import {DebugElement} from '@angular/core';
 import {MPart as _MPart, MPartGrid as _MPartGrid, MTreeNode as _MTreeNode, MView as _MView} from '../../../layout/workbench-grid.model';
 import {WorkbenchLayouts} from '../../../layout/workbench-layouts.util';
@@ -29,61 +26,55 @@ import {ActivityId} from '../../../workbench.identifiers';
 import {prune} from '../../../common/prune.util';
 
 /**
- * Provides the implementation of {@link CustomMatchers#toEqualWorkbenchLayout}.
+ * Provides the implementation of {@link Assertion.toEqualWorkbenchLayout}.
  */
-export const toEqualWorkbenchLayoutCustomMatcher: jasmine.CustomMatcherFactories = {
-  toEqualWorkbenchLayout: (util: MatchersUtil): CustomMatcher => {
-    return {
-      compare(actual: ɵWorkbenchLayout | ComponentFixture<unknown> | DebugElement | unknown, expected: ExpectedWorkbenchLayout, failOutput: string | undefined): CustomMatcherResult {
-        try {
-          // Expect actual to be of the expected type.
-          if (!(actual instanceof ɵWorkbenchLayout) && !(actual instanceof ComponentFixture) && !(actual instanceof DebugElement)) {
-            return fail(`Expected actual to be of type 'ɵWorkbenchLayout', or 'ComponentFixture', or 'DebugElement', but was '${actual?.constructor?.name}'`);
-          }
+export function toEqualWorkbenchLayout(actual: unknown, expected: ExpectedWorkbenchLayout): MatcherResult {
+  try {
+    // Expect actual to be of the expected type.
+    if (!(actual instanceof ɵWorkbenchLayout) && !(actual instanceof ComponentFixture) && !(actual instanceof DebugElement)) {
+      return fail(`Expected actual to be of type 'ɵWorkbenchLayout', or 'ComponentFixture', or 'DebugElement', but was '${actual?.constructor?.name}'`);
+    }
 
-          // Assert model if only passed a layout instance.
-          if (actual instanceof ɵWorkbenchLayout) {
-            assertWorkbenchLayoutModel(expected, actual, util);
-            return pass();
-          }
+    // Assert model if only passed a layout instance.
+    if (actual instanceof ɵWorkbenchLayout) {
+      assertWorkbenchLayoutModel(expected, actual);
+      return pass();
+    }
 
-          // Resolve debug element for `WorkbenchComponent`.
-          let debugElement = actual instanceof ComponentFixture ? actual.debugElement : actual;
-          if (!(debugElement.componentInstance instanceof WorkbenchComponent)) {
-            debugElement = debugElement.query(By.directive(WorkbenchComponent));
-          }
+    // Resolve debug element for `WorkbenchComponent`.
+    let debugElement = actual instanceof ComponentFixture ? actual.debugElement : actual;
+    if (!(debugElement.componentInstance instanceof WorkbenchComponent)) {
+      debugElement = debugElement.query(By.directive(WorkbenchComponent));
+    }
 
-          // Expect debug element to represent `WorkbenchComponent` element.
-          if (!(debugElement.componentInstance instanceof WorkbenchComponent)) {
-            return fail(`Expected fixture or DebugElement to be 'WorkbenchComponent' (or a parent), but was ${actual.componentInstance?.constructor?.name}.`); // eslint-disable-line @typescript-eslint/no-unsafe-member-access
-          }
+    // Expect debug element to represent `WorkbenchComponent` element.
+    if (!(debugElement.componentInstance instanceof WorkbenchComponent)) {
+      return fail(`Expected fixture or DebugElement to be 'WorkbenchComponent' (or a parent), but was ${actual.componentInstance?.constructor?.name}.`); // eslint-disable-line @typescript-eslint/no-unsafe-member-access
+    }
 
-          // Assert model.
-          assertWorkbenchLayoutModel(expected, TestBed.inject(WorkbenchLayoutService).layout(), util);
-          // Assert DOM.
-          assertWorkbenchLayoutDOM(expected, debugElement.nativeElement as HTMLElement);
-          return pass();
-        }
-        catch (error) {
-          return fail(error instanceof Error ? error.message : `${error}`);
-        }
+    // Assert model.
+    assertWorkbenchLayoutModel(expected, TestBed.inject(WorkbenchLayoutService).layout());
+    // Assert DOM.
+    assertWorkbenchLayoutDOM(expected, debugElement.nativeElement as HTMLElement);
+    return pass();
+  }
+  catch (error) {
+    return fail(error instanceof Error ? error.message : `${error}`);
+  }
 
-        function pass(): CustomMatcherResult {
-          return {pass: true};
-        }
+  function pass(): MatcherResult {
+    return {pass: true, message: () => 'Expected the Workbench layout not to match the specified layout.'};
+  }
 
-        function fail(message: string): CustomMatcherResult {
-          return {pass: false, message: message.concat(failOutput ? ` (${failOutput})` : '')};
-        }
-      },
-    };
-  },
-};
+  function fail(message: string): MatcherResult {
+    return {pass: false, message: () => message};
+  }
+}
 
 /**
  * Asserts the actual layout model to equal the expected model. Only properties declared on the expected object are asserted.
  */
-function assertWorkbenchLayoutModel(expected: ExpectedWorkbenchLayout, actual: ɵWorkbenchLayout, util: MatchersUtil): void {
+function assertWorkbenchLayoutModel(expected: ExpectedWorkbenchLayout, actual: ɵWorkbenchLayout): void {
   // Prepare the actual layout for comparison with the expected layout.
   const {leftTop, leftBottom, rightTop, rightBottom, bottomLeft, bottomRight} = actual.activityLayout.toolbars;
   const actualLayout: ExpectedWorkbenchLayout = {
@@ -131,10 +122,7 @@ function assertWorkbenchLayoutModel(expected: ExpectedWorkbenchLayout, actual: �
     navigationStates: actual.navigationStates(),
     outlets: actual.outlets({mainGrid: true, mainAreaGrid: true, activityGrids: true}),
   };
-  const result = toEqual(actualLayout, objectContainingRecursive(expected), util);
-  if (!result.pass) {
-    throw Error(result.message);
-  }
+  expect(actualLayout).toEqual(objectContainingRecursive(expected));
 }
 
 /**
@@ -447,36 +435,19 @@ function assertMPartDOM(expectedPart: Partial<MPart>, actualElement: Element, ex
 }
 
 /**
- * Like {@link jasmine.ObjectContaining}, but applies {@link jasmine.ObjectContaining} recursively to all fields.
+ * Like {@link expect.objectContaining}, but applies {@link expect.objectContaining} recursively to all fields.
  */
-function objectContainingRecursive<T>(object: T): ObjectContaining<T> | T {
+function objectContainingRecursive(object: unknown): unknown {
   if (Array.isArray(object)) {
-    return object.map(objectContainingRecursive) as T;
+    return object.map(objectContainingRecursive);
   }
   else if (object === ANYTHING) {
-    return jasmine.anything();
+    return expect.anything();
   }
   else if (typeof object === 'object' && object !== null) {
-    const workingCopy = {...object};
-    Objects.entries(workingCopy).forEach(([key, value]) => {
-      workingCopy[key] = objectContainingRecursive(value) as typeof value;
-    });
-    return jasmine.objectContaining(workingCopy);
+    return expect.objectContaining(Object.fromEntries(Object.entries(object).map(([key, value]) => [key, objectContainingRecursive(value)])));
   }
   return object;
-}
-
-/**
- * Delegates to the Jasmine `toEqual` matcher to be used in custom matchers.
- */
-function toEqual(actual: any, expected: any, util: MatchersUtil, expectationFailOutput?: string): CustomMatcherResult {
-  const toEqualMatcher = (jasmine as any).matchers.toEqual(util) as CustomMatcher; // eslint-disable-line @typescript-eslint/no-unsafe-member-access
-  const result = toEqualMatcher.compare(actual, expected);
-  if (!result.pass && expectationFailOutput) {
-    result.message = `${result.message} [${expectationFailOutput}]`;
-  }
-
-  return result;
 }
 
 /**
@@ -555,17 +526,17 @@ export type MActivityStack = Omit<_MActivityStack, 'activities' | 'activeActivit
 export type MActivity = Partial<_MActivity>;
 
 /**
- * `MPartGrid` that can be used as expectation in {@link CustomMatchers#toEqualWorkbenchLayout}.
+ * `MPartGrid` that can be used as expectation in {@link Assertion.toEqualWorkbenchLayout}.
  */
 export type MPartGrid = Partial<Omit<_MPartGrid, 'root'>> & {root: MTreeNode | MPart};
 
 /**
- * `MView` that can be used as expectation in {@link CustomMatchers#toEqualWorkbenchLayout}.
+ * `MView` that can be used as expectation in {@link Assertion.toEqualWorkbenchLayout}.
  */
 export type MView = Partial<Omit<_MView, 'navigation'> & {navigation?: Partial<_MView['navigation']>}>;
 
 /**
- * `MTreeNode` that can be used as expectation in {@link CustomMatchers#toEqualWorkbenchLayout}.
+ * `MTreeNode` that can be used as expectation in {@link Assertion.toEqualWorkbenchLayout}.
  */
 export class MTreeNode extends _MTreeNode {
   constructor(treeNode: Partial<Omit<_MTreeNode, 'type'>>) {
@@ -577,7 +548,7 @@ export class MTreeNode extends _MTreeNode {
 }
 
 /**
- * `MPart` that can be used as expectation in {@link CustomMatchers#toEqualWorkbenchLayout}.
+ * `MPart` that can be used as expectation in {@link Assertion.toEqualWorkbenchLayout}.
  */
 export class MPart extends _MPart {
   constructor(part: Partial<Omit<_MPart, 'type' | 'views'> & {views: Array<Partial<MView>>}>) {
@@ -599,9 +570,9 @@ const SASHBOX_SPLITTER_SIZE = 1;
 const ANYTHING = {};
 
 /**
- * Use in {@link CustomMatchers.toEqualWorkbenchLayout} to match any value not `null` and `undefined` for a layout property.
+ * Use in {@link Assertion.toEqualWorkbenchLayout} to match any value not `null` and `undefined` for a layout property.
  *
- * We cannot use {@link jasmine.anything} matcher because the expected layout is also used to assert the layout representation in the DOM.
+ * We cannot use {@link expect.anything} matcher because the expected layout is also used to assert the layout representation in the DOM.
  */
 export function any<T>(): T {
   return ANYTHING as T;

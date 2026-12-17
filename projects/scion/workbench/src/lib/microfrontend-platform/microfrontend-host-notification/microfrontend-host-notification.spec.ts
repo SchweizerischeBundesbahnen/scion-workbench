@@ -55,16 +55,16 @@ describe('Microfrontend Host Notification', () => {
 
     styleFixture(TestBed.createComponent(WorkbenchComponent));
     await waitUntilWorkbenchStarted();
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
 
     await TestBed.inject(WorkbenchNotificationService).show({component: 'notification'}, {cssClass: 'testee', duration: 'infinite'});
 
     const notification = getNotification({cssClass: 'testee'});
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Constructing MicrofrontendHostNotification [notificationId=${notification.id}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Constructing MicrofrontendHostNotification [notificationId=${notification.id}]`));
 
     notification.close();
     await waitUntilStable();
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Destroying MicrofrontendHostNotification [notificationId=${notification.id}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Destroying MicrofrontendHostNotification [notificationId=${notification.id}]`));
   });
 });
 

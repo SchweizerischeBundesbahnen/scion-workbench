@@ -318,7 +318,7 @@ describe('RxJS Interop', () => {
 
       // Expect no new emission.
       expect(captor.getValues()).toEqual([0, 1]);
-      expect(captor.hasCompleted()).toBeTrue();
+      expect(captor.hasCompleted()).toBe(true);
     });
 
     it('should unregister effect when passed injector is destroyed', async () => {
@@ -351,7 +351,7 @@ describe('RxJS Interop', () => {
 
       // Expect no new emission.
       expect(captor.getValues()).toEqual([0, 1]);
-      expect(captor.hasCompleted()).toBeTrue();
+      expect(captor.hasCompleted()).toBe(true);
     });
   });
 });

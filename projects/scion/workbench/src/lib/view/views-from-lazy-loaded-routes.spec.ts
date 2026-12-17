@@ -10,10 +10,8 @@
 
 import {TestBed} from '@angular/core/testing';
 import {Component} from '@angular/core';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {provideRouter, Routes} from '@angular/router';
 import {WorkbenchRouter} from '../routing/workbench-router.service';
-import {toShowCustomMatcher} from '../testing/jasmine/matcher/to-show.matcher';
 import {styleFixture, waitUntilWorkbenchStarted} from '../testing/testing.util';
 import {WorkbenchComponent} from '../workbench.component';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
@@ -43,10 +41,6 @@ import {provideWorkbenchForTest} from '../testing/workbench.provider';
  */
 describe('Views', () => {
 
-  beforeEach(() => {
-    jasmine.addMatchers(toShowCustomMatcher);
-  });
-
   it('can be loaded from lazy routes', async () => {
     TestBed.configureTestingModule({
       providers: [
@@ -62,19 +56,19 @@ describe('Views', () => {
 
     // Navigate to view 'feature-a/view-1'
     await TestBed.inject(WorkbenchRouter).navigate(['feature-a', 'view-1']);
-    expect(fixture).toShow(FeatureA_View1_Component, '(1)');
+    expect(fixture, '(1)').toShow(FeatureA_View1_Component);
 
     // Navigate to view 'feature-a/view-2'
     await TestBed.inject(WorkbenchRouter).navigate(['feature-a', 'view-2']);
-    expect(fixture).toShow(FeatureA_View2_Component, '(2)');
+    expect(fixture, '(2)').toShow(FeatureA_View2_Component);
 
     // Navigate to view 'feature-b/view-1'
     await TestBed.inject(WorkbenchRouter).navigate(['feature-b', 'view-1']);
-    expect(fixture).toShow(FeatureB_View1_Component, '(3)');
+    expect(fixture, '(3)').toShow(FeatureB_View1_Component);
 
     // Navigate to view 'feature-b/view-2'
     await TestBed.inject(WorkbenchRouter).navigate(['feature-b', 'view-2']);
-    expect(fixture).toShow(FeatureB_View2_Component, '(4)');
+    expect(fixture, '(4)').toShow(FeatureB_View2_Component);
   });
 });
 

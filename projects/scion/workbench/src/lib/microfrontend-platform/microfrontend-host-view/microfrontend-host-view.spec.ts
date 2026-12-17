@@ -49,7 +49,7 @@ describe('Microfrontend Host View', () => {
 
     styleFixture(TestBed.createComponent(WorkbenchComponent));
     await waitUntilWorkbenchStarted();
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
 
     const viewCapabilityId = (await TestBed.inject(ManifestService).registerCapability({
       type: WorkbenchCapabilities.View,
@@ -61,10 +61,10 @@ describe('Microfrontend Host View', () => {
 
     await TestBed.inject(WorkbenchClientRouter).navigate({component: 'view'}, {cssClass: 'testee'});
     const view = getView({cssClass: 'testee'});
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Constructing MicrofrontendHostView [viewId=${view.id}, capabilityId=${viewCapabilityId}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Constructing MicrofrontendHostView [viewId=${view.id}, capabilityId=${viewCapabilityId}]`));
 
     await view.close();
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Destroying MicrofrontendHostView [viewId=${view.id}, capabilityId=${viewCapabilityId}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Destroying MicrofrontendHostView [viewId=${view.id}, capabilityId=${viewCapabilityId}]`));
   });
 
   it('should destroy host view when unregistering capability', async () => {
@@ -98,15 +98,15 @@ describe('Microfrontend Host View', () => {
       },
     }))!;
 
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
 
     await TestBed.inject(WorkbenchClientRouter).navigate({component: 'view'}, {cssClass: 'testee'});
     const view = getView({cssClass: 'testee'});
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Constructing MicrofrontendHostView [viewId=${view.id}, capabilityId=${viewCapabilityId}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Constructing MicrofrontendHostView [viewId=${view.id}, capabilityId=${viewCapabilityId}]`));
 
     await TestBed.inject(ManifestService).unregisterCapabilities({id: viewCapabilityId});
     await waitUntilStable();
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Destroying MicrofrontendHostView [viewId=${view.id}, capabilityId=${viewCapabilityId}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Destroying MicrofrontendHostView [viewId=${view.id}, capabilityId=${viewCapabilityId}]`));
   });
 
   it('should destroy host view when clearing view navigation', async () => {
@@ -164,15 +164,15 @@ describe('Microfrontend Host View', () => {
       },
     }))!;
 
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
 
     await TestBed.inject(WorkbenchPerspectiveService).switchPerspective(perspectiveCapabilityId);
     const view = getView({cssClass: 'testee'});
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Constructing MicrofrontendHostView [viewId=${view.id}, capabilityId=${viewCapabilityId}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Constructing MicrofrontendHostView [viewId=${view.id}, capabilityId=${viewCapabilityId}]`));
 
     // Navigate to new layout with the same viewId to clear navigation of view.
     await TestBed.inject(WorkbenchRouter).navigate(() => TestBed.inject(WorkbenchLayoutFactory).addPart('part.1').addView(view.id, {partId: 'part.1'}));
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Destroying MicrofrontendHostView [viewId=${view.id}, capabilityId=${viewCapabilityId}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Destroying MicrofrontendHostView [viewId=${view.id}, capabilityId=${viewCapabilityId}]`));
   });
 });
 

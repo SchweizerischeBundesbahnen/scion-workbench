@@ -94,7 +94,7 @@ describe('WorkbenchElementRegistry', () => {
   it('should throw if element is not registered', () => {
     const registry = TestBed.runInInjectionContext(() => new WorkbenchElementRegistry<string, TestElement>());
 
-    expect(() => registry.get('1')).toThrowError(`[NullElementError] Element '1' not found.`);
+    expect(() => registry.get('1')).toThrow(`[NullElementError] Element '1' not found.`);
   });
 
   it('should throw specified error if element is not registered', () => {
@@ -102,7 +102,7 @@ describe('WorkbenchElementRegistry', () => {
       nullElementErrorFn: id => Error(`[CustomError] Element '${id}' not found.`),
     }));
 
-    expect(() => registry.get('1')).toThrowError(`[CustomError] Element '1' not found.`);
+    expect(() => registry.get('1')).toThrow(`[CustomError] Element '1' not found.`);
   });
 
   it('should signal on registry change', async () => {
@@ -173,26 +173,26 @@ describe('WorkbenchElementRegistry', () => {
 
     registry.register('1', {id: '1'});
 
-    expect(registry.has('1')).toBeTrue();
-    expect(registry.has('2')).toBeFalse();
+    expect(registry.has('1')).toBe(true);
+    expect(registry.has('2')).toBe(false);
   });
 
   it('should test whether the registry is empty', () => {
     const registry = TestBed.runInInjectionContext(() => new WorkbenchElementRegistry<string, TestElement>());
 
-    expect(registry.isEmpty()).toBeTrue();
+    expect(registry.isEmpty()).toBe(true);
 
     registry.register('1', {id: '1'});
-    expect(registry.isEmpty()).toBeFalse();
+    expect(registry.isEmpty()).toBe(false);
 
     registry.register('2', {id: '2'});
-    expect(registry.isEmpty()).toBeFalse();
+    expect(registry.isEmpty()).toBe(false);
 
     registry.unregister('2');
-    expect(registry.isEmpty()).toBeFalse();
+    expect(registry.isEmpty()).toBe(false);
 
     registry.unregister('1');
-    expect(registry.isEmpty()).toBeTrue();
+    expect(registry.isEmpty()).toBe(true);
   });
 
   it('should invoke `onUnregister` function when element is unregistered', () => {
@@ -255,7 +255,7 @@ describe('WorkbenchElementRegistry', () => {
       'Element "1" unregistered.',
       'Element "2" unregistered.',
     ]);
-    expect(registry.isEmpty()).toBeTrue();
+    expect(registry.isEmpty()).toBe(true);
   });
 });
 

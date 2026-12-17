@@ -50,3 +50,8 @@ Thumbs.db
 # Draw.io
 *.bkp
 *.dtmp
+
+# vitest
+__screenshots__
+.vitest
+.vitest-attachments
