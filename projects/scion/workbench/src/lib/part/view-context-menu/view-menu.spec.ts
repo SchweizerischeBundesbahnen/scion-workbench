@@ -12,7 +12,6 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {styleFixture, waitUntilStable, waitUntilWorkbenchStarted} from '../../testing/testing.util';
 import {By} from '@angular/platform-browser';
 import {Component, DebugElement, effect, inject, InjectionToken, Injector, input, signal, TemplateRef, viewChild} from '@angular/core';
-import {expect} from '../../testing/jasmine/matcher/custom-matchers.definition';
 import {provideWorkbenchForTest} from '../../testing/workbench.provider';
 import {WorkbenchComponent} from '../../workbench.component';
 import {noop} from 'rxjs';
@@ -26,15 +25,10 @@ import {WorkbenchRouter} from '../../routing/workbench-router.service';
 import {MAIN_AREA} from '../../layout/workbench-layout';
 import {provideRouter} from '@angular/router';
 import {ɵWorkbenchRouter} from '../../routing/ɵworkbench-router.service';
-import {toShowCustomMatcher} from '../../testing/jasmine/matcher/to-show.matcher';
 import {WorkbenchViewMenuItemDirective} from './view-menu-item.directive';
 import {WorkbenchDialogService} from '../../dialog/workbench-dialog.service';
 
 describe('View Menu', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toShowCustomMatcher);
-  });
 
   it('should retain order when updating menu items', async () => {
     TestBed.configureTestingModule({
@@ -75,9 +69,9 @@ describe('View Menu', () => {
 
     const view = TestBed.inject(WorkbenchService).getView('view.100')!;
     expect(view.menuItems()).toEqual([
-      jasmine.objectContaining({cssClass: 'menu-item-1'}),
-      jasmine.objectContaining({cssClass: 'menu-item-2'}),
-      jasmine.objectContaining({cssClass: 'menu-item-3'}),
+      expect.objectContaining({cssClass: 'menu-item-1'}),
+      expect.objectContaining({cssClass: 'menu-item-2'}),
+      expect.objectContaining({cssClass: 'menu-item-3'}),
     ]);
 
     // Change CSS class of menu item 2.
@@ -85,9 +79,9 @@ describe('View Menu', () => {
 
     // Expect order to be retained.
     expect(view.menuItems()).toEqual([
-      jasmine.objectContaining({cssClass: 'menu-item-1'}),
-      jasmine.objectContaining({cssClass: 'MENU-ITEM-2'}),
-      jasmine.objectContaining({cssClass: 'menu-item-3'}),
+      expect.objectContaining({cssClass: 'menu-item-1'}),
+      expect.objectContaining({cssClass: 'MENU-ITEM-2'}),
+      expect.objectContaining({cssClass: 'menu-item-3'}),
     ]);
   });
 
@@ -332,18 +326,18 @@ describe('View Menu', () => {
     });
 
     // Contribute menu item to all views.
-    expect(view1.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view1.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
 
     // Contribute menu item to view 1.
     viewFilter.set('view.101');
-    expect(view1.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view1.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
     expect(view2.menuItems()).toEqual([]);
 
     // Contribute menu item to view 2.
     viewFilter.set('view.102');
     expect(view1.menuItems()).toEqual([]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
 
     // Contribute menu item to view 2 in the right part.
     viewFilter.set('view.102');
@@ -354,7 +348,7 @@ describe('View Menu', () => {
     // Move view 2 to the right part.
     await TestBed.inject(WorkbenchRouter).navigate(layout => layout.moveView('view.102', 'part.right'));
     expect(view1.menuItems()).toEqual([]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
   });
 
   it('should pass the view to the factory function', async () => {
@@ -391,18 +385,18 @@ describe('View Menu', () => {
     });
 
     // Contribute menu item to all views.
-    expect(view1.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view1.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
 
     // Contribute menu item to view 1.
     viewFilter.set('view.101');
-    expect(view1.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view1.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
     expect(view2.menuItems()).toEqual([]);
 
     // Contribute menu item to view 2.
     viewFilter.set('view.102');
     expect(view1.menuItems()).toEqual([]);
-    expect(view2.menuItems()).toEqual([jasmine.objectContaining({cssClass: 'testee'})]);
+    expect(view2.menuItems()).toEqual([expect.objectContaining({cssClass: 'testee'})]);
   });
 
   it('should disable menu item', async () => {
@@ -439,7 +433,7 @@ describe('View Menu', () => {
     await fixture.whenStable();
 
     // Expect menu item to be disabled.
-    expect((getMenuItem(contextMenu, {cssClass: 'testee'})!.nativeElement as HTMLButtonElement).disabled).toBeTrue();
+    expect((getMenuItem(contextMenu, {cssClass: 'testee'})!.nativeElement as HTMLButtonElement).disabled).toBe(true);
 
     // Click menu item.
     await clickMenuItem(contextMenu, {cssClass: 'testee'});
@@ -450,7 +444,7 @@ describe('View Menu', () => {
     await fixture.whenStable();
 
     // Expect menu item to be enabled.
-    expect((getMenuItem(contextMenu, {cssClass: 'testee'})!.nativeElement as HTMLButtonElement).disabled).toBeFalse();
+    expect((getMenuItem(contextMenu, {cssClass: 'testee'})!.nativeElement as HTMLButtonElement).disabled).toBe(false);
 
     // Click menu item.
     await clickMenuItem(contextMenu, {cssClass: 'testee'});
@@ -971,15 +965,15 @@ describe('View Menu', () => {
       await waitUntilWorkbenchStarted();
 
       const view = TestBed.inject(WorkbenchService).getView('view.100')!;
-      expect(view.menuItems()).toEqual(jasmine.arrayWithExactContents([
-        jasmine.objectContaining({cssClass: 'e2e-close-other-tabs'}),
-        jasmine.objectContaining({cssClass: 'e2e-close-all-tabs'}),
-        jasmine.objectContaining({cssClass: 'e2e-close-right-tabs'}),
-        jasmine.objectContaining({cssClass: 'e2e-close-left-tabs'}),
-        jasmine.objectContaining({cssClass: 'e2e-move-right'}),
-        jasmine.objectContaining({cssClass: 'e2e-move-left'}),
-        jasmine.objectContaining({cssClass: 'e2e-move-down'}),
-        jasmine.objectContaining({cssClass: 'e2e-move-to-new-window'}),
+      expect(view.menuItems()).toEqual(expect.arrayWithExactContents([
+        expect.objectContaining({cssClass: 'e2e-close-other-tabs'}),
+        expect.objectContaining({cssClass: 'e2e-close-all-tabs'}),
+        expect.objectContaining({cssClass: 'e2e-close-right-tabs'}),
+        expect.objectContaining({cssClass: 'e2e-close-left-tabs'}),
+        expect.objectContaining({cssClass: 'e2e-move-right'}),
+        expect.objectContaining({cssClass: 'e2e-move-left'}),
+        expect.objectContaining({cssClass: 'e2e-move-down'}),
+        expect.objectContaining({cssClass: 'e2e-move-to-new-window'}),
       ]));
     });
   });
@@ -1006,29 +1000,29 @@ describe('View Menu', () => {
 
     // Expect view in peripheral area not to have 'Move to New Window' menu item.
     const view1 = TestBed.inject(WorkbenchService).getView('view.101')!;
-    expect(view1.part().peripheral()).toBeTrue();
-    expect(view1.menuItems()).not.toContain(jasmine.objectContaining({cssClass: 'e2e-move-to-new-window'}));
+    expect(view1.part().peripheral()).toBe(true);
+    expect(view1.menuItems()).not.toContainEqual(expect.objectContaining({cssClass: 'e2e-move-to-new-window'}));
 
     // Expect view in main area to have 'Move to New Window' menu item.
     const view2 = TestBed.inject(WorkbenchService).getView('view.102')!;
-    expect(view2.part().peripheral()).toBeFalse();
-    expect(view2.menuItems()).toContain(jasmine.objectContaining({cssClass: 'e2e-move-to-new-window'}));
+    expect(view2.part().peripheral()).toBe(false);
+    expect(view2.menuItems()).toContainEqual(expect.objectContaining({cssClass: 'e2e-move-to-new-window'}));
 
     // Move view from main area to peripheral area.
     view2.move('part.left');
     await waitUntilStable();
 
     // Expect view in peripheral area not to have 'Move to New Window' menu item.
-    expect(view2.part().peripheral()).toBeTrue();
-    expect(view2.menuItems()).not.toContain(jasmine.objectContaining({cssClass: 'e2e-move-to-new-window'}));
+    expect(view2.part().peripheral()).toBe(true);
+    expect(view2.menuItems()).not.toContainEqual(expect.objectContaining({cssClass: 'e2e-move-to-new-window'}));
 
     // Move view from peripheral area to main area.
     view2.move('part.initial');
     await waitUntilStable();
 
     // Expect view in main area to have 'Move to New Window' menu item.
-    expect(view2.part().peripheral()).toBeFalse();
-    expect(view2.menuItems()).toContain(jasmine.objectContaining({cssClass: 'e2e-move-to-new-window'}));
+    expect(view2.part().peripheral()).toBe(false);
+    expect(view2.menuItems()).toContainEqual(expect.objectContaining({cssClass: 'e2e-move-to-new-window'}));
   });
 
   it(`should exclude 'Move to New Window' in docked parts`, async () => {
@@ -1052,13 +1046,13 @@ describe('View Menu', () => {
 
     // Expect view in activity not to have 'Move to New Window' menu item.
     const view1 = TestBed.inject(WorkbenchService).getView('view.101')!;
-    expect(view1.part().peripheral()).toBeTrue();
-    expect(view1.menuItems()).not.toContain(jasmine.objectContaining({cssClass: 'e2e-move-to-new-window'}));
+    expect(view1.part().peripheral()).toBe(true);
+    expect(view1.menuItems()).not.toContainEqual(expect.objectContaining({cssClass: 'e2e-move-to-new-window'}));
 
     // Expect view in main area to have 'Move to New Window' menu item.
     const view2 = TestBed.inject(WorkbenchService).getView('view.102')!;
-    expect(view2.part().peripheral()).toBeFalse();
-    expect(view2.menuItems()).toContain(jasmine.objectContaining({cssClass: 'e2e-move-to-new-window'}));
+    expect(view2.part().peripheral()).toBe(false);
+    expect(view2.menuItems()).toContainEqual(expect.objectContaining({cssClass: 'e2e-move-to-new-window'}));
   });
 
   it('should invoke view menu action in view injection context', async () => {

@@ -16,7 +16,6 @@ import {provideWorkbenchForTest} from '../testing/workbench.provider';
 import {provideWorkbenchInitializer, WorkbenchInitializerFn, WorkbenchStartupPhase} from './workbench-initializer';
 import {resolveWhen} from '../common/resolve-when.util';
 import {styleFixture} from '../testing/testing.util';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {firstValueFrom, timer} from 'rxjs';
 import {WorkbenchStartup} from './workbench-startup.service';
 import {WorkbenchComponent} from '../workbench.component';
@@ -24,8 +23,7 @@ import {WorkbenchService} from '../workbench.service';
 import {By} from '@angular/platform-browser';
 import {MAIN_AREA} from '../layout/workbench-layout';
 import {WorkbenchDesktopDirective} from '../desktop/desktop.directive';
-import createSpy = jasmine.createSpy;
-import Spy = jasmine.Spy;
+import type {Mock} from 'vitest';
 
 describe('Workbench Startup', () => {
 
@@ -40,7 +38,7 @@ describe('Workbench Startup', () => {
       ],
     });
 
-    await expectAsync(TestBed.inject(ApplicationInitStatus).donePromise).toBeResolved();
+    await expect(TestBed.inject(ApplicationInitStatus).donePromise).resolves.not.toThrow();
   });
 
   it('should run initializers in following order: PreStartup > Startup > PostStartup', async () => {
@@ -73,7 +71,7 @@ describe('Workbench Startup', () => {
 
     // Start the workbench.
     const startup = TestBed.inject(WorkbenchLauncher).launch();
-    await expectAsync(startup).toBePending();
+    await expect(startup).toBePending();
 
     // Expect PreStartup functions to have been called in parallel.
     expect(workbenchPreStartupFn1).toHaveBeenCalledTimes(1);
@@ -92,7 +90,7 @@ describe('Workbench Startup', () => {
     workbenchPreStartupFn2.resolve();
 
     // Expect startup to still be pending.
-    await expectAsync(startup).toBePending();
+    await expect(startup).toBePending();
 
     // Expect Startup functions to have been called in parallel.
     expect(workbenchStartupFn1a).toHaveBeenCalledTimes(1);
@@ -111,7 +109,7 @@ describe('Workbench Startup', () => {
     workbenchStartupFn2b.resolve();
 
     // Expect startup to still be pending.
-    await expectAsync(startup).toBePending();
+    await expect(startup).toBePending();
 
     // Expect PostStartup functions to have been called in parallel.
     expect(workbenchPostStartupFn1).toHaveBeenCalledTimes(1);
@@ -122,7 +120,7 @@ describe('Workbench Startup', () => {
     workbenchPostStartupFn1.resolve();
 
     // Expect startup to be resolved.
-    await expectAsync(startup).toBeResolved();
+    await expect(startup).resolves.not.toThrow();
   });
 
   it('should run PreStartup function in injection context', async () => {
@@ -194,19 +192,19 @@ describe('Workbench Startup', () => {
     await resolveWhen(onActivatePerspectiveEnter, {injector: TestBed.inject(Injector)});
 
     // Expect startup still pending.
-    expect(TestBed.inject(WorkbenchStartup).done()).toBeFalse();
+    expect(TestBed.inject(WorkbenchStartup).done()).toBe(false);
 
     // Simulate slow perspective activation.
     await firstValueFrom(timer(500));
 
     // Expect startup still pending.
-    expect(TestBed.inject(WorkbenchStartup).done()).toBeFalse();
+    expect(TestBed.inject(WorkbenchStartup).done()).toBe(false);
 
     // Continue perspective activation.
     onActivatePerspectiveDone.set(true);
 
     // Expect startup to have completed.
-    await expectAsync(TestBed.inject(WorkbenchStartup).whenDone).toBeResolved();
+    await expect(TestBed.inject(WorkbenchStartup).whenDone).resolves.not.toThrow();
 
     // Expect perspective to be active.
     expect(TestBed.inject(WorkbenchService).activePerspective()!.id).toEqual('initial-perspective');
@@ -239,13 +237,13 @@ describe('Workbench Startup', () => {
 
     // Spy console.
     const errors = new Array<any>();
-    spyOn(console, 'error').and.callThrough().and.callFake((args: unknown[]) => errors.push(args));
+    vi.spyOn(console, 'error').mockImplementation((args: unknown[]) => errors.push(args));
 
     // Start workbench.
     const fixture = styleFixture(TestBed.createComponent(SpecRootComponent));
 
     // Expect startup to have completed.
-    await expectAsync(TestBed.inject(WorkbenchStartup).whenDone).toBeResolved();
+    await expect(TestBed.inject(WorkbenchStartup).whenDone).resolves.not.toThrow();
 
     // Expect no perspective to be active.
     expect(TestBed.inject(WorkbenchService).activePerspective()).toBeUndefined();
@@ -257,17 +255,16 @@ describe('Workbench Startup', () => {
     expect(fixture.debugElement.query(By.css('wb-workbench wb-desktop-slot')).nativeElement.innerText).toEqual('Desktop');
 
     // Expect error to be logged.
-    expect(errors).toContain(jasmine.stringMatching('Failed to load workbench perspective. Caused by:'));
+    expect(errors).toContainEqual(expect.stringContaining('Failed to load workbench perspective. Caused by:'));
   });
 });
 
 /**
  * Creates a blocking {@link WorkbenchInitializerFn} spy that can be resolved.
  */
-function createInitializerSpyFn(config: {debugName: string}): Spy<WorkbenchInitializerFn> & {resolve: () => void} {
+function createInitializerSpyFn(config: {debugName: string}): Mock<WorkbenchInitializerFn> & {resolve: () => void} {
   let resolveFn!: () => void;
   const promise = new Promise<void>(resolve => resolveFn = resolve);
-  const spyFn = createSpy(config.debugName).and.callFake(() => promise) as Spy<WorkbenchInitializerFn> & {resolve: () => void};
-  spyFn.resolve = resolveFn;
-  return spyFn;
+  const spyFn = vi.fn(() => promise).mockName(config.debugName);
+  return Object.assign(spyFn, {resolve: resolveFn});
 }

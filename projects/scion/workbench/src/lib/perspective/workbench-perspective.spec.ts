@@ -14,9 +14,8 @@ import {WorkbenchComponent} from '../workbench.component';
 import {WorkbenchService} from '../workbench.service';
 import {TestComponent, withComponentContent} from '../testing/test.component';
 import {Component, DestroyRef, inject, isSignal, provideAppInitializer} from '@angular/core';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {firstValueFrom, Subject, timer} from 'rxjs';
-import {MPart, MTreeNode, toEqualWorkbenchLayoutCustomMatcher} from '../testing/jasmine/matcher/to-equal-workbench-layout.matcher';
+import {MPart, MTreeNode} from '../testing/vitest/matcher/to-equal-workbench-layout.matcher';
 import {MAIN_AREA} from '../layout/workbench-layout';
 import {WorkbenchRouter} from '../routing/workbench-router.service';
 import {provideRouter} from '@angular/router';
@@ -29,8 +28,6 @@ import {WorkbenchDesktopDirective} from '../desktop/desktop.directive';
 import {WorkbenchLauncher} from '../startup/workbench-launcher.service';
 
 describe('Workbench Perspective', () => {
-
-  beforeEach(() => jasmine.addMatchers(toEqualWorkbenchLayoutCustomMatcher));
 
   it('should destroy handle\'s injector when unregistering the perspective', async () => {
     TestBed.configureTestingModule({
@@ -55,7 +52,7 @@ describe('Workbench Perspective', () => {
     await waitUntilStable();
 
     // Expect the injector to be destroyed.
-    expect(injectorDestroyed).toBeTrue();
+    expect(injectorDestroyed).toBe(true);
   });
 
   it('should have default perspective if not configured any perspectives', async () => {
@@ -645,7 +642,7 @@ describe('Workbench Perspective', () => {
  * Expects specified perspectives to be registered, resolving signals to their effective value.
  */
 function expectPerspectives(expected: Array<Partial<Omit<WorkbenchPerspective, 'active'> & {active: boolean}>>): void {
-  expect(TestBed.inject(WorkbenchService).perspectives().map(resolveSignals)).toEqual(expected.map(perspective => jasmine.objectContaining(perspective)));
+  expect(TestBed.inject(WorkbenchService).perspectives().map(resolveSignals)).toEqual(expected.map(perspective => expect.objectContaining(perspective) as Partial<Omit<WorkbenchPerspective, 'active'> & {active: boolean}>));
 }
 
 /**

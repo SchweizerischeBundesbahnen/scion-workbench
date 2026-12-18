@@ -15,7 +15,6 @@ import {Component} from '@angular/core';
 import {canMatchWorkbenchPartCapability} from '../microfrontend-host/microfrontend-host-routes';
 import {LogLevel} from '../../logging';
 import {styleFixture, waitUntilStable, waitUntilWorkbenchStarted} from '../../testing/testing.util';
-import {expect} from '../../testing/jasmine/matcher/custom-matchers.definition';
 import {WorkbenchPerspectiveService} from '../../perspective/workbench-perspective.service';
 import {ManifestService} from '@scion/microfrontend-platform';
 import {MAIN_AREA, WorkbenchPerspectiveCapability, WorkbenchCapabilities} from '@scion/workbench-client';
@@ -79,12 +78,12 @@ describe('Microfrontend Host Part', () => {
       },
     } satisfies WorkbenchPerspectiveCapability))!;
 
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
     await TestBed.inject(WorkbenchPerspectiveService).switchPerspective(perspectiveCapabilityId);
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Constructing MicrofrontendHostPart [partId=part.1, capabilityId=${partCapabilityId}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Constructing MicrofrontendHostPart [partId=part.1, capabilityId=${partCapabilityId}]`));
 
     await TestBed.inject(WorkbenchRouter).navigate(layout => layout.removePart('part.1'));
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Destroying MicrofrontendHostPart [partId=part.1, capabilityId=${partCapabilityId}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Destroying MicrofrontendHostPart [partId=part.1, capabilityId=${partCapabilityId}]`));
   });
 
   it('should destroy host part when unregistering part capability', async () => {
@@ -131,15 +130,15 @@ describe('Microfrontend Host Part', () => {
       },
     }))!;
 
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
     await TestBed.inject(WorkbenchPerspectiveService).switchPerspective(perspectiveCapabilityId);
 
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Constructing MicrofrontendHostPart [partId=part.1, capabilityId=${partCapabilityId}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Constructing MicrofrontendHostPart [partId=part.1, capabilityId=${partCapabilityId}]`));
 
     await TestBed.inject(ManifestService).unregisterCapabilities({id: partCapabilityId});
     await waitUntilStable();
 
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Destroying MicrofrontendHostPart [partId=part.1, capabilityId=${partCapabilityId}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Destroying MicrofrontendHostPart [partId=part.1, capabilityId=${partCapabilityId}]`));
   });
 
   it('should destroy host part when clearing part navigation', async () => {
@@ -186,13 +185,13 @@ describe('Microfrontend Host Part', () => {
       },
     }))!;
 
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
     await TestBed.inject(WorkbenchPerspectiveService).switchPerspective(perspectiveCapabilityId);
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Constructing MicrofrontendHostPart [partId=part.1, capabilityId=${partCapabilityId}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Constructing MicrofrontendHostPart [partId=part.1, capabilityId=${partCapabilityId}]`));
 
     // Navigate to new layout with the same partId to clear navigation of part.
     await TestBed.inject(WorkbenchRouter).navigate(() => TestBed.inject(WorkbenchLayoutFactory).addPart('part.1'));
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Destroying MicrofrontendHostPart [partId=part.1, capabilityId=${partCapabilityId}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Destroying MicrofrontendHostPart [partId=part.1, capabilityId=${partCapabilityId}]`));
   });
 });
 

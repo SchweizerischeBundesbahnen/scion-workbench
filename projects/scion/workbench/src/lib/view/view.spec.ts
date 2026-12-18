@@ -15,12 +15,10 @@ import {WorkbenchViewRegistry} from './workbench-view.registry';
 import {WorkbenchRouter} from '../routing/workbench-router.service';
 import {WorkbenchView, WorkbenchViewNavigation} from './workbench-view.model';
 import {firstValueFrom, ReplaySubject, Subject} from 'rxjs';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {styleFixture, waitUntilStable, waitUntilWorkbenchStarted} from '../testing/testing.util';
 import {WorkbenchComponent} from '../workbench.component';
 import {By} from '@angular/platform-browser';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
-import {toShowCustomMatcher} from '../testing/jasmine/matcher/to-show.matcher';
 import {canMatchWorkbenchView} from '../routing/workbench-route-guards';
 import {WorkbenchRouteData} from '../routing/workbench-route-data';
 import {ɵWorkbenchRouter} from '../routing/ɵworkbench-router.service';
@@ -41,16 +39,11 @@ import {ɵWorkbenchView} from './ɵworkbench-view.model';
 import {NavigationData, NavigationState} from '../routing/routing.model';
 import {NullContentComponent} from '../null-content/null-content.component';
 import {SciViewportComponent} from '@scion/components/viewport';
-import {MPart, MTreeNode, toEqualWorkbenchLayoutCustomMatcher} from '../testing/jasmine/matcher/to-equal-workbench-layout.matcher';
+import {MPart, MTreeNode} from '../testing/vitest/matcher/to-equal-workbench-layout.matcher';
 import {PartId, ViewId} from '../workbench.identifiers';
 import {LogLevel} from '../logging/logging.model';
 
 describe('View', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toShowCustomMatcher);
-    jasmine.addMatchers(toEqualWorkbenchLayoutCustomMatcher);
-  });
 
   it('should destroy handle\'s injector when closing the view', async () => {
     TestBed.configureTestingModule({
@@ -79,7 +72,7 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect the injector to be destroyed.
-    expect(injectorDestroyed).toBeTrue();
+    expect(injectorDestroyed).toBe(true);
   });
 
   it('should destroy component when removing the view', async () => {
@@ -117,7 +110,7 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect the component to be destroyed.
-    expect(viewComponent.destroyed).toBeTrue();
+    expect(viewComponent.destroyed).toBe(true);
   });
 
   it('should destroy view-aware services when closing the view', async () => {
@@ -146,22 +139,22 @@ describe('View', () => {
     await waitUntilWorkbenchStarted();
 
     // Spy console.
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
 
     // Navigate to "path/to/view".
     await workbenchRouter.navigate(['path/to/view'], {target: 'view.1'});
     await waitUntilStable();
 
     // Expect view-aware services to be constructed.
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining('Constructing WorkbenchMessageBoxService [context=view.1]'));
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining('Constructing WorkbenchDialogService [context=view.1]'));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining('Constructing WorkbenchMessageBoxService [context=view.1]'));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining('Constructing WorkbenchDialogService [context=view.1]'));
 
     // Close view.
     await TestBed.inject(WorkbenchViewRegistry).get('view.1').close();
 
     // Expect view-aware services to be destroyed.
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining('Destroying WorkbenchMessageBoxService [context=view.1]'));
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining('Destroying WorkbenchDialogService [context=view.1]'));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining('Destroying WorkbenchMessageBoxService [context=view.1]'));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining('Destroying WorkbenchDialogService [context=view.1]'));
   });
 
   it('should render dirty state', async () => {
@@ -182,17 +175,17 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view not to be dirty when opened.
-    expect(isViewDirty(fixture, 'view.100')).toBeFalse();
+    expect(isViewDirty(fixture, 'view.100')).toBe(false);
 
     // Set dirty flag.
     TestBed.inject(WorkbenchViewRegistry).get('view.100').dirty = true;
     fixture.detectChanges();
-    expect(isViewDirty(fixture, 'view.100')).toBeTrue();
+    expect(isViewDirty(fixture, 'view.100')).toBe(true);
 
     // Clear dirty flag.
     TestBed.inject(WorkbenchViewRegistry).get('view.100').dirty = false;
     fixture.detectChanges();
-    expect(isViewDirty(fixture, 'view.100')).toBeFalse();
+    expect(isViewDirty(fixture, 'view.100')).toBe(false);
   });
 
   it('should render title', async () => {
@@ -244,14 +237,14 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect heading not to display when opened.
-    expect(isViewHeadingVisible(fixture, 'view.100')).toBeFalse();
+    expect(isViewHeadingVisible(fixture, 'view.100')).toBe(false);
 
     // Set heading.
     TestBed.inject(WorkbenchViewRegistry).get('view.100').heading = 'Heading';
     fixture.detectChanges();
 
     // Expect heading not to display.
-    expect(isViewHeadingVisible(fixture, 'view.100')).toBeFalse();
+    expect(isViewHeadingVisible(fixture, 'view.100')).toBe(false);
   });
 
   it('should not render heading if tab height < 3.5rem', async () => {
@@ -273,14 +266,14 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect heading not to display when opened.
-    expect(isViewHeadingVisible(fixture, 'view.100')).toBeFalse();
+    expect(isViewHeadingVisible(fixture, 'view.100')).toBe(false);
 
     // Set heading.
     TestBed.inject(WorkbenchViewRegistry).get('view.100').heading = 'Heading';
     fixture.detectChanges();
 
     // Expect heading not to display.
-    expect(isViewHeadingVisible(fixture, 'view.100')).toBeFalse();
+    expect(isViewHeadingVisible(fixture, 'view.100')).toBe(false);
   });
 
   it('should render heading if tab height >= 3.5rem', async () => {
@@ -302,18 +295,18 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect heading to be empty when opened.
-    expect(isViewHeadingVisible(fixture, 'view.100')).toBeFalse();
+    expect(isViewHeadingVisible(fixture, 'view.100')).toBe(false);
 
     // Set heading.
     TestBed.inject(WorkbenchViewRegistry).get('view.100').heading = 'Heading 1';
     fixture.detectChanges();
-    expect(isViewHeadingVisible(fixture, 'view.100')).toBeTrue();
+    expect(isViewHeadingVisible(fixture, 'view.100')).toBe(true);
     expect(getViewHeading(fixture, 'view.100')).toEqual('Heading 1');
 
     // Set heading.
     TestBed.inject(WorkbenchViewRegistry).get('view.100').heading = 'Heading 2';
     fixture.detectChanges();
-    expect(isViewHeadingVisible(fixture, 'view.100')).toBeTrue();
+    expect(isViewHeadingVisible(fixture, 'view.100')).toBe(true);
     expect(getViewHeading(fixture, 'view.100')).toEqual('Heading 2');
   });
 
@@ -354,8 +347,8 @@ describe('View', () => {
     view1.getComponent<SpecViewComponent>()!.checkedForChanges = false;
     view2.getComponent<SpecViewComponent>()!.checkedForChanges = false;
     fixture.detectChanges();
-    expect(view1.getComponent<SpecViewComponent>()!.checkedForChanges).toBeTrue();
-    expect(view2.getComponent<SpecViewComponent>()!.checkedForChanges).toBeFalse();
+    expect(view1.getComponent<SpecViewComponent>()!.checkedForChanges).toBe(true);
+    expect(view2.getComponent<SpecViewComponent>()!.checkedForChanges).toBe(false);
 
     // Activate view 2.
     await view2.activate();
@@ -369,8 +362,8 @@ describe('View', () => {
     view1.getComponent<SpecViewComponent>()!.checkedForChanges = false;
     view2.getComponent<SpecViewComponent>()!.checkedForChanges = false;
     fixture.detectChanges();
-    expect(view1.getComponent<SpecViewComponent>()!.checkedForChanges).toBeFalse();
-    expect(view2.getComponent<SpecViewComponent>()!.checkedForChanges).toBeTrue();
+    expect(view1.getComponent<SpecViewComponent>()!.checkedForChanges).toBe(false);
+    expect(view2.getComponent<SpecViewComponent>()!.checkedForChanges).toBe(true);
 
   });
 
@@ -404,10 +397,10 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view 1 and view 2 not to be destroyed.
-    expect(view1.destroyed()).toBeFalse();
-    expect(view1.getComponent<SpecViewComponent>()!.destroyed).toBeFalse();
-    expect(view2.destroyed()).toBeFalse();
-    expect(view2.getComponent<SpecViewComponent>()!.destroyed).toBeFalse();
+    expect(view1.destroyed()).toBe(false);
+    expect(view1.getComponent<SpecViewComponent>()!.destroyed).toBe(false);
+    expect(view2.destroyed()).toBe(false);
+    expect(view2.getComponent<SpecViewComponent>()!.destroyed).toBe(false);
     const viewComponent1 = view1.getComponent();
 
     // Activate view 2.
@@ -415,20 +408,20 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view 1 and view 2 not to be destroyed.
-    expect(view1.destroyed()).toBeFalse();
-    expect(view1.getComponent<SpecViewComponent>()!.destroyed).toBeFalse();
-    expect(view2.destroyed()).toBeFalse();
-    expect(view2.getComponent<SpecViewComponent>()!.destroyed).toBeFalse();
+    expect(view1.destroyed()).toBe(false);
+    expect(view1.getComponent<SpecViewComponent>()!.destroyed).toBe(false);
+    expect(view2.destroyed()).toBe(false);
+    expect(view2.getComponent<SpecViewComponent>()!.destroyed).toBe(false);
 
     // Activate view 1.
     await view1.activate();
     await waitUntilStable();
 
     // Expect view 1 and view 2 not to be destroyed.
-    expect(view1.destroyed()).toBeFalse();
-    expect(view1.getComponent<SpecViewComponent>()!.destroyed).toBeFalse();
-    expect(view2.destroyed()).toBeFalse();
-    expect(view2.getComponent<SpecViewComponent>()!.destroyed).toBeFalse();
+    expect(view1.destroyed()).toBe(false);
+    expect(view1.getComponent<SpecViewComponent>()!.destroyed).toBe(false);
+    expect(view2.destroyed()).toBe(false);
+    expect(view2.getComponent<SpecViewComponent>()!.destroyed).toBe(false);
 
     // Expect view 1 not be constructed anew.
     expect(viewComponent1).toBe(view1.getComponent());
@@ -455,16 +448,16 @@ describe('View', () => {
     const component = view.getComponent<SpecViewComponent>()!;
 
     // Expect component not to be destroyed.
-    expect(view.destroyed()).toBeFalse();
-    expect(component.destroyed).toBeFalse();
+    expect(view.destroyed()).toBe(false);
+    expect(component.destroyed).toBe(false);
 
     // Close the view.
     await view.close();
     await waitUntilStable();
 
     // Expect component to be destroyed.
-    expect(view.destroyed()).toBeTrue();
-    expect(component.destroyed).toBeTrue();
+    expect(view.destroyed()).toBe(true);
+    expect(component.destroyed).toBe(true);
     expect(view.getComponent<SpecViewComponent>()).toBeNull();
   });
 
@@ -497,22 +490,22 @@ describe('View', () => {
     await view1.activate();
     await waitUntilStable();
 
-    expect(view1.active()).toBeTrue();
-    expect(view2.active()).toBeFalse();
+    expect(view1.active()).toBe(true);
+    expect(view2.active()).toBe(false);
 
     // Activate view 2.
     await view2.activate();
     await waitUntilStable();
 
-    expect(view1.active()).toBeFalse();
-    expect(view2.active()).toBeTrue();
+    expect(view1.active()).toBe(false);
+    expect(view2.active()).toBe(true);
 
     // Activate view 1.
     await view1.activate();
     await waitUntilStable();
 
-    expect(view1.active()).toBeTrue();
-    expect(view2.active()).toBeFalse();
+    expect(view1.active()).toBe(true);
+    expect(view2.active()).toBe(false);
   });
 
   it('should close views via WorkbenchRouter (unless prevent closing or non-closable)', async () => {
@@ -559,13 +552,13 @@ describe('View', () => {
     expect(workbenchService.views().map(view => view.id)).toEqual(['view.102', 'view.104']);
 
     // Expect view 1 to be closed.
-    expect(componentView1.destroyed).toBeTrue();
+    expect(componentView1.destroyed).toBe(true);
     // Expect view 2 not to be closed.
-    expect(componentView2.destroyed).toBeFalse();
+    expect(componentView2.destroyed).toBe(false);
     // Expect view 3 to be closed.
-    expect(componentView3.destroyed).toBeTrue();
+    expect(componentView3.destroyed).toBe(true);
     // Expect view 4 not to be closed.
-    expect(componentView2.destroyed).toBeFalse();
+    expect(componentView2.destroyed).toBe(false);
   });
 
   it('should close views via WorkbenchService (unless prevent closing or non-closable)', async () => {
@@ -612,13 +605,13 @@ describe('View', () => {
     expect(workbenchService.views().map(view => view.id)).toEqual(['view.102', 'view.104']);
 
     // Expect view 1 to be closed.
-    expect(componentView1.destroyed).toBeTrue();
+    expect(componentView1.destroyed).toBe(true);
     // Expect view 2 not to be closed.
-    expect(componentView2.destroyed).toBeFalse();
+    expect(componentView2.destroyed).toBe(false);
     // Expect view 3 to be closed.
-    expect(componentView3.destroyed).toBeTrue();
+    expect(componentView3.destroyed).toBe(true);
     // Expect view 4 not to be closed.
-    expect(componentView2.destroyed).toBeFalse();
+    expect(componentView2.destroyed).toBe(false);
   });
 
   it('should prevent closing view', async () => {
@@ -647,8 +640,8 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view not to be closed.
-    expect(view.destroyed()).toBeFalse();
-    expect(component.destroyed).toBeFalse();
+    expect(view.destroyed()).toBe(false);
+    expect(component.destroyed).toBe(false);
     expect(fixture).toShow(SpecViewComponent);
 
     // Try to close to View 1 (accept)
@@ -657,8 +650,8 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view to be closed.
-    expect(view.destroyed()).toBeTrue();
-    expect(component.destroyed).toBeTrue();
+    expect(view.destroyed()).toBe(true);
+    expect(component.destroyed).toBe(true);
     expect(fixture).not.toShow(SpecViewComponent);
   });
 
@@ -688,8 +681,8 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view not to be closed.
-    expect(view.destroyed()).toBeFalse();
-    expect(component.destroyed).toBeFalse();
+    expect(view.destroyed()).toBe(false);
+    expect(component.destroyed).toBe(false);
     expect(fixture).toShow(SpecViewComponent);
 
     // Try to close to View 1 (accept)
@@ -698,8 +691,8 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view to be closed.
-    expect(view.destroyed()).toBeTrue();
-    expect(component.destroyed).toBeTrue();
+    expect(view.destroyed()).toBe(true);
+    expect(component.destroyed).toBe(true);
     expect(fixture).not.toShow(SpecViewComponent);
   });
 
@@ -744,8 +737,8 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view not to be closed.
-    expect(view.destroyed()).toBeFalse();
-    expect(component.destroyed).toBeFalse();
+    expect(view.destroyed()).toBe(false);
+    expect(component.destroyed).toBe(false);
     expect(fixture).toShow(SpecViewComponent);
 
     // Try to close to View 1 (accept)
@@ -754,8 +747,8 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view to be closed.
-    expect(view.destroyed()).toBeTrue();
-    expect(component.destroyed).toBeTrue();
+    expect(view.destroyed()).toBe(true);
+    expect(component.destroyed).toBe(true);
     expect(fixture).not.toShow(SpecViewComponent);
   });
 
@@ -790,7 +783,7 @@ describe('View', () => {
     await fixture.whenStable();
 
     // Expect view not to be closed.
-    expect(view.destroyed()).toBeFalse();
+    expect(view.destroyed()).toBe(false);
     expect(fixture).toShow(SpecViewComponent);
 
     // Close the message box.
@@ -799,7 +792,7 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view not to be closed.
-    expect(view.destroyed()).toBeFalse();
+    expect(view.destroyed()).toBe(false);
     expect(fixture).toShow(SpecViewComponent);
 
     // Close the view.
@@ -807,7 +800,7 @@ describe('View', () => {
     await fixture.whenStable();
 
     // Expect view to be closed.
-    expect(view.destroyed()).toBeTrue();
+    expect(view.destroyed()).toBe(true);
     expect(fixture).not.toShow(SpecViewComponent);
   });
 
@@ -842,7 +835,7 @@ describe('View', () => {
     await fixture.whenStable();
 
     // Expect view not to be closed.
-    expect(view.destroyed()).toBeFalse();
+    expect(view.destroyed()).toBe(false);
     expect(fixture).toShow(SpecViewComponent);
 
     // Close the message box.
@@ -851,7 +844,7 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view not to be closed.
-    expect(view.destroyed()).toBeFalse();
+    expect(view.destroyed()).toBe(false);
     expect(fixture).toShow(SpecViewComponent);
 
     // Close the view.
@@ -859,7 +852,7 @@ describe('View', () => {
     await fixture.whenStable();
 
     // Expect view to be closed.
-    expect(view.destroyed()).toBeTrue();
+    expect(view.destroyed()).toBe(true);
     expect(fixture).not.toShow(SpecViewComponent);
   });
 
@@ -894,7 +887,7 @@ describe('View', () => {
     await fixture.whenStable();
 
     // Expect view not to be closed.
-    expect(view.destroyed()).toBeFalse();
+    expect(view.destroyed()).toBe(false);
     expect(fixture).toShow(SpecViewComponent);
 
     // Close the dialog.
@@ -903,7 +896,7 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view not to be closed.
-    expect(view.destroyed()).toBeFalse();
+    expect(view.destroyed()).toBe(false);
     expect(fixture).toShow(SpecViewComponent);
 
     // Close the view.
@@ -911,7 +904,7 @@ describe('View', () => {
     await fixture.whenStable();
 
     // Expect view to be closed.
-    expect(view.destroyed()).toBeTrue();
+    expect(view.destroyed()).toBe(true);
     expect(fixture).not.toShow(SpecViewComponent);
   });
 
@@ -946,7 +939,7 @@ describe('View', () => {
     await fixture.whenStable();
 
     // Expect view not to be closed.
-    expect(view.destroyed()).toBeFalse();
+    expect(view.destroyed()).toBe(false);
     expect(fixture).toShow(SpecViewComponent);
 
     // Close the dialog.
@@ -955,7 +948,7 @@ describe('View', () => {
     await waitUntilStable();
 
     // Expect view not to be closed.
-    expect(view.destroyed()).toBeFalse();
+    expect(view.destroyed()).toBe(false);
     expect(fixture).toShow(SpecViewComponent);
 
     // Close the view.
@@ -963,7 +956,7 @@ describe('View', () => {
     await fixture.whenStable();
 
     // Expect view to be closed.
-    expect(view.destroyed()).toBeTrue();
+    expect(view.destroyed()).toBe(true);
     expect(fixture).not.toShow(SpecViewComponent);
   });
 
@@ -1001,7 +994,7 @@ describe('View', () => {
     await waitUntilWorkbenchStarted();
 
     // Spy console.
-    spyOn(console, 'log').and.callThrough();
+    vi.spyOn(console, 'log');
 
     // Switch to perspective A.
     await TestBed.inject(WorkbenchService).switchPerspective('A');
@@ -1031,7 +1024,7 @@ describe('View', () => {
     await waitUntilStable();
 
     // Spy console.
-    spyOn(console, 'log').and.callThrough();
+    vi.spyOn(console, 'log');
 
     await TestBed.inject(ɵWorkbenchRouter).createUrlTree(layout => layout.removeView('view.100'));
 
@@ -1110,7 +1103,7 @@ describe('View', () => {
     );
     await fixture.whenStable();
 
-    expect(TestBed.inject(WorkbenchViewRegistry).has('view.100')).toBeFalse();
+    expect(TestBed.inject(WorkbenchViewRegistry).has('view.100')).toBe(false);
   });
 
   it('should provide navigated component', async () => {
@@ -1234,7 +1227,7 @@ describe('View', () => {
 
     // Spy console.
     const errors = new Array<any>();
-    spyOn(console, 'error').and.callThrough().and.callFake((args: unknown[]) => errors.push(...args));
+    vi.spyOn(console, 'error').mockImplementation((args: unknown[]) => errors.push(...args));
 
     // Open view.
     await TestBed.inject(WorkbenchRouter).navigate(['path/to/view'], {target: 'view.100'});
@@ -1255,7 +1248,7 @@ describe('View', () => {
     expect(body).toShow(By.css('button.spec-action'));
 
     // Expect not to throw `ExpressionChangedAfterItHasBeenCheckedError`.
-    expect(errors).not.toContain(jasmine.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
+    expect(errors).not.toContainEqual(expect.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
   });
 
   it('should not throw "ExpressionChangedAfterItHasBeenCheckedError" if setting view properties in constructor (navigate new view)', async () => {
@@ -1288,7 +1281,7 @@ describe('View', () => {
 
     // Spy console.
     const errors = new Array<any>();
-    spyOn(console, 'error').and.callThrough().and.callFake((args: unknown[]) => errors.push(...args));
+    vi.spyOn(console, 'error').mockImplementation((args: unknown[]) => errors.push(...args));
 
     // Open view.
     await TestBed.inject(WorkbenchRouter).navigate(['path/to/view'], {target: 'view.100'});
@@ -1300,10 +1293,10 @@ describe('View', () => {
     // Expect view properties.
     expect(getViewTitle(fixture, 'view.100')).toEqual('Title');
     expect(getViewHeading(fixture, 'view.100')).toEqual('Heading');
-    expect(getViewCssClass(fixture, 'view.100')).toEqual(jasmine.arrayContaining(['class-1', 'class-2']));
+    expect(getViewCssClass(fixture, 'view.100')).toEqual(expect.arrayContaining(['class-1', 'class-2']));
 
     // Expect not to throw `ExpressionChangedAfterItHasBeenCheckedError`.
-    expect(errors).not.toContain(jasmine.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
+    expect(errors).not.toContainEqual(expect.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
   });
 
   it('should not throw "ExpressionChangedAfterItHasBeenCheckedError" if setting view properties in "ngOnInit" (navigate new view)', async () => {
@@ -1336,7 +1329,7 @@ describe('View', () => {
 
     // Spy console.
     const errors = new Array<any>();
-    spyOn(console, 'error').and.callThrough().and.callFake((args: unknown[]) => errors.push(...args));
+    vi.spyOn(console, 'error').mockImplementation((args: unknown[]) => errors.push(...args));
 
     // Open view.
     await TestBed.inject(WorkbenchRouter).navigate(['path/to/view'], {target: 'view.100'});
@@ -1348,10 +1341,10 @@ describe('View', () => {
     // Expect view properties.
     expect(getViewTitle(fixture, 'view.100')).toEqual('Title');
     expect(getViewHeading(fixture, 'view.100')).toEqual('Heading');
-    expect(getViewCssClass(fixture, 'view.100')).toEqual(jasmine.arrayContaining(['class-1', 'class-2']));
+    expect(getViewCssClass(fixture, 'view.100')).toEqual(expect.arrayContaining(['class-1', 'class-2']));
 
     // Expect not to throw `ExpressionChangedAfterItHasBeenCheckedError`.
-    expect(errors).not.toContain(jasmine.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
+    expect(errors).not.toContainEqual(expect.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
   });
 
   it('should not throw "ExpressionChangedAfterItHasBeenCheckedError" if setting view properties in constructor (navigate existing view)', async () => {
@@ -1384,7 +1377,7 @@ describe('View', () => {
 
     // Spy console.
     const errors = new Array<any>();
-    spyOn(console, 'error').and.callThrough().and.callFake((args: unknown[]) => errors.push(...args));
+    vi.spyOn(console, 'error').mockImplementation((args: unknown[]) => errors.push(...args));
 
     // Open view.
     await TestBed.inject(ɵWorkbenchRouter).navigate(layout => layout.addView('view.100', {partId: layout.grids.mainArea.activePartId}));
@@ -1400,10 +1393,10 @@ describe('View', () => {
     // Expect view properties.
     expect(getViewTitle(fixture, 'view.100')).toEqual('Title');
     expect(getViewHeading(fixture, 'view.100')).toEqual('Heading');
-    expect(getViewCssClass(fixture, 'view.100')).toEqual(jasmine.arrayContaining(['class-1', 'class-2']));
+    expect(getViewCssClass(fixture, 'view.100')).toEqual(expect.arrayContaining(['class-1', 'class-2']));
 
     // Expect not to throw `ExpressionChangedAfterItHasBeenCheckedError`.
-    expect(errors).not.toContain(jasmine.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
+    expect(errors).not.toContainEqual(expect.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
   });
 
   it('should not throw "ExpressionChangedAfterItHasBeenCheckedError" if setting view properties in "ngOnInit" (navigate existing view)', async () => {
@@ -1436,7 +1429,7 @@ describe('View', () => {
 
     // Spy console.
     const errors = new Array<any>();
-    spyOn(console, 'error').and.callThrough().and.callFake((args: unknown[]) => errors.push(...args));
+    vi.spyOn(console, 'error').mockImplementation((args: unknown[]) => errors.push(...args));
 
     // Open view.
     await TestBed.inject(ɵWorkbenchRouter).navigate(layout => layout.addView('view.100', {partId: layout.grids.mainArea.activePartId}));
@@ -1452,10 +1445,10 @@ describe('View', () => {
     // Expect view properties.
     expect(getViewTitle(fixture, 'view.100')).toEqual('Title');
     expect(getViewHeading(fixture, 'view.100')).toEqual('Heading');
-    expect(getViewCssClass(fixture, 'view.100')).toEqual(jasmine.arrayContaining(['class-1', 'class-2']));
+    expect(getViewCssClass(fixture, 'view.100')).toEqual(expect.arrayContaining(['class-1', 'class-2']));
 
     // Expect not to throw `ExpressionChangedAfterItHasBeenCheckedError`.
-    expect(errors).not.toContain(jasmine.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
+    expect(errors).not.toContainEqual(expect.stringMatching(`ExpressionChangedAfterItHasBeenCheckedError`));
   });
 
   it('should have different view handle when replacing layout', async () => {
@@ -1774,7 +1767,7 @@ describe('View', () => {
       // Navigate to "path/to/view"
       await workbenchRouter.navigate(['path/to/view', {dirty: true}], {target: 'view.100'});
       await waitUntilStable();
-      expect(isViewDirty(fixture, 'view.100')).toBeTrue();
+      expect(isViewDirty(fixture, 'view.100')).toBe(true);
     });
 
     it('should not unset dirty state when navigating to the same route', async () => {
@@ -1793,17 +1786,17 @@ describe('View', () => {
       // Navigate to "path/to/view/1"
       await workbenchRouter.navigate(['path/to/view/1'], {target: 'view.100'});
       await waitUntilStable();
-      expect(isViewDirty(fixture, 'view.100')).toBeFalse();
+      expect(isViewDirty(fixture, 'view.100')).toBe(false);
 
       // Mark view dirty.
       TestBed.inject(WorkbenchViewRegistry).get('view.100').dirty = true;
       fixture.detectChanges();
-      expect(isViewDirty(fixture, 'view.100')).toBeTrue();
+      expect(isViewDirty(fixture, 'view.100')).toBe(true);
 
       // Navigate to "path/to/view/2"
       await workbenchRouter.navigate(['path/to/view/2'], {target: 'view.100'});
       await waitUntilStable();
-      expect(isViewDirty(fixture, 'view.100')).toBeTrue();
+      expect(isViewDirty(fixture, 'view.100')).toBe(true);
     });
 
     it('should unset dirty state when navigating to a different route', async () => {
@@ -1823,17 +1816,17 @@ describe('View', () => {
       // Navigate to "path/to/view/1"
       await workbenchRouter.navigate(['path/to/view/1'], {target: 'view.100'});
       await waitUntilStable();
-      expect(isViewDirty(fixture, 'view.100')).toBeFalse();
+      expect(isViewDirty(fixture, 'view.100')).toBe(false);
 
       // Mark view dirty.
       TestBed.inject(WorkbenchViewRegistry).get('view.100').dirty = true;
       fixture.detectChanges();
-      expect(isViewDirty(fixture, 'view.100')).toBeTrue();
+      expect(isViewDirty(fixture, 'view.100')).toBe(true);
 
       // Navigate to "path/to/view/2"
       await workbenchRouter.navigate(['path/to/view/2'], {target: 'view.100'});
       await waitUntilStable();
-      expect(isViewDirty(fixture, 'view.100')).toBeFalse();
+      expect(isViewDirty(fixture, 'view.100')).toBe(false);
     });
 
     it('should not unset CSS class set in view constructor', async () => {
@@ -2062,7 +2055,7 @@ describe('View', () => {
       expect(componentInstanceView1).toBeInstanceOf(SpecView1Component);
       expect(componentInstanceView1.titleReadInConstructor).toEqual('Title View 1');
       expect(componentInstanceView1.headingReadInConstructor).toEqual('Heading View 1');
-      expect(componentInstanceView1.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'view-1'}, state: {state: 'view-1'}, hint: 'view-1'}));
+      expect(componentInstanceView1.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'view-1'}, state: {state: 'view-1'}, hint: 'view-1'}));
       expect(componentInstanceView1.navigationCssClassReadInConstructor).toEqual(['view-1']);
 
       // Navigate "view.100" to "view-2".
@@ -2073,12 +2066,12 @@ describe('View', () => {
       expect(componentInstanceView2).toBeInstanceOf(SpecView2Component);
       expect(componentInstanceView2.titleReadInConstructor).toEqual('Title View 2');
       expect(componentInstanceView2.headingReadInConstructor).toEqual('Heading View 2');
-      expect(componentInstanceView2.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'view-2'}, state: {state: 'view-2'}, hint: 'view-2'}));
+      expect(componentInstanceView2.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'view-2'}, state: {state: 'view-2'}, hint: 'view-2'}));
       expect(componentInstanceView2.navigationCssClassReadInConstructor).toEqual(['view-2']);
       // Expect properties not to be changed until destroyed previous component.
       expect(componentInstanceView1.titleReadInDestroy).toEqual('Title View 1');
       expect(componentInstanceView1.headingReadInDestroy).toEqual('Heading View 1');
-      expect(componentInstanceView1.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'view-1'}, state: {state: 'view-1'}, hint: 'view-1'}));
+      expect(componentInstanceView1.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'view-1'}, state: {state: 'view-1'}, hint: 'view-1'}));
       expect(componentInstanceView1.navigationCssClassReadInDestroy).toEqual(['view-1']);
 
       // Navigate "view.100" to "view/3".
@@ -2089,12 +2082,12 @@ describe('View', () => {
       expect(componentInstanceView3).toBeInstanceOf(SpecView3Component);
       expect(componentInstanceView3.titleReadInConstructor).toEqual('Title View 3');
       expect(componentInstanceView3.headingReadInConstructor).toEqual('Heading View 3');
-      expect(componentInstanceView3.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'view-3'}, state: {state: 'view-3'}, hint: 'view-3'}));
+      expect(componentInstanceView3.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'view-3'}, state: {state: 'view-3'}, hint: 'view-3'}));
       expect(componentInstanceView3.navigationCssClassReadInConstructor).toEqual(['view-3']);
       // Expect properties not to be changed until destroyed previous component.
       expect(componentInstanceView2.titleReadInDestroy).toEqual('Title View 2');
       expect(componentInstanceView2.headingReadInDestroy).toEqual('Heading View 2');
-      expect(componentInstanceView2.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'view-2'}, state: {state: 'view-2'}, hint: 'view-2'}));
+      expect(componentInstanceView2.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'view-2'}, state: {state: 'view-2'}, hint: 'view-2'}));
       expect(componentInstanceView2.navigationCssClassReadInDestroy).toEqual(['view-2']);
 
       // Navigate "view.100" to "view/4".
@@ -2105,12 +2098,12 @@ describe('View', () => {
       expect(componentInstanceView4).toBeInstanceOf(SpecView4Component);
       expect(componentInstanceView4.titleReadInConstructor).toEqual('Title View 4');
       expect(componentInstanceView4.headingReadInConstructor).toEqual('Heading View 4');
-      expect(componentInstanceView4.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'view-4'}, state: {state: 'view-4'}, hint: 'view-4'}));
+      expect(componentInstanceView4.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'view-4'}, state: {state: 'view-4'}, hint: 'view-4'}));
       expect(componentInstanceView4.navigationCssClassReadInConstructor).toEqual(['view-4']);
       // Expect properties not to be changed until destroyed previous component.
       expect(componentInstanceView3.titleReadInDestroy).toEqual('Title View 3');
       expect(componentInstanceView3.headingReadInDestroy).toEqual('Heading View 3');
-      expect(componentInstanceView3.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'view-3'}, state: {state: 'view-3'}, hint: 'view-3'}));
+      expect(componentInstanceView3.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'view-3'}, state: {state: 'view-3'}, hint: 'view-3'}));
       expect(componentInstanceView3.navigationCssClassReadInDestroy).toEqual(['view-3']);
 
       // Navigate "view.100" to "path/to/module-a/view-5".
@@ -2121,12 +2114,12 @@ describe('View', () => {
       expect(componentInstanceView5).toBeInstanceOf(SpecView5Component);
       expect(componentInstanceView5.titleReadInConstructor).toEqual('Title View 5');
       expect(componentInstanceView5.headingReadInConstructor).toEqual('Heading View 5');
-      expect(componentInstanceView5.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'view-5'}, state: {state: 'view-5'}, hint: 'view-5'}));
+      expect(componentInstanceView5.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'view-5'}, state: {state: 'view-5'}, hint: 'view-5'}));
       expect(componentInstanceView5.navigationCssClassReadInConstructor).toEqual(['view-5']);
       // Expect properties not to be changed until destroyed previous component.
       expect(componentInstanceView4.titleReadInDestroy).toEqual('Title View 4');
       expect(componentInstanceView4.headingReadInDestroy).toEqual('Heading View 4');
-      expect(componentInstanceView4.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'view-4'}, state: {state: 'view-4'}, hint: 'view-4'}));
+      expect(componentInstanceView4.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'view-4'}, state: {state: 'view-4'}, hint: 'view-4'}));
       expect(componentInstanceView4.navigationCssClassReadInDestroy).toEqual(['view-4']);
 
       // Navigate "view.100" to "path/to/module-b/view/6".
@@ -2137,12 +2130,12 @@ describe('View', () => {
       expect(componentInstanceView6).toBeInstanceOf(SpecView6Component);
       expect(componentInstanceView6.titleReadInConstructor).toEqual('Title View 6');
       expect(componentInstanceView6.headingReadInConstructor).toEqual('Heading View 6');
-      expect(componentInstanceView6.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'view-6'}, state: {state: 'view-6'}, hint: 'view-6'}));
+      expect(componentInstanceView6.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'view-6'}, state: {state: 'view-6'}, hint: 'view-6'}));
       expect(componentInstanceView6.navigationCssClassReadInConstructor).toEqual(['view-6']);
       // Expect properties not to be changed until destroyed previous component.
       expect(componentInstanceView5.titleReadInDestroy).toEqual('Title View 5');
       expect(componentInstanceView5.headingReadInDestroy).toEqual('Heading View 5');
-      expect(componentInstanceView5.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'view-5'}, state: {state: 'view-5'}, hint: 'view-5'}));
+      expect(componentInstanceView5.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'view-5'}, state: {state: 'view-5'}, hint: 'view-5'}));
       expect(componentInstanceView5.navigationCssClassReadInDestroy).toEqual(['view-5']);
 
       // Navigate "view.100" to "path/to/module-b/view/7".
@@ -2153,12 +2146,12 @@ describe('View', () => {
       expect(componentInstanceView7).toBeInstanceOf(SpecView7Component);
       expect(componentInstanceView7.titleReadInConstructor).toEqual('Title View 7');
       expect(componentInstanceView7.headingReadInConstructor).toEqual('Heading View 7');
-      expect(componentInstanceView7.navigationReadInConstructor).toEqual(jasmine.objectContaining({data: {data: 'view-7'}, state: {state: 'view-7'}, hint: 'view-7'}));
+      expect(componentInstanceView7.navigationReadInConstructor).toEqual(expect.objectContaining({data: {data: 'view-7'}, state: {state: 'view-7'}, hint: 'view-7'}));
       expect(componentInstanceView7.navigationCssClassReadInConstructor).toEqual(['view-7']);
       // Expect properties not to be changed until destroyed previous component.
       expect(componentInstanceView6.titleReadInDestroy).toEqual('Title View 6');
       expect(componentInstanceView6.headingReadInDestroy).toEqual('Heading View 6');
-      expect(componentInstanceView6.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'view-6'}, state: {state: 'view-6'}, hint: 'view-6'}));
+      expect(componentInstanceView6.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'view-6'}, state: {state: 'view-6'}, hint: 'view-6'}));
       expect(componentInstanceView6.navigationCssClassReadInDestroy).toEqual(['view-6']);
 
       // Close view.
@@ -2167,7 +2160,7 @@ describe('View', () => {
       // Expect properties not to be changed until destroyed previous component.
       expect(componentInstanceView7.titleReadInDestroy).toEqual('Title View 7');
       expect(componentInstanceView7.headingReadInDestroy).toEqual('Heading View 7');
-      expect(componentInstanceView7.navigationReadInDestroy).toEqual(jasmine.objectContaining({data: {data: 'view-7'}, state: {state: 'view-7'}, hint: 'view-7'}));
+      expect(componentInstanceView7.navigationReadInDestroy).toEqual(expect.objectContaining({data: {data: 'view-7'}, state: {state: 'view-7'}, hint: 'view-7'}));
       expect(componentInstanceView7.navigationCssClassReadInDestroy).toEqual(['view-7']);
     });
 
@@ -2344,7 +2337,7 @@ describe('View', () => {
       // Expect properties to be set in constructor.
       const componentInstanceView1 = TestBed.inject(WorkbenchViewRegistry).get('view.100').getComponent<SpecView1Component>()!;
       expect(componentInstanceView1).toBeInstanceOf(SpecView1Component);
-      expect(componentInstanceView1.activeReadInConstructor).toBeTrue();
+      expect(componentInstanceView1.activeReadInConstructor).toBe(true);
 
       // Navigate "view.100" to "path/to/module-b/view-2".
       await workbenchRouter.navigate(layout => layout
@@ -2356,15 +2349,15 @@ describe('View', () => {
       // Expect properties to be set in constructor.
       const componentInstanceView2 = TestBed.inject(WorkbenchViewRegistry).get('view.100').getComponent<SpecView2Component>()!;
       expect(componentInstanceView2).toBeInstanceOf(SpecView2Component);
-      expect(componentInstanceView2.activeReadInConstructor).toBeFalse();
+      expect(componentInstanceView2.activeReadInConstructor).toBe(false);
       // Expect properties not to be changed until destroyed previous component.
-      expect(componentInstanceView1.activeReadInDestroy).toBeTrue();
+      expect(componentInstanceView1.activeReadInDestroy).toBe(true);
 
       // Close view
       await workbenchRouter.navigate([], {target: 'view.100', close: true});
       await waitUntilStable();
       // Expect properties not to be changed until destroyed previous component.
-      expect(componentInstanceView2.activeReadInDestroy).toBeFalse();
+      expect(componentInstanceView2.activeReadInDestroy).toBe(false);
     });
 
     /**
@@ -2440,7 +2433,7 @@ describe('View', () => {
       // Expect properties to be set in constructor.
       const componentInstanceView1 = TestBed.inject(WorkbenchViewRegistry).get('view.100').getComponent<SpecView1Component>()!;
       expect(componentInstanceView1).toBeInstanceOf(SpecView1Component);
-      expect(componentInstanceView1.dirtyReadInConstructor).toBeFalse();
+      expect(componentInstanceView1.dirtyReadInConstructor).toBe(false);
 
       // Mark the view dirty.
       componentInstanceView1.view.dirty = true;
@@ -2451,15 +2444,15 @@ describe('View', () => {
       // Expect properties to be set in constructor.
       const componentInstanceView2 = TestBed.inject(WorkbenchViewRegistry).get('view.100').getComponent<SpecView2Component>()!;
       expect(componentInstanceView2).toBeInstanceOf(SpecView2Component);
-      expect(componentInstanceView2.dirtyReadInConstructor).toBeFalse();
+      expect(componentInstanceView2.dirtyReadInConstructor).toBe(false);
       // Expect properties not to be changed until destroyed previous component.
-      expect(componentInstanceView1.dirtyReadInDestroy).toBeTrue();
+      expect(componentInstanceView1.dirtyReadInDestroy).toBe(true);
 
       // Close view
       await workbenchRouter.navigate([], {target: 'view.100', close: true});
       await waitUntilStable();
       // Expect properties not to be changed until destroyed previous component.
-      expect(componentInstanceView2.dirtyReadInDestroy).toBeFalse();
+      expect(componentInstanceView2.dirtyReadInDestroy).toBe(false);
     });
 
     it('should observe navigation data', async () => {
@@ -2781,7 +2774,7 @@ describe('View', () => {
       await waitUntilStable();
 
       // Expect view 1 to be inactive.
-      expect(view1.active()).toBeFalse();
+      expect(view1.active()).toBe(false);
 
       // Activate view 1.
       await view1.activate();
@@ -2853,7 +2846,7 @@ describe('View', () => {
       await waitUntilStable();
 
       // Expect view 1 to be inactive.
-      expect(view1.active()).toBeFalse();
+      expect(view1.active()).toBe(false);
 
       // Activate view 1.
       await view1.activate();

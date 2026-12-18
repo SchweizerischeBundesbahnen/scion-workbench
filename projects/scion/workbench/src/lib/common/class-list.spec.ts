@@ -22,13 +22,13 @@ describe('ClassList', () => {
     classList.navigation = 'testee-navigation';
     classList.layout = 'testee-layout';
 
-    expect(classList.asList()).toEqual(jasmine.arrayWithExactContents([
+    expect(classList.asList()).toEqual(expect.arrayWithExactContents([
       'testee-application-1',
       'testee-application-2',
       'testee-navigation',
       'testee-layout',
     ]));
-    expect(classList.application()).toEqual(jasmine.arrayWithExactContents([
+    expect(classList.application()).toEqual(expect.arrayWithExactContents([
       'testee-application-1',
       'testee-application-2',
     ]));
@@ -43,7 +43,7 @@ describe('ClassList', () => {
 
     // Overwrite CSS classes of scope 'layout'.
     classList.layout = 'testee-layout';
-    expect(classList.asList()).toEqual(jasmine.arrayWithExactContents([
+    expect(classList.asList()).toEqual(expect.arrayWithExactContents([
       'testee-application',
       'testee-layout',
     ]));
@@ -65,7 +65,7 @@ describe('ClassList', () => {
     classList.layout = ['testee', 'testee-layout'];
 
     // Remove CSS classes of scope 'layout'.
-    expect(classList.asList()).toEqual(jasmine.arrayWithExactContents([
+    expect(classList.asList()).toEqual(expect.arrayWithExactContents([
       'testee',
       'testee-application',
       'testee-layout',
@@ -84,7 +84,7 @@ describe('ClassList', () => {
     TestBed.tick(); // flush effects
     expect(captor).toEqual([
       [],
-      jasmine.arrayWithExactContents([
+      expect.arrayWithExactContents([
         'testee-application-1',
       ]),
     ]);
@@ -94,10 +94,10 @@ describe('ClassList', () => {
     TestBed.tick(); // flush effects
     expect(captor).toEqual([
       [],
-      jasmine.arrayWithExactContents([
+      expect.arrayWithExactContents([
         'testee-application-1',
       ]),
-      jasmine.arrayWithExactContents([
+      expect.arrayWithExactContents([
         'testee-application-1',
         'testee-layout-1',
         'testee-layout-2',
@@ -109,15 +109,15 @@ describe('ClassList', () => {
     TestBed.tick(); // flush effects
     expect(captor).toEqual([
       [],
-      jasmine.arrayWithExactContents([
+      expect.arrayWithExactContents([
         'testee-application-1',
       ]),
-      jasmine.arrayWithExactContents([
+      expect.arrayWithExactContents([
         'testee-application-1',
         'testee-layout-1',
         'testee-layout-2',
       ]),
-      jasmine.arrayWithExactContents([
+      expect.arrayWithExactContents([
         'testee-application-3',
         'testee-layout-1',
         'testee-layout-2',
@@ -162,7 +162,7 @@ describe('ClassList', () => {
     classList.layout = ['d'];
     TestBed.tick(); // flush effects
     expect(captor).toEqual([
-      jasmine.arrayWithExactContents(['a', 'b', 'c', 'd']),
+      expect.arrayWithExactContents(['a', 'b', 'c', 'd']),
     ]);
 
     // Set same CSS classes.
@@ -174,7 +174,7 @@ describe('ClassList', () => {
 
     // Expect no change.
     expect(captor).toEqual([
-      jasmine.arrayWithExactContents(['a', 'b', 'c', 'd']),
+      expect.arrayWithExactContents(['a', 'b', 'c', 'd']),
     ]);
 
     // Set different CSS classes.
@@ -186,8 +186,8 @@ describe('ClassList', () => {
 
     // Expect change.
     expect(captor).toEqual([
-      jasmine.arrayWithExactContents(['a', 'b', 'c', 'd']),
-      jasmine.arrayWithExactContents(['A', 'b', 'C', 'd']),
+      expect.arrayWithExactContents(['a', 'b', 'c', 'd']),
+      expect.arrayWithExactContents(['A', 'b', 'C', 'd']),
     ]);
   });
 });

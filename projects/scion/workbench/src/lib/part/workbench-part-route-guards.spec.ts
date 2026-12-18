@@ -9,21 +9,22 @@
  */
 
 import {TestBed} from '@angular/core/testing';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {provideRouter, RouterOutlet} from '@angular/router';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
-import {toShowCustomMatcher} from '../testing/jasmine/matcher/to-show.matcher';
 import {styleFixture, waitUntilWorkbenchStarted} from '../testing/testing.util';
-import {Component} from '@angular/core';
+import {Component, ErrorHandler} from '@angular/core';
 import {WorkbenchComponent} from '../workbench.component';
 import {canMatchWorkbenchPart} from '../routing/workbench-route-guards';
 import PageNotFoundComponent from '../page-not-found/page-not-found.component';
+import {GridComponent} from '../layout/grid/grid.component';
+import {GridElementComponent} from '../layout/grid-element/grid-element.component';
+import {ViewDropZoneDirective} from '../view-dnd/view-drop-zone.directive';
+import {RequiresDropZonePipe} from '../view-dnd/requires-drop-zone.pipe';
+import {PartComponent} from './part.component';
+import {PartBarComponent} from './part-bar/part-bar.component';
+import {WorkbenchPortalOutletDirective} from '../portal/workbench-portal-outlet.directive';
 
 describe('CanMatchWorkbenchPart Guard', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toShowCustomMatcher);
-  });
 
   it('should match route if target of a workbench part', async () => {
     TestBed.configureTestingModule({
@@ -150,34 +151,35 @@ describe('CanMatchWorkbenchPart Guard', () => {
   });
 
   it('should error when loading the application\'s default route into a part', async () => {
-    await jasmine.spyOnGlobalErrorsAsync(async errors => {
-      TestBed.configureTestingModule({
-        providers: [
-          provideWorkbenchForTest({
-            layout: factory => factory
-              .addPart('part.1')
-              .navigatePart('part.1', [''], {hint: 'hint'}),
-          }),
-          provideRouter([
-            {path: '', component: WorkbenchComponent}, // do not guard the application's default route
-            {path: '', canMatch: [canMatchWorkbenchPart(true)], component: Part1Component},
-          ]),
-        ],
-      });
-      const fixture = styleFixture(TestBed.createComponent(RouterOutletComponent));
-      await waitUntilWorkbenchStarted();
-
-      expect(errors).toHaveBeenCalledWith(jasmine.stringMatching(/\[WorkbenchError] Circular loading of the workbench component detected in workbench outlet 'part\.1'\./));
-      expect(fixture).not.toShow(Part1Component);
+    const errors = vi.fn<(message: string | unknown) => void>();
+    TestBed.configureTestingModule({
+      rethrowApplicationErrors: false,
+      providers: [
+        {provide: ErrorHandler, useValue: {handleError: (error: unknown) => errors(error instanceof Error ? error.message : error)}},
+        provideWorkbenchForTest({
+          layout: factory => factory
+            .addPart('part.1')
+            .navigatePart('part.1', [''], {hint: 'hint'}),
+        }),
+        provideRouter([
+          {path: '', component: WorkbenchComponent}, // do not guard the application's default route
+          {path: '', canMatch: [canMatchWorkbenchPart(true)], component: Part1Component},
+        ]),
+      ],
     });
+    // Reapply the standalone imports after the test bundle's circular dependencies have initialized.
+    // TODO [vitest]: remove overrides, once fix is merged.
+    TestBed.overrideComponent(GridComponent, {set: {imports: [GridElementComponent, ViewDropZoneDirective, RequiresDropZonePipe]}});
+    TestBed.overrideComponent(PartComponent, {set: {imports: [PartBarComponent, ViewDropZoneDirective, WorkbenchPortalOutletDirective]}});
+    const fixture = styleFixture(TestBed.createComponent(RouterOutletComponent));
+    await waitUntilWorkbenchStarted();
+
+    expect(errors).toHaveBeenCalledWith(expect.stringMatching(/\[WorkbenchError] Circular loading of the workbench component detected in workbench outlet 'part\.1'\./));
+    expect(fixture).not.toShow(Part1Component);
   });
 });
 
 describe('CanMatchNotFoundPage', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toShowCustomMatcher);
-  });
 
   it('should display "Not Found" page if not matching a route', async () => {
     TestBed.configureTestingModule({

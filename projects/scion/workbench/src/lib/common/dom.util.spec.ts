@@ -35,14 +35,14 @@ describe('DOM Util', () => {
       const injector = createEnvironmentInjector([], TestBed.inject(EnvironmentInjector));
 
       // Precondition: Expect the element to be positioned in document element flow.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'static'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'static'}));
 
       // Test
       positionElement(testee, {context: 'testee', injector});
       await waitUntilStable();
 
       // Expect the element to be positioned relative.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'relative'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'relative'}));
 
       // Add constructable stylesheet to position the element with low priority.
       const styleSheet = new CSSStyleSheet();
@@ -52,19 +52,19 @@ describe('DOM Util', () => {
       styleSheet.insertRule('div.testee {position: absolute;}');
 
       // Expect the element to be positioned absolute.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'absolute'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'absolute'}));
 
       // Remove positioning of the element.
       styleSheet.deleteRule(0);
 
       // Expect the element to be positioned relative.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'relative'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'relative'}));
 
       // Destroy injection context.
       injector.destroy();
 
       // Expect the element to be positioned in document element flow.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'static'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'static'}));
 
       // Cleanup
       Arrays.remove(document.adoptedStyleSheets, styleSheet);
@@ -91,20 +91,20 @@ describe('DOM Util', () => {
       const injector = createEnvironmentInjector([], TestBed.inject(EnvironmentInjector));
 
       // Precondition: Expect the element to be positioned absolute.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'absolute'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'absolute'}));
 
       // Test
       positionElement(testee, {context: 'testee', injector});
       await waitUntilStable();
 
       // Expect the element to be positioned absolute.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'absolute'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'absolute'}));
 
       // Destroy injection context.
       injector.destroy();
 
       // Expect the element position to not change.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'absolute'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'absolute'}));
     });
 
     it('should change position of the element to relative if position is unset (position: unset)', async () => {
@@ -128,20 +128,20 @@ describe('DOM Util', () => {
       const injector = createEnvironmentInjector([], TestBed.inject(EnvironmentInjector));
 
       // Precondition: Expect the element to be positioned in document element flow.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'static'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'static'}));
 
       // Test
       positionElement(testee, {context: 'testee', injector});
       await waitUntilStable();
 
       // Expect the element to be positioned relative.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'relative'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'relative'}));
 
       // Destroy injection context.
       injector.destroy();
 
       // Expect the element to be positioned in document element flow.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'static'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'static'}));
     });
 
     it('should change position of the element to relative if position is static (position: static)', async () => {
@@ -165,20 +165,20 @@ describe('DOM Util', () => {
       const injector = createEnvironmentInjector([], TestBed.inject(EnvironmentInjector));
 
       // Precondition: Expect the element to be positioned in document element flow.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'static'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'static'}));
 
       // Test
       positionElement(testee, {context: 'testee', injector});
       await waitUntilStable();
 
       // Expect the element to be positioned relative.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'relative'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'relative'}));
 
       // Destroy injection context.
       injector.destroy();
 
       // Expect the element to be positioned in document element flow.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'static'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'static'}));
     });
 
     it('should change position of the element to relative if position is static (via style attribute)', async () => {
@@ -197,20 +197,20 @@ describe('DOM Util', () => {
       const injector = createEnvironmentInjector([], TestBed.inject(EnvironmentInjector));
 
       // Precondition: Expect the element to be positioned in document element flow.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'static'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'static'}));
 
       // Test
       positionElement(testee, {context: 'testee', injector});
       await waitUntilStable();
 
       // Expect the element to be positioned relative.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'relative'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'relative'}));
 
       // Destroy injection context.
       injector.destroy();
 
       // Expect the element to be positioned in document element flow.
-      expect(getComputedStyle(testee)).toEqual(jasmine.objectContaining({position: 'static'}));
+      expect(getComputedStyle(testee)).toEqual(expect.objectContaining({position: 'static'}));
     });
   });
 });

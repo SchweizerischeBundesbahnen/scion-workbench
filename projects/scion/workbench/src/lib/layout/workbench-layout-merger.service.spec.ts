@@ -9,19 +9,14 @@
  */
 
 import {TestBed} from '@angular/core/testing';
-import {any, MPart, MTreeNode, toEqualWorkbenchLayoutCustomMatcher} from '../testing/jasmine/matcher/to-equal-workbench-layout.matcher';
+import {any, MPart, MTreeNode} from '../testing/vitest/matcher/to-equal-workbench-layout.matcher';
 import {MAIN_AREA} from './workbench-layout';
 import {WorkbenchLayoutMerger} from './workbench-layout-merger.service';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {ɵWorkbenchLayoutFactory} from './ɵworkbench-layout.factory';
 import {segments} from '../testing/testing.util';
 import {ɵWorkbenchLayout} from './ɵworkbench-layout';
 
 describe('WorkbenchLayoutMerger', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toEqualWorkbenchLayoutCustomMatcher);
-  });
 
   it('should preserve local changes when no diff between base and remote', () => {
     // Use factory function to generate new part and view ids.

@@ -10,15 +10,10 @@
 
 import {TestBed} from '@angular/core/testing';
 import {ɵWorkbenchLayoutFactory} from './ɵworkbench-layout.factory';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {MAIN_AREA} from './workbench-layout';
-import {any, MPart, MTreeNode, toEqualWorkbenchLayoutCustomMatcher} from '../testing/jasmine/matcher/to-equal-workbench-layout.matcher';
+import {any, MPart, MTreeNode} from '../testing/vitest/matcher/to-equal-workbench-layout.matcher';
 
 describe('WorkbenchLayoutSerializer', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toEqualWorkbenchLayoutCustomMatcher);
-  });
 
   it('should not serialize "view.markedForRemoval" field', () => {
     const layout = TestBed.inject(ɵWorkbenchLayoutFactory)
@@ -27,7 +22,7 @@ describe('WorkbenchLayoutSerializer', () => {
       .removeView('view.1');
 
     // Expect view to be marked for removal.
-    expect(layout.view({viewId: 'view.1'}).markedForRemoval).toBeTrue();
+    expect(layout.view({viewId: 'view.1'}).markedForRemoval).toBe(true);
 
     // Serialize layout without "view.markedForRemoval" field.
     const serializedLayout = layout.serialize({excludeViewMarkedForRemoval: true});

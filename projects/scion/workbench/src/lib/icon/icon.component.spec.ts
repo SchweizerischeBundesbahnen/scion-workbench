@@ -15,7 +15,6 @@ import {IconComponent, NullIconComponent} from './icon.component';
 import {By} from '@angular/platform-browser';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
 import {NgClass} from '@angular/common';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {ComponentType} from '@angular/cdk/portal';
 import {WorkbenchIconComponent} from './workbench-icon-provider';
 import {MaterialIconComponent} from './material-icon-provider';
@@ -214,13 +213,13 @@ describe('IconComponent', () => {
     await waitUntilStable();
     const iconComponent2 = fixture.debugElement.query(By.directive(SpecIcon2Component)).componentInstance as SpecIcon1Component;
     expectIcon(fixture, {component: SpecIcon2Component, innerText: 'icon 2', cssClass: ['host-attr-class', 'host-ng-class', 'b', 'c']});
-    expect(iconComponent1.destroyed).toBeTrue();
+    expect(iconComponent1.destroyed).toBe(true);
 
     // Render icon-3.
     fixture.componentInstance.icon.set('icon-3');
     await waitUntilStable();
     expectIcon(fixture, {component: NullIconComponent, innerText: '', cssClass: ['host-attr-class', 'host-ng-class']});
-    expect(iconComponent2.destroyed).toBeTrue();
+    expect(iconComponent2.destroyed).toBe(true);
   });
 
   it('should remove previous icon if no new new icon is provided', async () => {
@@ -260,7 +259,7 @@ describe('IconComponent', () => {
     fixture.componentInstance.icon.set('icon-2');
     await waitUntilStable();
     expectIcon(fixture, {component: NullIconComponent, innerText: ''});
-    expect(iconComponent1.destroyed).toBeTrue();
+    expect(iconComponent1.destroyed).toBe(true);
   });
 
   it('should support multiple icon providers', async () => {
@@ -440,10 +439,10 @@ function expectIcon(fixture: ComponentFixture<unknown> | DebugElement, expected:
   expect(iconHTMLElement.innerText).toEqual(expected.innerText);
 
   // Expect <wb-icon> to be a leaf element.
-  expect(iconDebugElement.children).toHaveSize(0);
+  expect(iconDebugElement.children).toHaveLength(0);
 
   // Expect to render single icon.
-  expect(debugElement.queryAll(By.css('wb-icon'))).toHaveSize(1);
+  expect(debugElement.queryAll(By.css('wb-icon'))).toHaveLength(1);
 
   // Expect icon to have specified CSS classes.
   if (expected.cssClass) {

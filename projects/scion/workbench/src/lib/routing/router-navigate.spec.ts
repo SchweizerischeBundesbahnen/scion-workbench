@@ -12,8 +12,6 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {Component, DebugElement, Type} from '@angular/core';
 import {provideRouter, Routes} from '@angular/router';
 import {WorkbenchRouter} from './workbench-router.service';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
-import {toShowCustomMatcher} from '../testing/jasmine/matcher/to-show.matcher';
 import {styleFixture, waitUntilStable, waitUntilWorkbenchStarted} from '../testing/testing.util';
 import {WorkbenchComponent} from '../workbench.component';
 import {WorkbenchRouterLinkDirective} from '../routing/workbench-router-link.directive';
@@ -58,10 +56,6 @@ import {By} from '@angular/platform-browser';
  */
 describe('Router', () => {
 
-  beforeEach(() => {
-    jasmine.addMatchers(toShowCustomMatcher);
-  });
-
   it('allows for relative and absolute navigation', async () => {
     TestBed.configureTestingModule({
       providers: [
@@ -77,167 +71,167 @@ describe('Router', () => {
 
     // Navigate to entry component of feature A
     await workbenchRouter.navigate(['feature-a']);
-    expect(fixture).toShow(FeatureA_EntryComponent, '1');
+    expect(fixture, '1').toShow(FeatureA_EntryComponent);
 
     // Open '/feature-a/view-1' (relative navigation)
     await clickElement(fixture, FeatureA_EntryComponent, 'a[wbRouterLink="view-1"]', '2a');
-    expect(fixture).toShow(FeatureA_View1Component, '2b');
+    expect(fixture, '2b').toShow(FeatureA_View1Component);
 
     // Go back one level '/feature-a' (relative navigation)
     await clickElement(fixture, FeatureA_View1Component, 'a[wbRouterLink=".."]', '3a');
-    expect(fixture).toShow(FeatureA_EntryComponent, '3b');
+    expect(fixture, '3b').toShow(FeatureA_EntryComponent);
 
     // Open '/feature-a/view-2' (relative navigation)
     await clickElement(fixture, FeatureA_EntryComponent, 'a[wbRouterLink="./view-2"]', '4a');
-    expect(fixture).toShow(FeatureA_View2Component, '4b');
+    expect(fixture, '4b').toShow(FeatureA_View2Component);
 
     // Go back one level to '/feature-a' (relative navigation)
     await clickElement(fixture, FeatureA_View2Component, 'a[wbRouterLink=".."]', '5a');
-    expect(fixture).toShow(FeatureA_EntryComponent, '5b');
+    expect(fixture, '5b').toShow(FeatureA_EntryComponent);
 
     // Open '/feature-a/view-1' (absolute navigation)
     await clickElement(fixture, FeatureA_EntryComponent, 'a[wbRouterLink="/feature-a/view-1"]', '6a');
-    expect(fixture).toShow(FeatureA_View1Component, '6b');
+    expect(fixture, '6b').toShow(FeatureA_View1Component);
 
     // Go back one level to '/feature-a' (relative navigation)
     await clickElement(fixture, FeatureA_View1Component, 'a[wbRouterLink=".."]', '7a');
-    expect(fixture).toShow(FeatureA_EntryComponent, '7b');
+    expect(fixture, '7b').toShow(FeatureA_EntryComponent);
 
     // Open '/feature-a/view-2' (absolute navigation)
     await clickElement(fixture, FeatureA_EntryComponent, 'a[wbRouterLink="/feature-a/view-2"]', '8a');
-    expect(fixture).toShow(FeatureA_View2Component, '8b');
+    expect(fixture, '8b').toShow(FeatureA_View2Component);
 
     // Go back one level to '/feature-a' (relative navigation)
     await clickElement(fixture, FeatureA_View2Component, 'a[wbRouterLink=".."]', '9a');
-    expect(fixture).toShow(FeatureA_EntryComponent, '9b');
+    expect(fixture, '9b').toShow(FeatureA_EntryComponent);
 
     // Open '/feature-a/feature-b' (relative navigation)
     await clickElement(fixture, FeatureA_EntryComponent, 'a[wbRouterLink="feature-b"]', '10a');
-    expect(fixture).toShow(FeatureB_EntryComponent, '10b');
+    expect(fixture, '10b').toShow(FeatureB_EntryComponent);
 
     // Go back one level to '/feature-a' (relative navigation)
     await clickElement(fixture, FeatureB_EntryComponent, 'a[wbRouterLink=".."]', '11a');
-    expect(fixture).toShow(FeatureA_EntryComponent, '11b');
+    expect(fixture, '11b').toShow(FeatureA_EntryComponent);
 
     // Open '/feature-a/feature-b/view-1' (relative navigation)
     await clickElement(fixture, FeatureA_EntryComponent, 'a[wbRouterLink="feature-b/view-1"]', '12a');
-    expect(fixture).toShow(FeatureB_View1Component, '12b');
+    expect(fixture, '12b').toShow(FeatureB_View1Component);
 
     // Go back two levels to '/feature-a' (relative navigation)
     await clickElement(fixture, FeatureB_View1Component, 'a[wbRouterLink="../.."]', '13a');
-    expect(fixture).toShow(FeatureA_EntryComponent, '13b');
+    expect(fixture, '13b').toShow(FeatureA_EntryComponent);
 
     // Open '/feature-a/feature-b/view-2' (relative navigation)
     await clickElement(fixture, FeatureA_EntryComponent, 'a[wbRouterLink="./feature-b/view-2"]', '14a');
-    expect(fixture).toShow(FeatureB_View2Component, '14b');
+    expect(fixture, '14b').toShow(FeatureB_View2Component);
 
     // Go back two levels to '/feature-a' (relative navigation)
     await clickElement(fixture, FeatureB_View2Component, 'a[wbRouterLink="../.."]', '15a');
-    expect(fixture).toShow(FeatureA_EntryComponent, '15b');
+    expect(fixture, '15b').toShow(FeatureA_EntryComponent);
 
     // Open '/feature-a/feature-b' (absolute navigation)
     await clickElement(fixture, FeatureA_EntryComponent, 'a[wbRouterLink="/feature-a/feature-b"]', '16a');
-    expect(fixture).toShow(FeatureB_EntryComponent, '16b');
+    expect(fixture, '16b').toShow(FeatureB_EntryComponent);
 
     // Go back one level to '/feature-a' (relative navigation)
     await clickElement(fixture, FeatureB_EntryComponent, 'a[wbRouterLink=".."]', '17a');
-    expect(fixture).toShow(FeatureA_EntryComponent, '17b');
+    expect(fixture, '17b').toShow(FeatureA_EntryComponent);
 
     // Open '/feature-a/feature-b/view-1' (absolute navigation)
     await clickElement(fixture, FeatureA_EntryComponent, 'a[wbRouterLink="/feature-a/feature-b/view-1"]', '18a');
-    expect(fixture).toShow(FeatureB_View1Component, '18b');
+    expect(fixture, '18b').toShow(FeatureB_View1Component);
 
     // Go back two levels to '/feature-a' (relative navigation)
     await clickElement(fixture, FeatureB_View1Component, 'a[wbRouterLink="../.."]', '19a');
-    expect(fixture).toShow(FeatureA_EntryComponent, '19b');
+    expect(fixture, '19b').toShow(FeatureA_EntryComponent);
 
     // Open '/feature-a/feature-b/view-2' (absolute navigation)
     await clickElement(fixture, FeatureA_EntryComponent, 'a[wbRouterLink="/feature-a/feature-b/view-2"]', '20a');
-    expect(fixture).toShow(FeatureB_View2Component, '20b');
+    expect(fixture, '20b').toShow(FeatureB_View2Component);
 
     // Go back two levels to '/feature-a' (relative navigation)
     await clickElement(fixture, FeatureB_View2Component, 'a[wbRouterLink="../.."]', '21a');
-    expect(fixture).toShow(FeatureA_EntryComponent, '21b');
+    expect(fixture, '21b').toShow(FeatureA_EntryComponent);
 
     // Open '/feature-a/view-1' (relative navigation)
     await clickElement(fixture, FeatureA_EntryComponent, 'a[wbRouterLink="view-1"]', '21a');
-    expect(fixture).toShow(FeatureA_View1Component, '21b');
+    expect(fixture, '21b').toShow(FeatureA_View1Component);
 
     // Open '/feature-a/view-2' (relative navigation)
     await clickElement(fixture, FeatureA_View1Component, 'a[wbRouterLink="../view-2"]', '22a');
-    expect(fixture).toShow(FeatureA_View2Component, '22b');
+    expect(fixture, '22b').toShow(FeatureA_View2Component);
 
     // Open '/feature-a/view-1' (relative navigation)
     await clickElement(fixture, FeatureA_View2Component, 'a[wbRouterLink="../view-1"]', '23a');
-    expect(fixture).toShow(FeatureA_View1Component, '23b');
+    expect(fixture, '23b').toShow(FeatureA_View1Component);
 
     // Open '/feature-a/feature-b' (relative navigation)
     await clickElement(fixture, FeatureA_View1Component, 'a[wbRouterLink="../feature-b"]', '24a');
-    expect(fixture).toShow(FeatureB_EntryComponent, '24b');
+    expect(fixture, '24b').toShow(FeatureB_EntryComponent);
 
     // Open '/feature-a/view-1' (relative navigation)
     await clickElement(fixture, FeatureB_EntryComponent, 'a[wbRouterLink="../view-1"]', '25a');
-    expect(fixture).toShow(FeatureA_View1Component, '25b');
+    expect(fixture, '25b').toShow(FeatureA_View1Component);
 
     // Open '/feature-a/feature-b/view-1' (relative navigation)
     await clickElement(fixture, FeatureA_View1Component, 'a[wbRouterLink="../feature-b/view-1"]', '26a');
-    expect(fixture).toShow(FeatureB_View1Component, '26b');
+    expect(fixture, '26b').toShow(FeatureB_View1Component);
 
     // Open '/feature-a/view-1' (relative navigation)
     await clickElement(fixture, FeatureB_View1Component, 'a[wbRouterLink="../../view-1"]', '27a');
-    expect(fixture).toShow(FeatureA_View1Component, '27b');
+    expect(fixture, '27b').toShow(FeatureA_View1Component);
 
     // Open '/feature-a/feature-b/view-2' (relative navigation)
     await clickElement(fixture, FeatureA_View1Component, 'a[wbRouterLink="../feature-b/view-2"]', '28a');
-    expect(fixture).toShow(FeatureB_View2Component, '28b');
+    expect(fixture, '28b').toShow(FeatureB_View2Component);
 
     // Open '/feature-a/view-1' (relative navigation)
     await clickElement(fixture, FeatureB_View2Component, 'a[wbRouterLink="../../view-1"]', '29a');
-    expect(fixture).toShow(FeatureA_View1Component, '29b');
+    expect(fixture, '29b').toShow(FeatureA_View1Component);
 
     // Open '/feature-a/feature-b' (absolute navigation)
     await clickElement(fixture, FeatureA_View1Component, 'a[wbRouterLink="/feature-a/feature-b"]', '30a');
-    expect(fixture).toShow(FeatureB_EntryComponent, '30b');
+    expect(fixture, '30b').toShow(FeatureB_EntryComponent);
 
     // Open '/feature-a/feature-b/view-1' (relative navigation)
     await clickElement(fixture, FeatureB_EntryComponent, 'a[wbRouterLink="view-1"]', '31a');
-    expect(fixture).toShow(FeatureB_View1Component, '31b');
+    expect(fixture, '31b').toShow(FeatureB_View1Component);
 
     // Go back one level to '/feature-a/feature-b' (relative navigation)
     await clickElement(fixture, FeatureB_View1Component, 'a[wbRouterLink=".."]', '32a');
-    expect(fixture).toShow(FeatureB_EntryComponent, '32b');
+    expect(fixture, '32b').toShow(FeatureB_EntryComponent);
 
     // Open '/feature-a/feature-b/view-2' (relative navigation)
     await clickElement(fixture, FeatureB_EntryComponent, 'a[wbRouterLink="./view-2"]', '33a');
-    expect(fixture).toShow(FeatureB_View2Component, '33b');
+    expect(fixture, '33b').toShow(FeatureB_View2Component);
 
     // Go back one level to '/feature-a/feature-b' (relative navigation)
     await clickElement(fixture, FeatureB_View2Component, 'a[wbRouterLink=".."]', '34a');
-    expect(fixture).toShow(FeatureB_EntryComponent, '34b');
+    expect(fixture, '34b').toShow(FeatureB_EntryComponent);
 
     // Open '/feature-a/feature-b/view-1' (absolute navigation)
     await clickElement(fixture, FeatureB_EntryComponent, 'a[wbRouterLink="/feature-a/feature-b/view-1"]', '35a');
-    expect(fixture).toShow(FeatureB_View1Component, '35b');
+    expect(fixture, '35b').toShow(FeatureB_View1Component);
 
     // Go back one level to '/feature-a/feature-b' (relative navigation)
     await clickElement(fixture, FeatureB_View1Component, 'a[wbRouterLink=".."]', '36a');
-    expect(fixture).toShow(FeatureB_EntryComponent, '36b');
+    expect(fixture, '36b').toShow(FeatureB_EntryComponent);
 
     // Open '/feature-a/feature-b/view-2' (absolute navigation)
     await clickElement(fixture, FeatureB_EntryComponent, 'a[wbRouterLink="/feature-a/feature-b/view-2"]', '37a');
-    expect(fixture).toShow(FeatureB_View2Component, '37b');
+    expect(fixture, '37b').toShow(FeatureB_View2Component);
 
     // Go back one level to '/feature-a/feature-b' (relative navigation)
     await clickElement(fixture, FeatureB_View2Component, 'a[wbRouterLink=".."]', '38a');
-    expect(fixture).toShow(FeatureB_EntryComponent, '38b');
+    expect(fixture, '38b').toShow(FeatureB_EntryComponent);
 
     // Open '/feature-a/view-1' (absolute navigation)
     await clickElement(fixture, FeatureB_EntryComponent, 'a[wbRouterLink="/feature-a/view-1"]', '39a');
-    expect(fixture).toShow(FeatureA_View1Component, '39b');
+    expect(fixture, '39b').toShow(FeatureA_View1Component);
 
     // Go back to '/feature-a/feature-b' (relative navigation)
     await clickElement(fixture, FeatureA_View1Component, 'a[wbRouterLink="../feature-b"]', '40a');
-    expect(fixture).toShow(FeatureB_EntryComponent, '40b');
+    expect(fixture, '40b').toShow(FeatureB_EntryComponent);
   });
 
   it('allows to close views', async () => {
@@ -255,27 +249,27 @@ describe('Router', () => {
 
     // Open /feature-a
     await workbenchRouter.navigate(['feature-a']);
-    expect(fixture).toShow(FeatureA_EntryComponent, '1a');
+    expect(fixture, '1a').toShow(FeatureA_EntryComponent);
 
     // Close /feature-a
     await workbenchRouter.navigate(['feature-a'], {close: true});
-    expect(fixture).not.toShow(FeatureA_EntryComponent, '1b');
+    expect(fixture, '1b').not.toShow(FeatureA_EntryComponent);
 
     // Open /feature-a/view-1
     await workbenchRouter.navigate(['feature-a/view-1']);
-    expect(fixture).toShow(FeatureA_View1Component, '2a');
+    expect(fixture, '2a').toShow(FeatureA_View1Component);
 
     // Close /feature-a/view-1
     await workbenchRouter.navigate(['feature-a/view-1'], {close: true});
-    expect(fixture).not.toShow(FeatureA_View1Component, '2b');
+    expect(fixture, '2b').not.toShow(FeatureA_View1Component);
 
     // Open /feature-a/feature-b/view-1
     await workbenchRouter.navigate(['feature-a/feature-b/view-1']);
-    expect(fixture).toShow(FeatureB_View1Component, '3a');
+    expect(fixture, '3a').toShow(FeatureB_View1Component);
 
     // Close /feature-a/feature-b/view-1
     await workbenchRouter.navigate(['feature-a/feature-b/view-1'], {close: true});
-    expect(fixture).not.toShow(FeatureB_View1Component, '3b');
+    expect(fixture, '3b').not.toShow(FeatureB_View1Component);
 
     // Close not present view
     void workbenchRouter.navigate(['a/b/c'], {close: true});

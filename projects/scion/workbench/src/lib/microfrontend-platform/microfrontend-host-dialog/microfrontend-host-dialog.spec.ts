@@ -12,11 +12,9 @@ import {TestBed} from '@angular/core/testing';
 import {Component} from '@angular/core';
 import {provideRouter} from '@angular/router';
 import {firstValueFrom, Subject} from 'rxjs';
-import {toShowCustomMatcher} from '../../testing/jasmine/matcher/to-show.matcher';
 import {styleFixture, waitUntilStable, waitUntilWorkbenchStarted} from '../../testing/testing.util';
 import {provideWorkbenchForTest} from '../../testing/workbench.provider';
 import {WorkbenchComponent} from '../../workbench.component';
-import {expect} from '../../testing/jasmine/matcher/custom-matchers.definition';
 import {WorkbenchCapabilities, WorkbenchDialogCapability, WorkbenchDialogService} from '@scion/workbench-client';
 import {WorkbenchRouter} from '../../routing/workbench-router.service';
 import {canMatchWorkbenchDialogCapability} from '../microfrontend-host/microfrontend-host-routes';
@@ -26,10 +24,6 @@ import {ɵWorkbenchDialog} from '../../dialog/ɵworkbench-dialog.model';
 import {throwError} from '../../common/throw-error.util';
 
 describe('Microfrontend Host Dialog', () => {
-
-  beforeEach(() => {
-    jasmine.addMatchers(toShowCustomMatcher);
-  });
 
   it('should allow opening multiple host dialogs in parallel', async () => {
     const canActivateDialog1$ = new Subject<true>();
@@ -263,17 +257,17 @@ describe('Microfrontend Host Dialog', () => {
 
     styleFixture(TestBed.createComponent(WorkbenchComponent));
     await waitUntilWorkbenchStarted();
-    spyOn(console, 'debug').and.callThrough();
+    vi.spyOn(console, 'debug');
 
     void TestBed.inject(WorkbenchDialogService).open({component: 'dialog'}, {cssClass: 'testee'});
     await waitUntilStable();
 
     const dialog = getDialog({cssClass: 'testee'});
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Constructing MicrofrontendHostDialog [dialogId=${dialog.id}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Constructing MicrofrontendHostDialog [dialogId=${dialog.id}]`));
 
     dialog.close();
     await waitUntilStable();
-    expect(console.debug).toHaveBeenCalledWith(jasmine.stringContaining(`Destroying MicrofrontendHostDialog [dialogId=${dialog.id}]`));
+    expect(console.debug).toHaveBeenCalledWith(expect.stringContaining(`Destroying MicrofrontendHostDialog [dialogId=${dialog.id}]`));
   });
 });
 

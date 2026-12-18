@@ -12,7 +12,6 @@ import {TestBed} from '@angular/core/testing';
 import {NgZone} from '@angular/core';
 import {provideWorkbenchForTest} from '../testing/workbench.provider';
 import {MicrofrontendPlatformStartupPhase, provideMicrofrontendPlatformInitializer} from './microfrontend-platform-initializer';
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {WorkbenchLauncher} from '../startup/workbench-launcher.service';
 
 describe('Microfrontend Platform Initializer', () => {
@@ -28,7 +27,7 @@ describe('Microfrontend Platform Initializer', () => {
     });
 
     await TestBed.inject(WorkbenchLauncher).launch();
-    expect(insideZone).toBeTrue();
+    expect(insideZone).toBe(true);
   });
 
   it('should run function in MicrofrontendPlatformStartupPhase.PostStartup phase in Angular zone', async () => {
@@ -42,6 +41,6 @@ describe('Microfrontend Platform Initializer', () => {
     });
 
     await TestBed.inject(WorkbenchLauncher).launch();
-    expect(insideZone).toBeTrue();
+    expect(insideZone).toBe(true);
   });
 });

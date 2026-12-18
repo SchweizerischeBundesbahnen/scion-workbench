@@ -8,7 +8,6 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-import {expect} from '../testing/jasmine/matcher/custom-matchers.definition';
 import {Component, EnvironmentProviders, input, makeEnvironmentProviders, signal, WritableSignal} from '@angular/core';
 import {ComponentFixtureAutoDetect, TestBed} from '@angular/core/testing';
 import {WORKBENCH_TEXT_PROVIDER, WorkbenchTextProviderFn} from './workbench-text-provider.model';
@@ -134,21 +133,21 @@ describe('Text Pipe', () => {
     fixture.componentRef.setInput('key', '%key-2');
     await fixture.whenStable();
     expect(fixture.debugElement.nativeElement.innerText).toEqual('text-2a');
-    expect(textCaptor1.destroyed).toBeTrue();
+    expect(textCaptor1.destroyed).toBe(true);
     expect(textCaptor2.destroyed).toBeUndefined();
 
     // Update text-2.
     textCaptor2.subscriber.next('text-2b');
     await fixture.whenStable();
     expect(fixture.debugElement.nativeElement.innerText).toEqual('text-2b');
-    expect(textCaptor1.destroyed).toBeTrue();
+    expect(textCaptor1.destroyed).toBe(true);
     expect(textCaptor2.destroyed).toBeUndefined();
 
     // Update text-2.
     textCaptor2.subscriber.next('text-2c');
     await fixture.whenStable();
     expect(fixture.debugElement.nativeElement.innerText).toEqual('text-2c');
-    expect(textCaptor1.destroyed).toBeTrue();
+    expect(textCaptor1.destroyed).toBe(true);
     expect(textCaptor2.destroyed).toBeUndefined();
 
     // Provide text from previous observable.
@@ -156,13 +155,13 @@ describe('Text Pipe', () => {
     textCaptor1.subscriber.next('text-1d');
     await fixture.whenStable();
     expect(fixture.debugElement.nativeElement.innerText).toEqual('text-2c');
-    expect(textCaptor1.destroyed).toBeTrue();
+    expect(textCaptor1.destroyed).toBe(true);
     expect(textCaptor2.destroyed).toBeUndefined();
   });
 
   it('should not propagate error', async () => {
     // Spy console.
-    spyOn(console, 'error').and.callThrough();
+    vi.spyOn(console, 'error');
 
     TestBed.configureTestingModule({
       providers: [
@@ -190,7 +189,7 @@ describe('Text Pipe', () => {
     // Expect key to be displayed.
     expect(fixture.debugElement.nativeElement.innerText).toEqual('%key');
     // Expected error to be logged.
-    expect(console.error).toHaveBeenCalledWith(jasmine.stringContaining('[TextProviderError] Failed to get text for \'%%key\'. Caused by:'), error);
+    expect(console.error).toHaveBeenCalledWith(expect.stringContaining('[TextProviderError] Failed to get text for \'%%key\'. Caused by:'), error);
   });
 });
 
