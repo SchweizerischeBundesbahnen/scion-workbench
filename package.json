@@ -132,7 +132,7 @@
     "typedoc": "0.28.19",
     "typescript": "6.0.3",
     "typescript-eslint": "8.61.1",
-    "vercel": "54.14.0",
+    "vercel": "69.6.1",
     "vitest": "5.1.2"
   },
   "repository": {
