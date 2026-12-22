@@ -13,7 +13,8 @@ import type {MatcherResult, MatcherState} from 'vitest';
 export function arrayWithExactContents(this: MatcherState, received: unknown, expected: unknown[]): MatcherResult {
   const pass = Array.isArray(received) &&
     received.length === expected.length &&
-    this.equals(received, expect.arrayContaining(expected));
+    this.equals(received, expect.arrayContaining(expected)) &&
+    this.equals(expected, expect.arrayContaining(received));
 
   return {
     pass,
